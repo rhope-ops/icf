@@ -20,6 +20,9 @@ async function refreshApp(){
   retry.hidden=true;status.textContent='Refreshing…';
   try{
     const scope=new URL('./',location.href).href;
+    const fresh=String(Date.now());
+    const response=await fetch(new URL('index.html?refresh='+fresh,scope),{cache:'no-store'});
+    if(!response.ok)throw Error('App unavailable');
     if('serviceWorker' in navigator){
       const registrations=await navigator.serviceWorker.getRegistrations();
       await Promise.all(registrations.filter(registration=>registration.scope===scope).map(registration=>registration.unregister()));
@@ -28,12 +31,9 @@ async function refreshApp(){
       const names=await caches.keys();
       await Promise.all(names.filter(name=>name.startsWith('icf-')).map(name=>caches.delete(name)));
     }
-    const fresh=String(Date.now());
-    const response=await fetch(new URL('index.html?refresh='+fresh,scope),{cache:'no-store'});
-    if(!response.ok)throw Error('App unavailable');
     location.replace(new URL('?refresh='+fresh,scope).href);
   }catch{
-    status.textContent='Could not refresh right now. Check your Internet connection and try again.';retry.hidden=false;
+    status.textContent='Could not refresh right now. Your offline copy is still saved. Check your Internet connection and try again.';retry.hidden=false;
   }
 }
 retry.onclick=refreshApp;

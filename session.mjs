@@ -9,11 +9,10 @@ import { prioritize, recordSession, toPoolKind } from './analytics.mjs';
 import { $, main, notice, persist, read } from './app.mjs';
 import { catalogCards, persistCardSets } from './cards-ui.mjs';
 import { sample, shuffle, start, transition } from './engine.mjs';
-import { keepScroll } from './exam-ui.mjs';
 import { MANUAL_ID, addCardToSet, cardForQuestion } from './flashcards.mjs';
 import { restoreBookmarks } from './glossary.mjs';
 import { markMissed, newMissedIds } from './learning.mjs';
-import { navigate, render } from './nav.mjs';
+import { keepScroll, navigate, render } from './nav.mjs';
 import * as screens from './screens.mjs';
 import { sessionSnapshot } from './storage.mjs';
 

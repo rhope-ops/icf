@@ -50,19 +50,34 @@ export function answerKeyTile(key, tiles) {
   return tile && tile.getAttribute('aria-disabled') !== 'true' && !tile.disabled ? tile : null;
 }
 
+// Silent study shortcut selectors: H (hint), S (source), F (flag), Left/Right (previous/next).
+const STUDY_SHORTCUTS = Object.assign(Object.create(null), { h: '#hint', s: '[data-drop="source"]', f: '#flag-question', ArrowLeft: '#previous', ArrowRight: '#next' });
+// Resolve a silent study shortcut key to its enabled target control inside root, or null.
+export function studyShortcutTarget(key, root) {
+  const selector = STUDY_SHORTCUTS[key] || STUDY_SHORTCUTS[key.toLowerCase()];
+  const el = selector ? root?.querySelector?.(selector) : null;
+  return el && !el.disabled && el.getAttribute?.('aria-disabled') !== 'true' ? el : null;
+}
+
 /**
- * Study keys: 1 to 4 press the answer tile at that place, through the tile's own click, so a key and a tap do the same
- * (focus goes to the tile first, as a tap does).
+ * Study keys: 1 to 4 press the answer tile at that place, and silent study shortcuts (H, S, F, ArrowLeft, ArrowRight)
+ * press the matching enabled study control when studyNav is active, through each control's own click.
  * Enter needs no code: after an answer the app puts focus on Next. Never while typing, with a modifier key or on repeat.
  * @param {()=>boolean} live True while a question is on screen and takes answers (no dialog, menu or pause).
  * @param {()=>ArrayLike<HTMLElement>} tiles The answer tiles on screen, in order.
+ * @param {{active:()=>boolean, root:Element}|null} [studyNav] Optional silent shortcut scope when the study screen is active.
  * @returns {void}
  */
-export function installStudyKeys(live, tiles) {
+export function installStudyKeys(live, tiles, studyNav = null) {
   document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat || !live()) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     if (event.target?.closest?.('input,textarea,select,[contenteditable=""],[contenteditable="true"]')) return;
-    const tile = answerKeyTile(event.key, tiles());
-    if (tile) { event.preventDefault(); tile.focus({preventScroll: true}); tile.click(); }
+    if (live()) {
+      const tile = answerKeyTile(event.key, tiles());
+      if (tile) { event.preventDefault(); tile.focus({preventScroll: true}); tile.click(); return; }
+    }
+    if (!studyNav?.active?.() || (event.shiftKey && /^Arrow/.test(event.key))) return;
+    const target = studyShortcutTarget(event.key, studyNav.root);
+    if (target) { event.preventDefault(); target.focus({preventScroll: true}); target.click(); }
   });
 }

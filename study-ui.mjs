@@ -9,16 +9,16 @@ import { shared } from './app-state.mjs';
 import { $, main } from './app.mjs';
 import { bindSave, catalogCards, questionCard } from './cards-ui.mjs';
 import { sourceExcerpt } from './data-load.mjs';
-import { progress } from './engine.mjs';
+import { progress, shuffle } from './engine.mjs';
 import { flagQuestion, isFlagged } from './flags.mjs';
 import { cardForQuestion, cardKey, manualHas } from './flashcards.mjs';
 import { openTermPop, reviewGloss } from './glossary-ui.mjs';
 import { keyTerms, stemLinks } from './glossary.mjs';
-import { assessUnderstanding, reviewIds, understandingRecord } from './learning.mjs';
+import { assessUnderstanding, reviewIds, sessionMissedIds, understandingRecord } from './learning.mjs';
 import { centreSheet, confirmDialog, headerHeight, keepTopBar, navOnly, navigate, render, resetNavigationView, syncScreens, topRow } from './nav.mjs';
 import { assistanceTimer, saveButton, sourceVisible } from './presentation.mjs';
 import * as screens from './screens.mjs';
-import { beginReview, retrySession, saveMissedReview, saveUnderstanding, send, sessionDone, viewed } from './session.mjs';
+import { beginReview, retrySession, saveMissedReview, saveUnderstanding, send, sessionDone, startSession, viewed } from './session.mjs';
 
 // Phones and short windows put the question under the header, then focus it.
 export function positionStudyQuestion() {
@@ -62,24 +62,6 @@ export function renderStudy() {
   // End Session asks first while pool questions are not cleared; the answers so far still count.
   $('#end').onclick=()=>{const end=()=>{send({type:'end'},false);navigate('results');};const p=progress(shared.session),left=p.pool-p.completed;if(left>0)confirmDialog('End session',`${left} ${left===1?'question is':'questions are'} not cleared yet. Your answers so far count in Results.`,'End session',end);else end();};
 }
-// Scholar order and sort rows: before an answer, every row of a list already has the tallest answered row height, on every
-// width, so a reveal moves nothing. Answer tiles hold by CSS (answersHtml, .answers:has(.back)).
-export const scholarHold=new Map();
-// Builds a hidden off-screen copy of some HTML at a given width, so its size can be measured.
-const probeAt=(width,cls,html)=>{const probe=document.createElement('div');probe.className=cls;probe.setAttribute('aria-hidden','true');probe.inert=true;
-  Object.assign(probe.style,{position:'absolute',left:'0',top:'0',width:`${width}px`,visibility:'hidden',pointerEvents:'none'});
-  probe.innerHTML=html;probe.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));probe.querySelectorAll('input[name]').forEach(el=>el.removeAttribute('name'));return probe;};
-// Adds the probe to the page, returns what read(probe) measures, then removes the probe.
-const measure=(probe,read)=>{main.append(probe);try{return read(probe);}finally{probe.remove();}};
-// Sets every Scholar row to the height of the tallest row, measured once per question, width and theme.
-export function holdScholarHeights(item,qn){
-  if(!qn)return;
-  const list=main.querySelector('.scholar-rows');if(!list)return;
-  const width=list.getBoundingClientRect().width,key=`rows|${qn.id}@${qn.v}|${width}|${document.documentElement.dataset.theme}`;
-  if(!scholarHold.has(key))scholarHold.set(key,measure(probeAt(width,'scholar-q',screens.scholarRowProbes(item,qn).join('')),
-    p=>Math.max(0,...[...p.querySelectorAll('.scholar-rows > li')].map(li=>{li.style.minHeight='0';return Math.ceil(li.getBoundingClientRect().height);}))));
-  for(const li of list.children)li.style.setProperty('--row-hold',`${scholarHold.get(key)}px`);
-}
 // Updates the assistance bar, the clock, the marks and the countdown for the current question.
 export function updateTrack() {
   const c=shared.session?.current;if(!c||!$('#track-fill'))return;
@@ -104,6 +86,9 @@ export function renderResults() {
     const card=catalogCards().find(c=>cardKey(c)===button.dataset.saveCard);if(card)bindSave(card,item);});
   main.querySelectorAll('.answer-review .term-link').forEach(b=>b.onclick=()=>openTermPop(b,{phase:'review',block:shared.session.questions.find(q=>q.id===b.closest('[data-review-item]')?.dataset.reviewItem)?.block??shared.groupId}));
   if($('#review-missed'))$('#review-missed').onclick=()=>beginReview(toReview);
+  if($('#retry-missed'))$('#retry-missed').onclick=()=>{const ids=sessionMissedIds(shared.session),qs=shared.session.questions.filter(q=>ids.includes(q.id));if(!qs.length)return;
+    let order=shuffle(qs);if(order.length>1&&order.every((q,i)=>q.id===qs[i].id))order=order.slice(1).concat(order[0]);
+    startSession(order,{version:shared.session.version,mode:shared.session.nextMode||shared.session.mode,kind:shared.session.kind},shared.session.poolKind||'random');navigate('study');};
   $('#retry-session').onclick=()=>{retrySession();navigate('study');};
   $('#again').onclick=()=>navigate('blocks');main.querySelectorAll('[data-flag-question]').forEach(b=>b.onclick=()=>flagQuestion(shared.session.questions.find(q=>q.id===b.dataset.flagQuestion)));
 }

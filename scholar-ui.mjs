@@ -9,14 +9,12 @@ import { shared } from './app-state.mjs';
 import { $, main, persist, reviewDraft, reviewHints, scholarDraft, scholarHints } from './app.mjs';
 import { flashToast } from './cards-ui.mjs';
 import { fetchJson } from './data-load.mjs';
-import { keepScroll } from './exam-ui.mjs';
 import { openTermPop } from './glossary-ui.mjs';
-import { focusHeading, navigate, render } from './nav.mjs';
+import { focusHeading, keepScroll, navigate, render } from './nav.mjs';
 import { fitViewBox, moveFrom, packetBounds, pictureHtml, stepKey, VIEW } from './pictures.mjs';
 import { addScholarBlock, blockLoaded, draftOf, itemById, itemForEntry, itemsFor, listModel, moveScholar, neighbours, newScholarState, nextUnit, picMs, pickKey, refitScholarState, resolved, restoreScholarState, reviewDeck, right, scholarStateShape, triesOf, unitsOf } from './scholar.mjs';
 import * as screens from './screens.mjs';
 import { allSections, currentGroup } from './session.mjs';
-import { holdScholarHeights } from './study-ui.mjs';
 
 // ---- Scholar ----
 // A block's Scholar file: fetched once, when that block's Scholar opens. true when loaded.
@@ -69,6 +67,42 @@ export async function openScholar(itemId=null,ret=null,block=shared.groupId,befo
 function saveScholar(st){shared.scholarState=st;persist('scholar',st);}
 // A message in the guided question's live region, after the render (so it is heard as a change).
 function sayScholar(text){setTimeout(()=>{const say=main.querySelector('.scholar-q [data-say]');if(say&&say.isConnected)say.textContent=text;},150);}
+// Scholar order and sort rows: before an answer, every row of a list already has the tallest answered row height, on every
+// width, so a reveal moves nothing. Answer tiles hold by CSS (answersHtml, .answers:has(.back)).
+export const scholarHold=new Map();
+// Builds a hidden off-screen copy of some HTML at a given width, so its size can be measured.
+const probeAt=(width,cls,html)=>{const probe=document.createElement('div');probe.className=cls;probe.setAttribute('aria-hidden','true');probe.inert=true;
+  Object.assign(probe.style,{position:'absolute',left:'0',top:'0',width:`${width}px`,visibility:'hidden',pointerEvents:'none'});
+  probe.innerHTML=html;probe.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));probe.querySelectorAll('input[name]').forEach(el=>el.removeAttribute('name'));return probe;};
+// Adds the probe to the page, returns what read(probe) measures, then removes the probe.
+const measure=(probe,read)=>{main.append(probe);try{return read(probe);}finally{probe.remove();}};
+// Sets every Scholar row to the height of the tallest row, measured once per question, width and theme.
+export function holdScholarHeights(item,qn){
+  if(!qn)return;
+  const list=main.querySelector('.scholar-rows');if(!list)return;
+  const width=list.getBoundingClientRect().width,key=`rows|${qn.id}@${qn.v}|${width}|${document.documentElement.dataset.theme}`;
+  if(!scholarHold.has(key))scholarHold.set(key,measure(probeAt(width,'scholar-q',screens.scholarRowProbes(item,qn).join('')),
+    p=>Math.max(0,...[...p.querySelectorAll('.scholar-rows > li')].map(li=>{li.style.minHeight='0';return Math.ceil(li.getBoundingClientRect().height);}))));
+  for(const li of list.children)li.style.setProperty('--row-hold',`${scholarHold.get(key)}px`);
+}
+/**
+ * Bind click handlers for the Scholar term list results below the search box.
+ * @param {Element} root the container holding the rendered Scholar list
+ * @param {object} st the current Scholar state
+ * @param {object[]} items the unit items for unit review
+ * @param {Function} open callback to open a Scholar item by id
+ */
+function bindScholarListResults(root,st,items,open){
+  const nextUnitBtn=root.querySelector('#scholar-next-unit');
+  if(nextUnitBtn)nextUnitBtn.onclick=()=>{shared.scholarQuery='';saveScholar(moveScholar(shared.scholarState,{type:'unit',unit:Number(nextUnitBtn.dataset.unit)},shared.scholar));render();window.scrollTo({top:0,behavior:'instant'});focusHeading(main.querySelector('h1'));};
+  const todoBtn=root.querySelector('#scholar-todo');
+  if(todoBtn)todoBtn.onclick=()=>open(todoBtn.dataset.scholarNext);
+  const reviewBtn=root.querySelector('#scholar-review');
+  if(reviewBtn)reviewBtn.onclick=()=>{shared.scholarReview={block:st.block,unit:st.unit,deck:reviewDeck(items),k:0,picks:{}};reviewHints.clear();reviewDraft.clear();render();window.scrollTo({top:0,behavior:'instant'});focusHeading($('#scholar-review-title'));};
+  root.querySelectorAll('[data-scholar-item]').forEach(b=>b.onclick=()=>open(b.dataset.scholarItem));
+  const backBtn=root.querySelector('#back');
+  if(backBtn)backBtn.onclick=()=>navigate('units');
+}
 // Draw the Scholar term list or a term page (or the unit review) into the page and bind its controls.
 export function renderScholar(){
   clearTimeout(shared.picTimer);
@@ -83,13 +117,12 @@ export function renderScholar(){
     const m=listModel(shared.scholar,st,shared.scholarQuery,id=>shared.glossary?.byId.get(id)?.short),items=m.items;
     main.innerHTML=screens.scholarListHtml({...m,block,unit:st.unit,review:items.length>=2,glossOf:id=>shared.glossary?.byId.get(id)||null,query:shared.scholarQuery});
     const search=$('#scholar-search');
-    search.oninput=()=>{shared.scholarQuery=search.value;const pos=search.selectionStart;render();const again=$('#scholar-search');again.focus();again.setSelectionRange(pos,pos);};
-    if($('#scholar-next-unit'))$('#scholar-next-unit').onclick=()=>{shared.scholarQuery='';saveScholar(moveScholar(shared.scholarState,{type:'unit',unit:Number($('#scholar-next-unit').dataset.unit)},shared.scholar));render();window.scrollTo({top:0,behavior:'instant'});focusHeading(main.querySelector('h1'));};
-    if($('#scholar-todo'))$('#scholar-todo').onclick=()=>open($('#scholar-todo').dataset.scholarNext);
-    if($('#scholar-review'))$('#scholar-review').onclick=()=>{shared.scholarReview={block:st.block,unit:st.unit,deck:reviewDeck(items),k:0,picks:{}};reviewHints.clear();reviewDraft.clear();render();window.scrollTo({top:0,behavior:'instant'});focusHeading($('#scholar-review-title'));};
+    search.oninput=()=>{shared.scholarQuery=search.value;const next=listModel(shared.scholar,st,shared.scholarQuery,id=>shared.glossary?.byId.get(id)?.short);
+      const tpl=document.createElement('template');tpl.innerHTML=screens.scholarListHtml({...next,block,unit:st.unit,review:next.items.length>=2,glossOf:id=>shared.glossary?.byId.get(id)||null,query:shared.scholarQuery});
+      const find=main.querySelector('.scholar-find'),tFind=tpl.content.querySelector('.scholar-find');if(!find||!tFind)return;
+      while(find.nextSibling)find.nextSibling.remove();while(tFind.nextSibling)main.append(tFind.nextSibling);bindScholarListResults(main,st,next.items,open);};
     main.querySelectorAll('[name="scholar-unit"]').forEach(r=>r.onchange=()=>{shared.scholarQuery='';saveScholar(moveScholar(shared.scholarState,{type:'unit',unit:Number(r.value)},shared.scholar));keepScroll(render);main.querySelector(`[name="scholar-unit"][value="${r.value}"]`)?.focus({preventScroll:true});});
-    main.querySelectorAll('[data-scholar-item]').forEach(b=>b.onclick=()=>open(b.dataset.scholarItem));
-    $('#back').onclick=()=>navigate('units');
+    bindScholarListResults(main,st,items,open);
     return;
   }
   if(shared.scholarPic.item!==item.id)shared.scholarPic={item:item.id,index:item.picture?.kind==='explore'?-1:0,prev:null,manual:false};

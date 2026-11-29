@@ -17,15 +17,13 @@ import { cardForQuestion, cardKey, manualHas } from './flashcards.mjs';
 import { openTermPop, reviewGloss } from './glossary-ui.mjs';
 import { keyTerms } from './glossary.mjs';
 import { understandingRecord } from './learning.mjs';
-import { centreSheet, headerHeight, navigate, phoneBars, render, showDialog, syncScreens } from './nav.mjs';
+import { centreSheet, headerHeight, keepScroll, navigate, phoneBars, render, showDialog, syncScreens } from './nav.mjs';
 import { saveButton } from './presentation.mjs';
 import * as screens from './screens.mjs';
 import { allSections, currentGroup, noteGroup, sessionOpen } from './session.mjs';
 import { renderGroups } from './setup-ui.mjs';
 
 // ---- Exam Mode. Pure logic in exam.mjs; this part owns the clock, storage and events. ----
-// Re-render without moving the page (results filters, save boxes, marks).
-export function keepScroll(run){const y=window.scrollY;run();window.scrollTo({top:y,behavior:'instant'});}
 // The Exam setup screen's HTML for the current block: its forms, status, blueprint and last result.
 export function examSetupMarkup(){
   const block=currentGroup();

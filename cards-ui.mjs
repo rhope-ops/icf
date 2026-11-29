@@ -6,12 +6,11 @@
 import { shared } from './app-state.mjs';
 import { $, cardStore, main, persist } from './app.mjs';
 import { loadCards, sourceExcerpt } from './data-load.mjs';
-import { keepScroll } from './exam-ui.mjs';
 import { flagCard } from './flags.mjs';
 import { ALL_BLOCKS, MANUAL_ID, MISSED_ID, cardForQuestion, cardKey, cardsInSet, manualHas, moveCards, previewCards, questionSaveBox, removeSavedCard, setHasCard, setsBlockValue, startCards, writeSetCard } from './flashcards.mjs';
 import { openTermPop } from './glossary-ui.mjs';
 import { entryForCard } from './glossary.mjs';
-import { centreSheet, focusHeading, navigate, render, resetNavigationView } from './nav.mjs';
+import { centreSheet, focusHeading, keepScroll, navigate, render, resetNavigationView } from './nav.mjs';
 import { escape } from './presentation.mjs';
 import { openScholar } from './scholar-ui.mjs';
 import { itemForEntry } from './scholar.mjs';

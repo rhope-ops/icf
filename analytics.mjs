@@ -14,6 +14,8 @@ export const toPoolKind = (stored, legacySmart) => POOL_KINDS.includes(stored) ?
 // Fields that only the removed Scholar question mode used (help-free, confidence and confused-pair counts); the
 // Scholar term study of today keeps no stats here. They are dropped on load; every other count stays as it was.
 const SCHOLAR_KEYS=['freeAsked','freeCorrect','confSure','confUnsure','confGuess','guessCorrect','sureWrong'];
+// Maximum number of per-session stats entries kept in browser storage so saved stats stay bounded.
+const MAX_SESSIONS=100;
 /**
  * Check a saved stats record and keep what is valid. A damaged record is dropped on its own and the other
  * records stay. Only an unknown schema or a damaged outer shape starts empty. `dropped` counts what was lost,
@@ -85,7 +87,10 @@ export function recordSession(stats,session) {
   };
   for(const a of session.attempts)score(a.questionId,a.appearance,a.correct);
   for(const c of appearances)if(c.resolved==='revealed')score(c.id,c.appearance,false);
+  delete next.sessions[key];
   next.sessions[key]={...old,seen:[...seen],scored:[...scored],kind:session.kind,activeMs:session.activeMs,finished:session.finished,ended:session.ended};
+  const keys=Object.keys(next.sessions);
+  if(keys.length>MAX_SESSIONS)for(const oldKey of keys.slice(0,keys.length-MAX_SESSIONS))delete next.sessions[oldKey];
   return next;
 }
 // Add up asked and correct counts for one block, in total and for each of its units (exam answers included).

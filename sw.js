@@ -6,28 +6,30 @@
 // Rule 2: the page (index.html) always comes from the network when the network gives one, so a refresh loads the
 //   newest build. Every request of the page is its own network request; the worker only adds a stored answer.
 // Rule 3: the worker starts the app from the copy only when the page request fails, and only with the one build
-//   in its record, and only when every file of that build is stored. The record names the build of the last page
+//   in its record, and only when every Core file of that build is stored. The record names the build of the last page
 //   the worker gave to a tab; when the worker cannot be sure of that, it removes the record, so that an older
 //   build does not start after a newer one ran (saved progress may be newer than an older build).
 //   Each page carries its build number (<meta name="icf-build">, from the app version; it never goes down from one
 //   release to the next). The worker keeps the highest build number given to a tab (the floor, below) and never
 //   records or starts offline a lower one; so two page answers that arrive in reverse order across a release, or an
 //   older page after the record was removed, never make an older build start offline.
-// Rule 4: the save migrations (migrations.json) are not in the first-load copy. The app asks for them only to open a
-//   save of an older version, and keeps that save for the next start when they cannot load (offline). The worker
-//   stores them when the app asks for them; a build is whole without them.
+// Rule 4: the save migrations (migrations.json) are stored only when the app asks for them. Large optional reference
+//   files (scholar-B1..B5.json and source-links.json) are stored on demand or when the page sends 'fill-all'; a build
+//   is whole for offline start once its Core files are stored.
 // Rule 5: a new worker waits; it takes over only when a page starts and tells it to ('activate' message), not as soon
 //   as it is installed. It then serves every open tab of this scope, as the worker before it did.
-// Storage that fails never holds a request, and storage that does not answer holds it for at most a few seconds
-// once; then every request goes to the network.
+// Storage that fails never holds a request, and storage that does not answer enters a 60 s cooldown before storage is
+// tried again; during cooldown every request goes to the network.
 // This file has no build-specific text: a release changes index.html, not this worker.
 // Inputs: fetch and message events from the page, and the page's own file list (index.html, #release-files).
-// Outputs: responses to those fetches (from the network, or from the stored copy when the page request fails) and
-// a stored record of the last build. Run: the browser loads it as the offline worker (app.mjs registers ./sw.js).
+// Outputs: responses to those fetches (from the network, or from the stored copy when the page request fails),
+// offline-status messages to clients, and a stored record of the last build. Run: the browser loads it as the offline
+// worker (app.mjs registers ./sw.js).
 // Network: only the site's own files, in this worker's scope (the page and the files its list names).
 // Writes: the browser's Cache Storage, in two caches (icf-assets-1 for files and icf-release-1 for the build record and the build-number floor).
 // Credentials: none.
-const ASSETS = 'icf-assets-1', META = 'icf-release-1', STORAGE_MS = 1500;
+// FILL_WORKERS = 6 matches the typical browser per-origin parallel connection limit without saturating page fetches.
+const ASSETS = 'icf-assets-1', META = 'icf-release-1', STORAGE_MS = 3500, DEAD_COOLDOWN_MS = 60_000, FILL_WORKERS = 6;
 const scope = self.registration.scope;
 // Turn bytes into a lower-case hex string.
 const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -35,8 +37,12 @@ const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padSta
 const digest = async buffer => hex(await crypto.subtle.digest('SHA-256', buffer));
 // Files of the build list that are stored only when the app asks for them (rule 4).
 const ON_DEMAND = new Set(['migrations.json']);
-// The files of a build list that the first-load copy stores: every listed file except the on-demand ones.
-const precached = files => Object.entries(files).filter(([name]) => !ON_DEMAND.has(name));
+// Large reference files stored on demand or via 'fill-all', not required for first-load offline start.
+const isOptional = name => name === 'source-links.json' || /^scholar-B[1-9]\d*\.json$/.test(name);
+// Core files required for offline start: every listed file except on-demand and optional files.
+const coreEntries = files => Object.entries(files).filter(([name]) => !ON_DEMAND.has(name) && !isOptional(name));
+// Optional files cached on demand or via 'fill-all'.
+const optionalEntries = files => Object.entries(files).filter(([name]) => isOptional(name));
 // The cache key of a file: its address in the scope with the hash as the ?v= tag.
 const keyUrl = (name, hash) => `${scope}${name}?v=${hash}`;
 // True when the value is a file list {name: 12-character hash} that includes app.mjs and has only safe names and hashes.
@@ -52,15 +58,17 @@ function listedFiles(html) {
   try { const files = JSON.parse(found[1]); return validFiles(files) ? files : null; } catch { return null; }
 }
 
-// Storage that did not answer once is not asked again in this worker's life: every request goes to the network.
-let dead = false;
+// Storage that did not answer enters a 60 s cooldown so one slow wake-up does not disable offline mode permanently.
+let deadUntil = 0;
+// True while storage is in cooldown after a timeout.
+const isDead = () => Date.now() < deadUntil;
 // {value} when the step ends in time, {failed: true} when it rejects, {late: true} when it does not answer.
 async function timed(step, ms = STORAGE_MS) {
   let timer;
   const late = new Promise(resolve => { timer = setTimeout(() => resolve({ late: true }), ms); });
   const result = await Promise.race([Promise.resolve(step).then(value => ({ value }), () => ({ failed: true })), late]);
   clearTimeout(timer);
-  if (result.late) dead = true;
+  if (result.late) deadUntil = Date.now() + DEAD_COOLDOWN_MS;
   return result;
 }
 
@@ -172,25 +180,82 @@ async function note(html, arrival) {
   return { id, files };
 }
 /**
- * Store each missing file of the recorded build, one after another, each with a request of its own, then mark the
- * build whole or not whole. Safe to run again: it restores a file that went missing.
+ * Fetch and store each missing file in entries using a bounded worker pool.
+ * @param {Array<[string, string]>} entries pairs of file name and expected 12-char hash.
+ * @returns {Promise<void>} resolves when all workers finish.
+ */
+async function fillEntries(entries) {
+  let next = 0;
+  // Pull entries until exhausted or storage enters cooldown.
+  const run = async () => {
+    while (next < entries.length) {
+      if (isDead()) return;
+      const [name, hash] = entries[next++];
+      try { if (!(await isStored(name, hash))) await storeVerified(name, hash, await fetch(keyUrl(name, hash), { cache: 'no-cache' })); } catch { /* counted below */ }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(FILL_WORKERS, entries.length) }, run));
+}
+/**
+ * Compute the current offline readiness status for the recorded build.
+ * @param {object|null} record the release record, or null.
+ * @returns {Promise<object>} status payload with type, coreReady, fullReady, stored, and total.
+ */
+async function offlineStatus(record) {
+  const empty = { type: 'offline-status', coreReady: false, fullReady: false, stored: 0, total: 0 };
+  if (isDead() || !record?.seen?.files) return empty;
+  try {
+    const assets = await caches.open(ASSETS);
+    const cached = new Set((await assets.keys()).map(request => request.url));
+    const core = coreEntries(record.seen.files), opt = optionalEntries(record.seen.files);
+    const coreStored = core.filter(([name, hash]) => cached.has(keyUrl(name, hash))).length;
+    const optStored = opt.filter(([name, hash]) => cached.has(keyUrl(name, hash))).length;
+    const coreReady = core.length > 0 && coreStored === core.length && !!record.seen.complete;
+    const fullReady = coreReady && optStored === opt.length;
+    return { type: 'offline-status', coreReady, fullReady, stored: coreStored + optStored, total: core.length + opt.length };
+  } catch { return empty; }
+}
+// Broadcast the current offline readiness status to all controlled clients.
+async function broadcastStatus(record) {
+  const status = await offlineStatus(record);
+  const clients = await self.clients.matchAll?.() ?? [];
+  for (const client of clients) client.postMessage(status);
+  return status;
+}
+/**
+ * Store each missing Core file of the recorded build using a worker pool, then mark the build whole or not whole.
+ * Safe to run again: it restores any Core file that went missing and notifies controlled clients when ready.
  * @param {{id: string, files: object}|null} build the build to complete.
- * @returns {Promise<boolean>} true when every file of the build is stored.
+ * @returns {Promise<boolean>} true when every Core file of the build is stored.
  */
 async function fill(build) {
   if (!build) return false;
-  for (const [name, hash] of precached(build.files)) {
-    try { if (!(await isStored(name, hash))) await storeVerified(name, hash, await fetch(keyUrl(name, hash), { cache: 'no-cache' })); } catch { /* counted below */ }
-  }
-  return inTurn(async () => {
+  const core = coreEntries(build.files);
+  await fillEntries(core);
+  const result = await inTurn(async () => {
     const started = epoch, record = await readRecord();
-    if (record?.seen?.id !== build.id) return false; // Another build was recorded while this one was loading.
+    if (record?.seen?.id !== build.id) return { whole: false, record: null }; // Another build was recorded while this one was loading.
     let whole = true;
-    for (const [name, hash] of precached(build.files)) if (!(await isStored(name, hash))) whole = false;
-    if (record.seen.complete !== whole && !(await writeRecord({ ...record, seen: { ...record.seen, complete: whole } }, started))) return false;
-    if (whole) await prune(record);
-    return whole;
+    for (const [name, hash] of core) if (!(await isStored(name, hash))) whole = false;
+    const updated = { ...record, seen: { ...record.seen, complete: whole } };
+    if (record.seen.complete !== whole && !(await writeRecord(updated, started))) return { whole: false, record: null };
+    if (whole) await prune(updated);
+    return { whole, record: updated };
   });
+  if (result.whole && result.record) await broadcastStatus(result.record).catch(() => {});
+  return result.whole;
+}
+/**
+ * Store all Core and Optional files of the recorded build, then broadcast the updated offline status.
+ * @param {{id: string, files: object}|null} build the build to fill completely.
+ * @returns {Promise<{type: string, coreReady: boolean, fullReady: boolean, stored: number, total: number}>} updated status.
+ */
+async function fillAll(build) {
+  if (!build) return broadcastStatus(null).catch(() => offlineStatus(null));
+  await fill(build);
+  await fillEntries(optionalEntries(build.files));
+  const record = await readRecord().catch(() => null);
+  return broadcastStatus(record).catch(() => offlineStatus(null));
 }
 
 /**
@@ -211,7 +276,7 @@ async function page(event, settle) {
     let html = null;
     try { html = await response.clone().text(); } catch { /* handled as not recorded */ }
     if (html !== null) seenFloor = Math.max(seenFloor, buildNumber(html)); // The tab gets this page in every case.
-    const noted = dead || html === null ? { failed: true } : await timed(note(html, arrival), STORAGE_MS * 2);
+    const noted = isDead() || html === null ? { failed: true } : await timed(note(html, arrival), STORAGE_MS * 2);
     if (noted.value) settle(fill(noted.value).catch(() => false));
     // Not recorded. A page with no file list at all (a network sign-in page) leaves the record alone.
     else if (noted.value === null && !/id="release-files"/.test(html)) settle();
@@ -220,7 +285,7 @@ async function page(event, settle) {
   }
   settle();
   // Only a whole record whose build is not below the floor (a newer build that ran is never undercut, rule 3).
-  const record = dead ? null : (await timed((async () => {
+  const record = isDead() ? null : (await timed((async () => {
     const found = await readRecord();
     // The build number comes from the stored page text: a record that an older worker wrote has no build field.
     return found?.seen?.complete && typeof found.seen.html === 'string' && buildNumber(found.seen.html) >= await readFloor() ? found : null;
@@ -274,7 +339,7 @@ self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url);
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const name = url.pathname.slice(new URL(scope).pathname.length), navigation = request.mode === 'navigate';
-  if (dead) { // A page that the network gives now is not recorded, so the record must not outlive it.
+  if (isDead()) { // A page that the network gives now is not recorded, so the record must not outlive it.
     if (navigation && (name === '' || name === 'index.html')) event.respondWith(fetch(request).then(response => {
       if (response.ok) { passed(); event.waitUntil(dropRecord().catch(() => {})); }
       return response;
@@ -292,24 +357,46 @@ self.addEventListener('fetch', event => {
 });
 // Messages from the page.
 // 'activate' (sent to a waiting worker when a page starts): this worker takes over now (rule 5).
-// 'fill' (the network returned, the tab is shown again): complete or repair the recorded build. It never learns
-//   of a new build.
+// 'offline-status': reply with { type, coreReady, fullReady, stored, total } (even during storage cooldown).
+// 'fill' (the network returned, the tab is shown again): complete or repair Core files of the recorded build.
+// 'fill-all': store all Core and Optional files of the recorded build and broadcast the updated offline status.
 // 'stage' with the file list the tab runs (the tab started without this worker: first visit, after the recovery
 //   page, or a reload that went past the worker): record that build when the host's page still names it;
 //   otherwise the worker cannot describe what the tab runs, and the record goes.
-self.addEventListener('message', event => {
+/**
+ * Handle messages from controlled pages ('activate', 'offline-status', 'fill', 'fill-all', 'stage').
+ * @param {ExtendableMessageEvent} event the message event from a client.
+ */
+function handleMessage(event) {
   const data = event.data;
-  if (data?.type === 'activate') return void event.waitUntil(self.skipWaiting());
-  if (dead || (data?.type !== 'fill' && data?.type !== 'stage')) return;
+  if (data?.type === 'activate') { event.waitUntil(self.skipWaiting()); return; }
+  if (data?.type === 'offline-status') {
+    event.waitUntil((async () => {
+      const record = isDead() ? null : await readRecord().catch(() => null);
+      const status = await offlineStatus(record);
+      if (event.ports?.[0]) event.ports[0].postMessage(status);
+      else if (event.source?.postMessage) event.source.postMessage(status);
+    })());
+    return;
+  }
+  if (data?.type === 'fill-all') {
+    event.waitUntil((async () => {
+      const record = isDead() ? null : await readRecord().catch(() => null);
+      const status = await fillAll(isDead() ? null : record?.seen).catch(() => broadcastStatus(null).catch(() => offlineStatus(null)));
+      if (event.ports?.[0]) event.ports[0].postMessage(status);
+    })());
+    return;
+  }
+  if (isDead() || (data?.type !== 'fill' && data?.type !== 'stage')) return;
   event.waitUntil((async () => {
     try {
       const record = await readRecord();
-      if (data.type === 'fill') return void await fill(record?.seen);
+      if (data.type === 'fill') { await fill(record?.seen); return; }
       if (!validFiles(data.files)) return;
       const tabBuild = Number.isSafeInteger(data.build) && data.build > 0 ? data.build : 0;
       seenFloor = Math.max(seenFloor, tabBuild); // The build this tab runs, before anything else.
       await inTurn(() => raiseFloor(tabBuild)).catch(() => {});
-      if (record?.seen && typeof record.seen.html === 'string' && sameFiles(record.seen.files, data.files)) return void await fill(record.seen);
+      if (record?.seen && typeof record.seen.html === 'string' && sameFiles(record.seen.files, data.files)) { await fill(record.seen); return; }
       passed(); await dropRecord(); // First: the record does not name what this tab runs.
       let html = null, arrival = 0;
       try { const response = await fetch(scope, { cache: 'no-cache' }); arrival = ++arrivals; if (response.ok && !response.redirected) html = await response.text(); } catch { /* below */ }
@@ -317,4 +404,5 @@ self.addEventListener('message', event => {
       if (files && sameFiles(files, data.files)) await fill(await note(html, arrival));
     } catch { passed(); try { await dropRecord(); } catch { /* storage unavailable */ } }
   })());
-});
+}
+self.addEventListener('message', handleMessage);

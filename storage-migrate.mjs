@@ -87,13 +87,19 @@ export async function migrateSession(saved, bank) {
   next.version=bank.version;
   return next;
 }
-// Learning and review records migrate from the version list alone (migrationVersions): no migrations file needed.
+/**
+ * Migrate learning records from listed older bank versions to the current bank version and delete superseded keys.
+ * @param {object} records saved understanding records keyed by `<version>/<questionId>`.
+ * @param {object} bank the validated current bank.
+ * @returns {object} migrated understanding records without superseded old-version keys.
+ */
 export function migrateLearning(records, bank) {
   const out = structuredClone(records);
-  for (const r of Object.values(records)) {
+  for (const [oldKey, r] of Object.entries(records)) {
     if (bank.migrationVersions?.includes(r.version) && bank.questions.some(q=>q.id===r.questionId)) {
       const key=`${bank.version}/${r.questionId}`;
       out[key] ??= {...r,version:bank.version};
+      if (oldKey !== key) delete out[oldKey];
     }
   }
   return out;

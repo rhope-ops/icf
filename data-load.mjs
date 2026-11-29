@@ -9,28 +9,32 @@ import { FEATURES } from './settings.mjs';
 import { shared } from './app-state.mjs';
 import { EXCERPT_SCREENS, main, persist, read, releaseFiles } from './app.mjs';
 import { writeWaitingMissed } from './cards-ui.mjs';
-import { keepScroll } from './exam-ui.mjs';
 import { restoreCatalog } from './flashcards.mjs';
 import { restoreGlossary } from './glossary.mjs';
-import { focusHeading, render, syncScreens } from './nav.mjs';
+import { focusHeading, keepScroll, render, syncScreens } from './nav.mjs';
 import { loadScholarGroup } from './scholar-ui.mjs';
 import { blockLoaded, restoreScholar, restoreScholarState } from './scholar.mjs';
 import { migrateBookmarks } from './session.mjs';
 
 // Fetch one of the site's own JSON files by its content tag (so a new build is never mixed with an old one) and parse it.
-export async function fetchJson(path){const tag=releaseFiles[path.slice(2)],response=await fetch(tag?`${path}?v=${tag}`:path,{cache:'no-store'});if(!response.ok)throw Error(`${path} ${response.status}`);return response.json();}
+export async function fetchJson(path){const tag=releaseFiles[path.replace(/^\.?\//,'')],response=await fetch(tag?`${path}?v=${tag}`:path,{cache:tag?'default':'no-store'});if(!response.ok)throw Error(`${path} ${response.status}`);return response.json();}
 // Load the two excerpt modules once (validation and markup); a failure allows a later try.
 function loadExcerptKit(){
+  if(shared.excerptKit)return Promise.resolve(shared.excerptKit);
   return shared.excerptKitLoad ||= Promise.all([import('./sources.mjs'),import('./reader.mjs')]).then(([logic,view])=>(shared.excerptKit={logic,view})).catch(error=>{shared.excerptKitLoad=null;throw error;});
 }
 // Load and check the source-link file once, with the excerpt modules; a failure allows a later try.
-function loadLinks(){return shared.linkLoad ||= Promise.all([loadExcerptKit(),fetchJson('./source-links.json')]).then(([kit,raw])=>(shared.linkData=kit.logic.validateLinks(raw))).catch(error=>{shared.linkLoad=null;throw error;});}
+function loadLinks(){
+  return shared.linkLoad ||= Promise.all([loadExcerptKit(),fetchJson('./source-links.json')])
+    .then(([kit,raw])=>{shared.linkData=kit.logic.validateLinks(raw);shared.linkLoad=null;return shared.linkData;})
+    .catch(error=>{shared.linkLoad=null;throw error;});
+}
 // Callers decide visibility first; this never runs for an unresolved appearance.
 export function sourceExcerpt(q){
   if(!FEATURES.sourceExcerpts)return '';  // switched off: no excerpt, and its modules and file never load
   if(shared.linkData&&shared.excerptKit)return shared.excerptKit.view.excerptHtml(shared.excerptKit.logic.excerptsFor(shared.linkData,q.id));
   if(shared.linkFailed)return '<section class="source-excerpt" aria-label="Source excerpt"><p class="muted">Source excerpt unavailable. Check the connection.</p></section>';
-  loadLinks().then(()=>{if(EXCERPT_SCREENS.includes(shared.step))keepScroll(render);}).catch(()=>{shared.linkFailed=true;if(EXCERPT_SCREENS.includes(shared.step))keepScroll(render);});
+  if(!shared.linkLoad)loadLinks().then(()=>{shared.linkFailed=false;if(EXCERPT_SCREENS.includes(shared.step))keepScroll(render);}).catch(()=>{shared.linkFailed=true;if(EXCERPT_SCREENS.includes(shared.step))keepScroll(render);});
   return '<section class="source-excerpt" aria-label="Source excerpt" aria-busy="true"><p class="muted">Loading source…</p></section>';
 }
 // Draws the screen again for content that arrived late, where that content shows, and puts focus back on the same control; when focus could not be kept, the next render shows the content instead.

@@ -22,12 +22,12 @@ import { closeTermPop, placeTermPop } from './glossary-ui.mjs';
 import { markMissed, restoreReview, restoreUnderstanding, sessionMissedIds, understandingRecord } from './learning.mjs';
 import { INTENT_MS, MAIN_SCREEN, TOP_REVEAL, confirmDialog, dropKey, returnDialogFocus, intent, keepTopBar, navOnly, navigate, openDrops, phoneBars, render, screenAvailable, setDrop, showDialog, studyTarget, topRow, updateTopRow } from './nav.mjs';
 import { toolsMenu } from './presentation.mjs';
-import { openScholar } from './scholar-ui.mjs';
+import { holdScholarHeights, openScholar, scholarHold } from './scholar-ui.mjs';
 import { itemById } from './scholar.mjs';
 import * as screens from './screens.mjs';
 import { allSections, noteGroup, pauseStudy, resumeStudy, save, saveUnderstanding, send, servedGroup, sessionDone, sessionOpen, updateStats, updateStudy } from './session.mjs';
 import { migrateLearning, migrateReview, migrateSession, persistence, restoreSession, savedBoolean, validateBank, withMigrations } from './storage.mjs';
-import { holdScholarHeights, positionStudyQuestion, scholarHold, updateTrack } from './study-ui.mjs';
+import { positionStudyQuestion, updateTrack } from './study-ui.mjs';
 // Short for document.querySelector: return the first page element that matches the selector.
 export const $ = s => document.querySelector(s);
 export const main = $('#main'), dialog = $('#dialog');
@@ -36,10 +36,14 @@ try { shared.local = window.localStorage; } catch { shared.local = { getItem(){t
 export const store = persistence(shared.local);
 // Read one saved value through the storage layer; show the storage notice when the read fails and return the value or fallback.
 export function read(key, fallback) { const r = store.read(key, fallback); if (r.error) notice(r.error); return r.value; }
+// Tracks whether the current #storage-notice came from a transient write failure and can clear on the next clean save.
+let transientNotice = false;
 // Show a message in the page's storage notice area; an empty message clears it.
-export function notice(message) { $('#storage-notice').textContent = message || ''; }
-// Write one saved value. A failed write shows the storage notice and returns false; success leaves other notices in place.
-export function persist(key, value) { const error = store.write(key, value); if (error) notice(error); return !error; }
+export function notice(message, transient = false) { transientNotice = Boolean(message) && transient; $('#storage-notice').textContent = message || ''; }
+// Clear a transient write-error notice after a subsequent clean save.
+export function clearTransientNotice() { if (transientNotice) notice(''); }
+// Write one saved value. A failed write shows a transient storage notice and returns false; success clears a transient notice.
+export function persist(key, value) { const error = store.write(key, value); if (error) notice(error, true); else clearTransientNotice(); return !error; }
 shared.theme=window.icfTheme.choice;
 // Dark theme switch: a row of the gear menu (the light/dark toggle sits with the other settings).
 const themeSwitch=document.querySelector('#settings-dark');
@@ -122,7 +126,7 @@ shared.reviewOpen=new Set();shared.exam=null;shared.examOpen=new Set();shared.ex
 shared.excerptKit=null;shared.excerptKitLoad=null;shared.linkData=null;shared.linkLoad=null;shared.linkFailed=false;export const EXCERPT_SCREENS=['study','results','missed-review','exam-results','flash-card'];  // screens that can show a source excerpt or key terms
 shared.lastStudy=null;
 shared.session=null;shared.step=shared.profile.visited ? 'blocks' : 'welcome';shared.groupId=null;shared.sections=[];shared.poolSize=DEFAULTS.poolSize;shared.filter=DEFAULTS.filter;shared.mode=DEFAULTS.mode;
-shared.last=performance.now();shared.modalWasRunning=false;shared.hiddenWasRunning=false;shared.lastSaved=0;
+shared.last=performance.now();shared.modalWasRunning=false;shared.hiddenWasRunning=false;shared.lastSaved=0;shared.crossTabPaused=false;
 // Last studied block: saved when a question session, a block's flash cards, an exam or a
 // marked review starts. Opening a block's Mode screen or the Glossary does not count. The Blocks list
 // opens this block; an unknown block or one without questions falls back to the first block.
@@ -131,7 +135,34 @@ shared.lastGroup=null;
 shared.attemptsGroup=null;
 // An open gear menu pauses the question; closing it resumes.
 shared.menuWasRunning=false;
+// Update the Settings menu offline-copy status line and Download button state.
+function showOfflineStatus(status) {
+  const row = $('#offline-status'), btn = $('#offline-fill');
+  if (!row || !btn) return;
+  if (status?.fullReady) { row.textContent = 'Offline copy: all files ready'; btn.disabled = true; }
+  else if (status?.coreReady) { row.textContent = `Offline copy: core ready (${status.stored}/${status.total})`; btn.disabled = false; }
+  else if (typeof status?.stored === 'number' && status?.total) { row.textContent = `Offline copy: ${status.stored}/${status.total}`; btn.disabled = false; }
+  else { row.textContent = 'Offline copy: not ready'; btn.disabled = false; }
+}
+// Send a message to the active service worker with a MessageChannel port so replies update #offline-status.
+function askOfflineWorker(type) {
+  navigator.serviceWorker.ready.then(reg => {
+    const worker = navigator.serviceWorker.controller || reg.active;
+    if (!worker) { showOfflineStatus(null); return; }
+    const ch = new MessageChannel();
+    ch.port1.onmessage = e => { if (e.data?.type === 'offline-status') showOfflineStatus(e.data); };
+    worker.postMessage({ type }, [ch.port2]);
+  }).catch(() => showOfflineStatus(null));
+}
+// Query the active service worker for offline-cache readiness and update the Settings status row.
+function requestOfflineStatus() {
+  const row = $('#offline-status'), btn = $('#offline-fill');
+  if (!row || !btn) return;
+  if (!('serviceWorker' in navigator)) { row.textContent = 'Offline copy: unavailable'; btn.disabled = true; return; }
+  askOfflineWorker('offline-status');
+}
 export const tools=toolsMenu({toggle:$('#tools-toggle'),panel:$('#tools-panel'),onChange:open=>{
+  if(open)requestOfflineStatus();
   if(open&&!shared.menuWasRunning&&shared.step==='study'&&shared.session&&!shared.session.paused){shared.menuWasRunning=true;send({type:'pause'},false);}
   else if(!open&&shared.menuWasRunning){shared.menuWasRunning=false;if(shared.step==='study'&&shared.session&&!shared.session.ended)send({type:'resume'},false);}
 }});
@@ -150,8 +181,12 @@ document.addEventListener('keydown',event=>{
   const index=shared.exam.index;sendExam(ev);
   if(shared.step==='exam'&&shared.exam.index!==index){$('#exam-stem')?.focus({preventScroll:true});showExamQuestion();}
 });
-document.addEventListener('pointerdown',event=>{if(tools.isOpen()&&!event.target.closest('header'))tools.close();}); installStudyKeys(()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&shared.session.viewIndex==null&&!dialog.open&&!tools.isOpen(),()=>main.querySelectorAll('[data-answer]'));  // study keys 1-4
-$('#tools-panel').addEventListener('click',event=>{if(event.target.closest('button'))tools.close();});
+document.addEventListener('pointerdown',event=>{if(tools.isOpen()&&!event.target.closest('header'))tools.close();}); installStudyKeys(()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&shared.session.viewIndex==null&&!dialog.open&&!tools.isOpen(),()=>main.querySelectorAll('[data-answer]'),{active:()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&!dialog.open&&!tools.isOpen()&&!shared.termPop,root:main});  // study keys 1-4 and silent shortcuts
+$('#tools-panel').addEventListener('click',event=>{if(event.target.closest('button:not(#offline-fill)'))tools.close();});
+// Close the gear menu when keyboard focus leaves both the panel and its toggle button.
+const closeMenuOnBlur=event=>{const next=event.relatedTarget;if(tools.isOpen()&&next&&!$('#tools-panel').contains(next)&&next!==$('#tools-toggle'))tools.close();};
+$('#tools-panel').addEventListener('focusout',closeMenuOnBlur);$('#tools-toggle').addEventListener('focusout',closeMenuOnBlur);
+if($('#offline-fill'))$('#offline-fill').onclick=()=>{if(!('serviceWorker' in navigator))return;const row=$('#offline-status');if(row)row.textContent='Offline copy: downloading…';askOfflineWorker('fill-all');};
 // An empty section choice the reader made survives one Random/Smart redraw of the Mode screen (setup-ui.renderMode).
 shared.keepEmptySections=false;
 // Card writes go through this store (see flashcards.mjs, Saving cards).
@@ -235,8 +270,16 @@ document.addEventListener('pointerdown',e=>{if(shared.termPop&&!shared.termPop.e
 // Each data URL carries this build's content hash (index.html, #release-files), so code and data always match and
 // sw.js can keep a checked offline copy. Without the list (a host that serves the files as they are) the plain path is used.
 export const releaseFiles=(()=>{try{return JSON.parse(document.getElementById('release-files').textContent);}catch{return {};}})();
+// Browser storage keys whose cross-tab updates must pause this tab so two open tabs do not overwrite progress.
+const CROSS_TAB_KEYS=new Set(['session','exam','stats'].map(k=>APP.storagePrefix+k));
+window.addEventListener('storage',event=>{
+  if(event.key!==null&&!CROSS_TAB_KEYS.has(event.key))return;
+  shared.crossTabPaused=true;
+  if(shared.session&&!shared.session.paused)shared.session=transition(shared.session,{type:'pause'});
+  notice('Progress was updated in another tab. Reload this tab before continuing.');
+});
 setInterval(()=>{
-  examTick();
+  if(!shared.crossTabPaused)examTick();
   const now=performance.now(),ms=now-shared.last;shared.last=now;
   if (!shared.session || shared.step!=='study' || shared.session.paused || document.hidden || dialog.open) return;
   const before=shared.session.current,signature=JSON.stringify([before?.appearance,before?.stage,before?.resolved]);
@@ -248,9 +291,10 @@ setInterval(()=>{
 },200);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){shared.hiddenWasRunning=shared.step==='study'&&shared.session&&!shared.session.paused;if(shared.hiddenWasRunning)send({type:'pause'},false);}
-  else{shared.last=performance.now();if(shared.hiddenWasRunning&&shared.step==='study'&&!dialog.open)send({type:'resume'});shared.hiddenWasRunning=false;examTick();}
+  else{shared.last=performance.now();if(shared.hiddenWasRunning&&shared.step==='study'&&!dialog.open)send({type:'resume'});shared.hiddenWasRunning=false;if(!shared.crossTabPaused)examTick();}
 });
-window.addEventListener('pagehide',()=>{if(shared.session){shared.session=transition(shared.session,{type:'pause'});save();}});
+window.addEventListener('pagehide',()=>{if(!shared.crossTabPaused&&shared.session){shared.session=transition(shared.session,{type:'pause'});save();}});
+window.addEventListener('online',()=>{shared.linkFailed=false;if(shared.bank&&(!shared.glossary||!shared.scholar))loadExtras().catch(()=>{});});
 try {
   // Offline copy: not awaited, never blocks or fails the start; without workers (an embedding page, private modes) the app runs from the network.
   // A page that started without the worker (first visit, after the recovery page, a reload past the worker) tells
@@ -259,7 +303,9 @@ try {
   try { const fresh=!navigator.serviceWorker.controller,tell=message=>navigator.serviceWorker.ready.then(r=>r.active?.postMessage(message)).catch(()=>{});
     // A new worker waits (sw.js rule 5): a page start is the safe point for it to take over (now, or once it is installed).
     const activate=worker=>{const go=()=>worker.state==='installed'&&(worker.postMessage({type:'activate'}),true);if(worker&&!go())worker.addEventListener('statechange',go);};navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{activate(r.waiting||r.installing);if(fresh)tell({type:'stage',files:releaseFiles,build:Number(document.querySelector('meta[name="icf-build"]')?.content)||0});}).catch(()=>{});
+    navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data?.type==='offline-status')showOfflineStatus(e.data);});
     window.addEventListener('online',()=>tell({type:'fill'}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)tell({type:'fill'});}); } catch {}
+  requestOfflineStatus();
   shared.bank=validateBank(withFeatures(await fetchJson('./questions.json')));
   // Only blocks with questions show anywhere in the app.
   shared.bank.blocks=shared.bank.blocks.filter(b=>shared.bank.questions.some(q=>q.block===b.id));
@@ -291,7 +337,7 @@ try {
 } catch (error) {
   // Offline is the likely cause only when the browser reports it; Diagnostics needs a bank.
   const offline=navigator.onLine===false;
-  main.innerHTML=`<h1>Study content could not be opened.</h1><p>${offline?'You are offline. Connect to the Internet, then reload.':'Reload the page. If this message stays, your saved progress is still on this device.'}</p><div class="actions"><button class="primary" id="reload-app">Reload</button></div>`;
+  main.innerHTML=`<h1>Study content could not be opened.</h1><p>${offline?'You are offline. Connect to the Internet, then reload.':'Reload the page. If this message stays, your saved progress is still on this device.'}</p><div class="actions"><button class="primary" id="reload-app">Reload</button><a class="link-button" href="./refresh.html">Refresh app files</a></div>`;
   $('#reload-app').onclick=()=>location.reload();
   document.querySelectorAll('[data-screen-link]').forEach(b=>b.setAttribute('aria-disabled','true'));
 }

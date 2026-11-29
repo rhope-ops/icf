@@ -9,12 +9,11 @@ import { shared } from './app-state.mjs';
 import { $, dialog, main, tools } from './app.mjs';
 import { bindSave, catalogCards, flashToast, toggleManual } from './cards-ui.mjs';
 import { questionsForMode, shuffle } from './engine.mjs';
-import { keepScroll } from './exam-ui.mjs';
 import { examLive } from './exam.mjs';
 import { flagCard } from './flags.mjs';
 import { cardForQuestion, cardKey, manualHas } from './flashcards.mjs';
 import { keyTerms, popover, searchEntries } from './glossary.mjs';
-import { focusHeading, navigate, phoneBars, render } from './nav.mjs';
+import { focusHeading, keepScroll, navigate, phoneBars, render } from './nav.mjs';
 import { flagButton, saveButton } from './presentation.mjs';
 import { openScholar } from './scholar-ui.mjs';
 import { itemForEntry } from './scholar.mjs';
@@ -42,7 +41,9 @@ export function renderGlossary() {
   // Back to the card the entry was opened from (Card N), while that card session is still open.
   if(shared.glossReturn&&!shared.flashPreview)shared.glossReturn=null;
   const toCard=shared.glossReturn?`Card ${shared.flashPreview.index+1}`:'';
-  main.innerHTML=screens.glossaryHtml({block:currentGroup(), replacing:sessionOpen(), g:shared.glossary, list:searchEntries(shared.glossary,{query:shared.glossQuery,unit:shared.glossSection}).filter(e=>e.block===shared.groupId), query:shared.glossQuery, unit:shared.glossSection, entry, questionCount:e=>{const qs=glossQuestions(e);return {standard:questionsForMode(qs,'Unassisted').length,hard:questionsForMode(qs,'Hard').length};}, save, flag, toCard, group:shared.glossGroup, scholar:Boolean(entry&&itemForEntry(shared.scholar,shared.groupId,entry.id))});
+  // Build the arguments passed to screens.glossaryHtml for initial render and in-place search updates.
+  const glossArgs=()=>({block:currentGroup(), replacing:sessionOpen(), g:shared.glossary, list:searchEntries(shared.glossary,{query:shared.glossQuery,unit:shared.glossSection}).filter(e=>e.block===shared.groupId), query:shared.glossQuery, unit:shared.glossSection, entry, questionCount:e=>{const qs=glossQuestions(e);return {standard:questionsForMode(qs,'Unassisted').length,hard:questionsForMode(qs,'Hard').length};}, save, flag, toCard, group:shared.glossGroup, scholar:Boolean(entry&&itemForEntry(shared.scholar,shared.groupId,entry.id))});
+  main.innerHTML=screens.glossaryHtml(glossArgs());
   // Open the entry with this id and move focus to its term heading.
   const openEntry=id=>{shared.glossEntry=id;render();window.scrollTo({top:0,behavior:'instant'});focusHeading($('#gloss-term'));};
   main.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>openEntry(b.dataset.entry));
@@ -62,7 +63,10 @@ export function renderGlossary() {
     return;
   }
   const search=$('#gloss-search');
-  search.oninput=()=>{shared.glossQuery=search.value;const pos=search.selectionStart;render();const again=$('#gloss-search');again.focus();again.setSelectionRange(pos,pos);};
+  search.oninput=()=>{shared.glossQuery=search.value;const tpl=document.createElement('template');tpl.innerHTML=screens.glossaryHtml(glossArgs());
+    const count=main.querySelector('.status.count'),tCount=tpl.content.querySelector('.status.count');if(count&&tCount)count.textContent=tCount.textContent;
+    const list=main.querySelector('.gloss-list'),tList=tpl.content.querySelector('.gloss-list');if(list&&tList){list.innerHTML=tList.innerHTML;list.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>openEntry(b.dataset.entry));}
+    const az=main.querySelector('nav.az'),tAz=tpl.content.querySelector('nav.az');if(az&&tAz)az.innerHTML=tAz.innerHTML;};
   main.querySelectorAll('[name="gloss-unit"]').forEach(r=>r.onchange=()=>{shared.glossSection=Number(r.value);keepScroll(render);main.querySelector(`[name="gloss-unit"][value="${shared.glossSection}"]`)?.focus({preventScroll:true});});
   main.querySelectorAll('[name="gloss-group"]').forEach(r=>r.onchange=()=>{shared.glossGroup=r.value;keepScroll(render);main.querySelector(`[name="gloss-group"][value="${shared.glossGroup}"]`)?.focus({preventScroll:true});});
   if($('#back'))$('#back').onclick=()=>navigate('units');
@@ -122,7 +126,7 @@ export function openTermPop(button,{phase,ref:seeRef=null,block=shared.groupId})
   draw();document.body.append(el);shared.termPop={el,from:button};
   if(!shared.termWasRunning&&shared.step==='study'&&shared.session&&!shared.session.paused&&!shared.session.ended){shared.termWasRunning=true;send({type:'pause'},false);}
   el.addEventListener('focusout',e=>{if(shared.termPop?.el===el&&e.relatedTarget&&!el.contains(e.relatedTarget))closeTermPop();});
-  if(phoneBars())el.classList.add('sheet');
+  if(phoneBars()){el.classList.add('sheet');el.setAttribute('aria-modal','true');}
   else placeTermPop();
   el.querySelector('#term-pop-close').focus({preventScroll:true});
 }

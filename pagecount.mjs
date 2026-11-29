@@ -6,9 +6,9 @@
 // Credentials: none (the site token is public: it is in the page source of every site that uses the service)
 
 /**
- * The page-count settings: the one place to change them (a new Site address, or a new token after a token
- * rotation in the Cloudflare dashboard). Only the public Site is counted; a preview copy, a local copy and any other
- * host load nothing.
+ * The page-count settings: updated during the site build for a new Site address or a token rotation in the
+ * Cloudflare dashboard. Only the public Site is counted; a preview copy, a local copy and any other host load
+ * nothing.
  * - siteHost: the exact host name of the public Site.
  * - sitePath: the Site's folder on that host, with a slash at each end ('/' when the Site is the whole host).
  * - beaconUrl: the Cloudflare beacon script.

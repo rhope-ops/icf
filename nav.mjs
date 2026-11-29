@@ -24,6 +24,8 @@ import { positionStudyQuestion, renderMissedReview, renderPreviousAttempts, rend
 
 // True on a phone-width window.
 const mobileNavigation = () => window.matchMedia(PHONE_QUERY).matches;
+// Re-render without moving the page (results filters, save boxes, marks).
+export function keepScroll(run){const y=window.scrollY;run();window.scrollTo({top:y,behavior:'instant'});}
 // On phones, moves focus and scroll to the top of the new screen, or to the question on the study screen.
 export function resetNavigationView() {
   if (!mobileNavigation()) return;

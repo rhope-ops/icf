@@ -5,9 +5,10 @@
 // Network: none (the download is a local file made in the browser).
 // Writes: browser storage through store and persist(), the shared flags, the page DOM, a downloaded file.
 // Credentials: none.
+import { DEFAULTS } from './settings.mjs';
 import { shared } from './app-state.mjs';
 import { restoreStats } from './analytics.mjs';
-import { $, dialog, main, notice, persist, read, scholarDraft, store, syncThemeSwitch } from './app.mjs';
+import { $, clearTransientNotice, dialog, main, notice, persist, read, reviewDraft, reviewHints, scholarDraft, scholarHints, store, syncThemeSwitch } from './app.mjs';
 import { diagnosticReport } from './diagnostics.mjs';
 import { restoreCardSets } from './flashcards.mjs';
 import { closeTermPop } from './glossary-ui.mjs';
@@ -57,7 +58,8 @@ export function flagCard(q, context) {
 export function writeFlags(key, entry) {
   const result = updateFlags(store, shared.flags, key, entry);
   shared.flags = result.flags;
-  if (result.error) notice(result.error);
+  if (result.error) notice(result.error, true);
+  else clearTransientNotice();
   if ($('#flag-error')) $('#flag-error').textContent = result.error || '';
   return !result.error;
 }
@@ -72,14 +74,20 @@ export function diagnostics() {
   const browser=/Edg\//.test(ua)?'Edge':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'Other';
   return diagnosticReport({deviceId,platform,browser,version:shared.bank.version,flags:shared.flags,session:shared.session});
 }
-// Delete Local Data: clear storage, then return every saved setting and record to its fresh-device value.
+/**
+ * Delete Local Data: clear browser storage and return every saved setting and in-memory state field to its fresh-device value.
+ */
 export function resetLocalData() {
   // A failed clear stops here: the data is still on the device, so the app must not look reset.
-  const failed = store.clear(); if (failed) { notice(failed); return; }
+  const failed = store.clear(); if (failed) { notice(failed, true); return; }
   shared.theme=window.icfTheme.defaultChoice;window.icfTheme.set(shared.theme);syncThemeSwitch();
   shared.pinQuestion=true;document.documentElement.dataset.pinQuestion='true';$('#settings-pin-question').checked=true;
-  shared.profile={nickname:'',visited:false};shared.flags={};shared.session=null;shared.understanding={};shared.stats=restoreStats(null);shared.poolKind='random';shared.missedReview=null;shared.modalWasRunning=false;
-  shared.cardSets=restoreCardSets();shared.flashPreview=null;shared.flashSetId=null;shared.flashMessage='';shared.dynamicCards=true;shared.pickSetId=null;shared.pendingCard=null;shared.missedWaiting.clear();shared.glossReturn=null;shared.glossEntry=null;shared.glossQuery='';shared.glossSection=0;closeTermPop();shared.scholarState=null;shared.scholarPending=null;shared.scholarReturn=null;shared.lastPlace=null;scholarDraft.clear();shared.scholarOpenFor=null;
-  shared.exam=null;shared.examHistory=[];shared.examCycles={schema:1,blocks:{}};shared.lastGroup=null;shared.examFilter='missed';shared.resultsKind='study';
+  shared.profile={nickname:'',visited:false};shared.flags={};shared.session=null;shared.understanding={};shared.stats=restoreStats(null);shared.poolKind='random';shared.missedReview=null;shared.modalWasRunning=false;shared.hiddenWasRunning=false;shared.menuWasRunning=false;shared.termWasRunning=false;shared.crossTabPaused=false;
+  shared.cardSets=restoreCardSets();shared.flashPreview=null;shared.flashSetId=null;shared.flashMessage='';shared.dynamicCards=true;shared.pickSetId=null;shared.pendingCard=null;shared.missedWaiting.clear();shared.setsView=null;shared.setsReturn='blocks';
+  shared.glossReturn=null;shared.glossEntry=null;shared.glossQuery='';shared.glossSection=0;shared.glossGroup='unit';closeTermPop();
+  shared.scholarState=null;shared.scholarPending=null;shared.scholarReturn=null;shared.lastPlace=null;shared.scholarQuery='';shared.scholarReview=null;shared.scholarOpen={};shared.scholarOpenFor=null;shared.scholarPic={item:null,index:0,prev:null};shared.scholarPicOpen=null;scholarDraft.clear();scholarHints.clear();reviewHints.clear();reviewDraft.clear();
+  shared.reviewOpen.clear();shared.exam=null;shared.examOpen.clear();shared.examHistory=[];shared.examCycles={schema:1,blocks:{}};shared.examNavOpen=false;shared.examAnnounced=null;shared.lastGroup=null;shared.lastStudy=null;shared.attemptsGroup=null;shared.examFilter='missed';shared.resultsKind='study';
+  shared.targetedPoolSize='all';shared.quizScope='all';shared.poolSize=DEFAULTS.poolSize;shared.filter=DEFAULTS.filter;shared.mode=DEFAULTS.mode;
+  notice('');
   navigate('welcome');
 }
