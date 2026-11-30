@@ -16,11 +16,8 @@ import { openScholar } from './scholar-ui.mjs';
 import { itemForEntry } from './scholar.mjs';
 import * as screens from './screens.mjs';
 
-// The block filter of the saved card sets: the reader's choice while its block stays open, else the open block (or all).
-export const setsGroup = () => shared.setsView && shared.setsView.for === shared.groupId ? shared.setsView.value : shared.groupId ?? ALL_BLOCKS;
-// Bind a card-set block filter (select element by ID): keep the choice for the open block, redraw, keep focus.
-export function bindSetsGroup(id) { const select = $(`#${id}`); if (!select) return;
-  select.onchange = () => { shared.setsView = {for:shared.groupId, value:setsBlockValue(select.value)}; keepScroll(render); $(`#${id}`)?.focus({preventScroll:true}); }; }
+// The block scope of the saved card sets: always the open block (or all when opened from Blocks).
+export const setsGroup = () => shared.groupId ?? ALL_BLOCKS;
 // The cards that can be studied now (previewCards over the loaded catalog). Before the glossary is in: none, and the call
 // starts its load (a card need), or tries it again after a failure.
 export function catalogCards(){
@@ -102,8 +99,7 @@ export function flashToast(text,row){
  */
 export function renderSavedCardSets() {
   const catalog = catalogCards();
-  main.innerHTML = screens.savedSetsScreenHtml({library:shared.cardSets, catalog, back:shared.setsReturn==='units'?'Flash cards':'Blocks', blocks:shared.bank.blocks, block:setsGroup()});
-  bindSetsGroup('sets-block');
+  main.innerHTML = screens.savedSetsScreenHtml({library:shared.cardSets, catalog, back:shared.setsReturn==='units'?'Flash cards':'Blocks', block:setsGroup()});
   $('#cards-home').onclick = () => navigate(shared.setsReturn === 'units' && shared.groupId ? 'cards-setup' : 'blocks');
   main.querySelectorAll('[data-open-set]').forEach(button => button.onclick = () => {
     const set = shared.cardSets.sets.find(s => s.id === button.dataset.openSet);

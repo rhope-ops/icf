@@ -87,7 +87,7 @@ test('term pop-up: a one-sentence summary, More for the rest, and Save beside th
   assert.ok(css.includes('& .small,& .save-btn{min-height:44px;width:44px;height:44px;padding:0;margin:0;flex:0 0 44px}'), '44 px targets');
 });
 
-test('saved cards by block: a block filter (current block by default, All blocks), headings per block (2.1.72)', () => {
+test('saved cards by block: strictly scoped to the current block with no cross-block dropdown', () => {
   const catalog = [{questionId: 'B1-U1-Q001', term: 'Alpha', definition: 'a', block: 1, units: [1]}, {questionId: 'B4-U2-Q002', term: 'Delta', definition: 'd', block: 4, units: [2]},
     {questionId: 'B4-U3-Q003', term: 'Echo', definition: 'e', block: 4, units: [3]}];
   let lib = flashcards.restoreCardSets();
@@ -99,23 +99,22 @@ test('saved cards by block: a block filter (current block by default, All blocks
   assert.equal(flashcards.cardsInSet(manual, catalog, flashcards.ALL_BLOCKS).length, 3);
   assert.equal(flashcards.cardsInSet(manual, catalog).length, 3, 'default: every block');
   assert.equal(flashcards.cardBlock('B12-U1-Q1'), 12);
-  const blocksList = [{id: 1, title: 'One'}, {id: 4, title: 'Four'}];
-  const html = flashcards.savedSetsHtml(lib, catalog, {blocks: blocksList, block: 4});
-  assert.match(html, /<select id="sets-block"><option value="all">All blocks<\/option><option value="1">Block 1 · One<\/option><option value="4" selected>Block 4 · Four<\/option><\/select>/);
+  const html = flashcards.savedSetsHtml(lib, catalog, {block: 4});
+  assert.doesNotMatch(html, /<select id="sets-block">/);
+  assert.match(html, /Block 4 · Flash cards/);
   assert.match(html, /2 cards in Block 4/);
   assert.match(html, /<h3 class="label set-block">Block 4<\/h3><ul><li><span>Delta/);
   assert.doesNotMatch(html, /Alpha/);
-  const all = flashcards.savedSetsHtml(lib, catalog, {blocks: blocksList, block: flashcards.ALL_BLOCKS});
-  assert.match(all, /<option value="all" selected>All blocks/);
+  const all = flashcards.savedSetsHtml(lib, catalog, {block: flashcards.ALL_BLOCKS});
+  assert.doesNotMatch(all, /<select id="sets-block">/);
   assert.ok(all.indexOf('>Block 1</h3>') < all.indexOf('>Block 4</h3>'), 'one heading per block, in block order');
   assert.match(all, /3 cards in all blocks/);
-  assert.equal(flashcards.setsBlockValue('all'), flashcards.ALL_BLOCKS);assert.equal(flashcards.setsBlockValue('4'), 4);
-  // Card setup: the same filter above the set rows; counts follow it.
-  const setup = screens.cardsSetupHtml({block: {id: 4, title: 'Four', units: []}, blocks: blocksList, library: lib, pickSetId: null, catalog, units: [], counts: {all: '', units: {}}, setsBlock: 1});
-  assert.match(setup, /<select id="setup-sets-block">[^]*<option value="1" selected>/);
-  assert.match(setup, /<strong>Manual<\/strong>[^]*?1 card</);
-  // The app: default = the current block; a choice holds while that block stays current; Study set uses the view.
-  assert.match(app, /const setsGroup = \(\) => shared\.setsView && shared\.setsView\.for === shared\.groupId \? shared\.setsView\.value : shared\.groupId \?\? ALL_BLOCKS;/);
+  // Card setup: scoped strictly to the current block with no cross-block dropdown.
+  const setup = screens.cardsSetupHtml({block: {id: 4, title: 'Four', units: []}, library: lib, pickSetId: null, catalog, units: [], counts: {all: '', units: {}}});
+  assert.doesNotMatch(setup, /<select id="setup-sets-block">/);
+  assert.match(setup, /<strong>Manual<\/strong>[^]*?2 cards</);
+  // The app: setsGroup is strictly the current block (or ALL_BLOCKS when opened outside a block).
+  assert.match(app, /const setsGroup = \(\) => shared\.groupId \?\? ALL_BLOCKS;/);
   assert.match(app, /const cards = cardsInSet\(set,catalog,setsGroup\(\)\);/);
   assert.match(app, /cardsInSet\(shared\.cardSets\.sets\.find\(set => set\.id === shared\.pickSetId\),catalogCards\(\),setsGroup\(\)\)/);
 });

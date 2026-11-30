@@ -6,7 +6,7 @@
 import { shared } from './app-state.mjs';
 import { toPoolKind } from './analytics.mjs';
 import { $, main, notice, persist } from './app.mjs';
-import { bindSetsGroup, cardsFor, catalogCards, setsGroup } from './cards-ui.mjs';
+import { cardsFor, catalogCards, setsGroup } from './cards-ui.mjs';
 import { blockQuestionsLoaded, loadBlockQuestions } from './data-load.mjs';
 import { eligible, questionsForMode } from './engine.mjs';
 import { beginExam, examSetupMarkup } from './exam-ui.mjs';
@@ -150,9 +150,8 @@ export function renderCardsSetup() {
   // A set with no cards in the chosen block cannot stay picked (its radio is disabled).
   if (!pick || !cardsInSet(pick,catalogCards(),setsGroup()).length) shared.pickSetId = null;
   if (shared.pickSetId) shared.sections = []; else if (!shared.sections.length) shared.sections = allSections();
-  main.innerHTML = screens.cardsSetupHtml({block:currentGroup(), blocks:shared.bank.blocks, library:shared.cardSets, pickSetId:shared.pickSetId, catalog:catalogCards(), units:shared.sections, counts:sectionCounts(true), setsBlock:setsGroup()});
-  bindSetsGroup('setup-sets-block');
-  // The cards to study: the picked set's cards in the block filter, or the cards of the selected units.
+  main.innerHTML = screens.cardsSetupHtml({block:currentGroup(), library:shared.cardSets, pickSetId:shared.pickSetId, catalog:catalogCards(), units:shared.sections, counts:sectionCounts(true)});
+  // The cards to study: the picked set's cards in this block, or the cards of the selected units.
   const cardPool = () => shared.pickSetId ? cardsInSet(shared.cardSets.sets.find(set => set.id === shared.pickSetId),catalogCards(),setsGroup()) : cardsFor(available('Unassisted'));
   // Clear a set pick when units are chosen, then show the card count and enable Study when there are cards.
   const count = () => {
