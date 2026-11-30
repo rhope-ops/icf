@@ -6,7 +6,7 @@
 // Credentials: none.
 import { LABEL } from './settings.mjs';
 import { MISSED_SET, MANUAL_SET } from './storage.mjs';
-import { escape, plural } from './presentation.mjs';
+import { escape, plural, nextLabel } from './presentation.mjs';
 
 export const MISSED_ID = MISSED_SET.id, MANUAL_ID = MANUAL_SET.id;
 // Saved cards by block: the one library holds every block's cards, and each view shows one block
@@ -56,6 +56,6 @@ export function savedSetsHtml(library, catalog, { block = ALL_BLOCKS } = {}) {
   return `<div class="page-head"><p class="label">${label}</p><h1>Saved card sets</h1></div>${library.sets.map(set => {
     const count = cardsInSet(set,catalog,block).length, unavailable = setEntries(set,catalog,block).filter(e => !e.term).length, auto = set.id === MISSED_ID;
     return `<section class="panel set-panel"><h2>${escape(set.name)}${auto ? ' <span class="tag">Auto</span>' : ''}</h2><p class="muted">${plural(count, 'card')} in ${scope}${unavailable ? ` · ${unavailable} unavailable` : ''}${auto ? ' · fills from missed questions' : ''}</p>
-      <div class="actions"><button class="primary" data-open-set="${escape(set.id)}" ${count ? '' : 'disabled'}>Study set</button></div>${setCardsHtml(set, catalog, block)}</section>`;
+      <div class="actions"><button class="primary" data-open-set="${escape(set.id)}" ${count ? '' : 'disabled'}>${nextLabel('Study set')}</button></div>${setCardsHtml(set, catalog, block)}</section>`;
   }).join('')}`;
 }
