@@ -5,6 +5,7 @@
 // Writes: none.
 // Credentials: none.
 import { LABEL } from './settings.mjs';
+import { defLinks } from './glossary.mjs';
 import { escape, plural, backLabel, nextLabel, sourceRow, dropHtml, excerptBody } from './presentation.mjs';
 import { REPLACING_NOTE } from './screens-setup.mjs';
 
@@ -58,7 +59,7 @@ const excerptsHtml = (entry, docs) => entry.excerpts.length ? `<ul class="term-e
 export function entryTerms(entry, g) {
   // The name to show for a link reference: an acronym's text, or the entry's term, else the reference itself.
   const termName = ref => { const p = ref.startsWith('acr:') ? ref.slice(4) : g.byId.get(ref)?.term; return p || ref; };
-  const refs = [...(entry.defLinks || []).map(([, , ref]) => ref), ...entry.related.filter(id => g.byId.has(id))];
+  const refs = [...defLinks(g, entry).map(([, , ref]) => ref), ...entry.related.filter(id => g.byId.has(id))];
   return [...new Set(refs)].map(ref => ({id: ref, term: termName(ref)}));
 }
 // Source drop-down of a glossary entry: its course excerpts, verbatim, each with document and page (as the question Source).

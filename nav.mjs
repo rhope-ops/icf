@@ -9,6 +9,7 @@ import { NARROW_OR_SHORT_QUERY, PHONE_QUERY } from './settings.mjs';
 import { shared } from './app-state.mjs';
 import { $, dialog, main, persist, tools } from './app.mjs';
 import { renderFlashCards, renderSavedCardSets } from './cards-ui.mjs';
+import { blockQuestionsLoaded, loadBlockQuestions } from './data-load.mjs';
 import { eligible, questionsForMode } from './engine.mjs';
 import { renderExam, renderExamResults } from './exam-ui.mjs';
 import { examLive } from './exam.mjs';
@@ -200,7 +201,7 @@ export function render() {if(['study','flash-card','glossary'].includes(shared.s
     const keepName = () => { shared.profile={nickname:$('#nickname').value.trim(),visited:true}; persist('profile',shared.profile); };
     $('#welcome').onsubmit = e => { e.preventDefault(); const visited=shared.profile.visited; keepName(); navigate(firstRun({visited,answered:Object.keys(shared.stats.questions).length,session:shared.session,exams:shared.examHistory.length,lastBlock:shared.lastGroup})?'first-block':'blocks'); };  // Fast start: only the first Start on this device asks for the block
     if ($('#welcome-resume')) $('#welcome-resume').onclick = () => { keepName(); resumeStudy(); };
-  } else if (shared.step === 'first-block') renderFirstBlock(main,{blocks:shared.bank.blocks,nickname:shared.profile.nickname,setup:()=>navigate('blocks'),help:()=>$('#help').click(),start:b=>{shared.groupId=b;shared.sections=allSections();shared.mode=FIRST_SESSION_MODE;const pool=selectQuestions(available(),FIRST_SESSION_SIZE,FIRST_SESSION_ORDER);if(!pool.length)return navigate('blocks');startSession(pool,{version:shared.bank.version,mode:shared.mode},FIRST_SESSION_ORDER);navigate('study');}}); else if (shared.step === 'blocks') {
+  } else if (shared.step === 'first-block') renderFirstBlock(main,{blocks:shared.bank.blocks,nickname:shared.profile.nickname,setup:()=>navigate('blocks'),help:()=>$('#help').click(),start:async b=>{if(!blockQuestionsLoaded(b)&&!await loadBlockQuestions(b))return navigate('blocks');shared.groupId=b;shared.sections=allSections();shared.mode=FIRST_SESSION_MODE;const pool=selectQuestions(available(),FIRST_SESSION_SIZE,FIRST_SESSION_ORDER);if(!pool.length)return navigate('blocks');startSession(pool,{version:shared.bank.version,mode:shared.mode},FIRST_SESSION_ORDER);navigate('study');}}); else if (shared.step === 'blocks') {
     renderGroups();
   } else if (shared.step === 'units') renderHub();
   else if (shared.step === 'cards-setup') renderCardsSetup();

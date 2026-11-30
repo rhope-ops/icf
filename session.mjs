@@ -18,8 +18,8 @@ import { sessionSnapshot } from './storage.mjs';
 
 // The block that is open now (its title and units), from the bank.
 export const currentGroup = () => shared.bank.blocks.find(block => block.id === shared.groupId);
-// True when the block ID is a whole number and the bank has at least one question in that block.
-export const servedGroup = id => Number.isInteger(id) && shared.bank.questions.some(q => q.block === id);
+// True when the block ID is a whole number and the bank catalog serves that block.
+export const servedGroup = id => Number.isInteger(id) && shared.bank.blocks.some(b => b.id === id);
 // Save the block as the last studied one (icf:lastBlock) when it is served and has changed.
 export function noteGroup(id){ if (servedGroup(id) && id !== shared.lastGroup) { shared.lastGroup = id; persist('lastBlock', id); } }
 // The unit IDs of the open block.

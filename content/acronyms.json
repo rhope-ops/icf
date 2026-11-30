@@ -1,0 +1,2096 @@
+{
+  "AAA": {
+    "expansion": "Authentication, Authorization and Accounting",
+    "blocks": {
+      "5": {
+        "entry": "authentication-authorization-and-accounting",
+        "see": []
+      }
+    }
+  },
+  "ACD": {
+    "expansion": "Air Force Cyberspace Defense",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "ACL": {
+    "expansion": "Access Control List",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      },
+      "5": {
+        "entry": "access-control-list",
+        "see": []
+      }
+    }
+  },
+  "AD": {
+    "expansion": "Active Directory",
+    "blocks": {
+      "4": {
+        "entry": "active-directory",
+        "see": []
+      },
+      "5": {
+        "entry": "active-directory-b5",
+        "see": []
+      }
+    }
+  },
+  "AFI": {
+    "expansion": "Air Force Instruction",
+    "blocks": {
+      "1": {
+        "entry": "air-force-instruction",
+        "see": []
+      },
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "AFNET": {
+    "expansion": "Air Force Network",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "ALU": {
+    "expansion": "Arithmetic Logic Unit",
+    "blocks": {
+      "2": {
+        "entry": "arithmetic-logic-unit",
+        "see": []
+      }
+    }
+  },
+  "ANSI": {
+    "expansion": "American National Standards Institute",
+    "blocks": {
+      "1": {
+        "entry": "american-national-standards-institute",
+        "see": []
+      }
+    }
+  },
+  "AP": {
+    "expansion": "Access Point",
+    "blocks": {
+      "1": {
+        "entry": "access-point",
+        "see": []
+      }
+    }
+  },
+  "APL": {
+    "expansion": "Approved Product List",
+    "blocks": {
+      "2": {
+        "entry": "approved-product-list",
+        "see": []
+      }
+    }
+  },
+  "APO": {
+    "expansion": "Accountable Property Officer",
+    "blocks": {
+      "2": {
+        "entry": "accountable-property-officer",
+        "see": []
+      }
+    }
+  },
+  "ARP": {
+    "expansion": "Address Resolution Protocol",
+    "blocks": {
+      "1": {
+        "entry": "address-resolution-protocol-b1",
+        "see": []
+      },
+      "3": {
+        "entry": "address-resolution-protocol",
+        "see": []
+      }
+    }
+  },
+  "AS": {
+    "expansion": "Autonomous System",
+    "blocks": {
+      "3": {
+        "entry": "autonomous-system",
+        "see": []
+      }
+    }
+  },
+  "ASCII": {
+    "expansion": "American Standard Code for Information Interchange",
+    "blocks": {
+      "1": {
+        "entry": "american-standard-code-for-information-interchange",
+        "see": []
+      }
+    }
+  },
+  "ASIC": {
+    "expansion": "Application Specific Integrated Circuit",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "ATA": {
+    "expansion": "Advanced Technology Attachment",
+    "blocks": {
+      "2": {
+        "entry": "advanced-technology-attachment",
+        "see": []
+      }
+    }
+  },
+  "ATX": {
+    "expansion": "Advanced Technology Extended",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "BAN": {
+    "expansion": "Base Area Network",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "BD": {
+    "expansion": "Blu-ray Disc",
+    "blocks": {
+      "2": {
+        "entry": "blu-ray-disc",
+        "see": []
+      }
+    }
+  },
+  "BE": {
+    "expansion": "Bioenvironmental Engineering",
+    "blocks": {
+      "1": {
+        "entry": "bioenvironmental-engineering",
+        "see": []
+      }
+    }
+  },
+  "BGP": {
+    "expansion": "Border Gateway Protocol",
+    "blocks": {
+      "3": {
+        "entry": "border-gateway-protocol-bgp",
+        "see": []
+      }
+    }
+  },
+  "BIOS": {
+    "expansion": "Basic Input/Output System",
+    "blocks": {
+      "2": {
+        "entry": "basic-input-output-system",
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      },
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "BITS": {
+    "expansion": "Background Intelligent Transfer Service",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "BSLM": {
+    "expansion": "Base Software License Manager",
+    "blocks": {
+      "2": {
+        "entry": "base-software-license-manager",
+        "see": []
+      }
+    }
+  },
+  "BSOD": {
+    "expansion": "Blue Screen of Death",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "BSS": {
+    "expansion": "Basic Service Set",
+    "blocks": {
+      "1": {
+        "entry": "basic-service-set",
+        "see": []
+      }
+    }
+  },
+  "BSSID": {
+    "expansion": "Basic Service Set Identifier",
+    "blocks": {
+      "1": {
+        "entry": "basic-service-set-identifier",
+        "see": []
+      }
+    }
+  },
+  "CAC": {
+    "expansion": "Common Access Card",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CAN": {
+    "expansion": "Campus Area Network",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CD": {
+    "expansion": "Compact Disc",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CDP": {
+    "expansion": "Cisco Discovery Protocol",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CIA": {
+    "expansion": "Confidentiality, Integrity and Availability",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CIDR": {
+    "expansion": "Classless Inter-Domain Routing",
+    "blocks": {
+      "3": {
+        "entry": "classless-inter-domain-routing-cidr",
+        "see": []
+      }
+    }
+  },
+  "CIIL": {
+    "expansion": "Critical Information and Indicators List",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CIRT": {
+    "expansion": "Computer Incident Response Team",
+    "blocks": {
+      "5": {
+        "entry": "computer-incident-response-team",
+        "see": []
+      }
+    }
+  },
+  "CMOS": {
+    "expansion": "Complementary Metal-Oxide-Semiconductor",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "5": {
+        "entry": "complementary-metal-oxide-semiconductor",
+        "see": []
+      }
+    }
+  },
+  "CNAME": {
+    "expansion": "Canonical Name",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "COA": {
+    "expansion": "Courses of Action",
+    "blocks": {
+      "5": {
+        "entry": "courses-of-action",
+        "see": []
+      }
+    }
+  },
+  "COMPUSEC": {
+    "expansion": "Computer Security",
+    "blocks": {
+      "5": {
+        "entry": "computer-security",
+        "see": []
+      }
+    }
+  },
+  "COMSEC": {
+    "expansion": "Communications Security",
+    "blocks": {
+      "5": {
+        "entry": "communications-security-comsec",
+        "see": []
+      }
+    }
+  },
+  "CPU": {
+    "expansion": "Central Processing Unit",
+    "blocks": {
+      "2": {
+        "entry": "central-processing-unit",
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CSMA/CA": {
+    "expansion": "Carrier Sense Multiple Access with Collision Avoidance",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "CSMA/CD": {
+    "expansion": "Carrier Sense Multiple Access with Collision Detection",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": "carrier-sense-multiple-access-with-collision-detection",
+        "see": []
+      }
+    }
+  },
+  "CUI": {
+    "expansion": "Controlled Unclassified Information",
+    "blocks": {
+      "5": {
+        "entry": "controlled-unclassified-information-cui",
+        "see": []
+      }
+    }
+  },
+  "DACL": {
+    "expansion": "Discretionary Access Control List",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "DAFI": {
+    "expansion": "Department of the Air Force Instruction",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "DAFMAN": {
+    "expansion": "Department of the Air Force Manual",
+    "blocks": {
+      "2": {
+        "entry": "department-of-the-air-force-manual",
+        "see": []
+      }
+    }
+  },
+  "DHCP": {
+    "expansion": "Dynamic Host Configuration Protocol",
+    "blocks": {
+      "1": {
+        "entry": "dynamic-host-configuration-protocol",
+        "see": []
+      },
+      "4": {
+        "entry": "dynamic-host-configuration-protocol-dhcp",
+        "see": [
+          "dynamic-host-configuration-protocol-dhcp-server"
+        ]
+      }
+    }
+  },
+  "DIMM": {
+    "expansion": "Dual Inline Memory Module",
+    "blocks": {
+      "2": {
+        "entry": "dual-inline-memory-module",
+        "see": []
+      }
+    }
+  },
+  "DISA": {
+    "expansion": "Defense Information Systems Agency",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": null,
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "DLL": {
+    "expansion": "Data Link Layer",
+    "blocks": {
+      "1": {
+        "entry": "data-link-layer",
+        "see": []
+      }
+    }
+  },
+  "DMZ": {
+    "expansion": "Demilitarized Zone",
+    "blocks": {
+      "5": {
+        "entry": "demilitarized-zone",
+        "see": []
+      }
+    }
+  },
+  "DNS": {
+    "expansion": "Domain Name System",
+    "blocks": {
+      "1": {
+        "entry": "domain-name-system-b1",
+        "see": []
+      },
+      "4": {
+        "entry": "domain-name-system",
+        "see": [
+          "domain-name-system-dns-server"
+        ]
+      }
+    }
+  },
+  "DR": {
+    "expansion": "Disaster Recovery",
+    "blocks": {
+      "4": {
+        "entry": "disaster-recovery",
+        "see": []
+      },
+      "5": {
+        "entry": "disaster-recovery-b5",
+        "see": []
+      }
+    }
+  },
+  "DRAM": {
+    "expansion": "Dynamic RAM",
+    "blocks": {
+      "2": {
+        "entry": "dynamic-ram",
+        "see": []
+      }
+    }
+  },
+  "DRP": {
+    "expansion": "Disaster Recovery Plan",
+    "blocks": {
+      "5": {
+        "entry": "disaster-recovery-plan",
+        "see": []
+      }
+    }
+  },
+  "DSL": {
+    "expansion": "Digital Subscriber Line",
+    "blocks": {
+      "1": {
+        "entry": "digital-subscriber-line",
+        "see": []
+      }
+    }
+  },
+  "DUAL": {
+    "expansion": "Diffusing Update Algorithm",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "DVD": {
+    "expansion": "Digital Versatile Disc",
+    "blocks": {
+      "2": {
+        "entry": "digital-versatile-disc",
+        "see": []
+      }
+    }
+  },
+  "DoD": {
+    "expansion": "Department of Defense",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "DoDI": {
+    "expansion": "Department of Defense Instruction",
+    "blocks": {
+      "1": {
+        "entry": "department-of-defense-instruction",
+        "see": []
+      }
+    }
+  },
+  "DoDM": {
+    "expansion": "Department of Defense Manual",
+    "blocks": {
+      "1": {
+        "entry": "department-of-defense-manual",
+        "see": []
+      }
+    }
+  },
+  "EIGRP": {
+    "expansion": "Enhanced Interior Gateway Routing Protocol",
+    "blocks": {
+      "3": {
+        "entry": "enhanced-interior-gateway-routing-protocol-eigrp",
+        "see": []
+      }
+    }
+  },
+  "EMI": {
+    "expansion": "Electromagnetic Interference",
+    "blocks": {
+      "1": {
+        "entry": "electromagnetic-interference",
+        "see": []
+      }
+    }
+  },
+  "ESA": {
+    "expansion": "Enterprise Software Agreement",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "ESD": {
+    "expansion": "Electrostatic Discharge",
+    "blocks": {
+      "1": {
+        "entry": "electrostatic-discharge",
+        "see": []
+      }
+    }
+  },
+  "ESDS": {
+    "expansion": "Electrostatic Discharge Sensitive",
+    "blocks": {
+      "1": {
+        "entry": "electrostatic-discharge-sensitive",
+        "see": []
+      }
+    }
+  },
+  "ESSID": {
+    "expansion": "Extended Basic Service Set Identifier",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "EULA": {
+    "expansion": "End-User License Agreements",
+    "blocks": {
+      "2": {
+        "entry": "end-user-license-agreements",
+        "see": []
+      }
+    }
+  },
+  "FCS": {
+    "expansion": "Frame Check Sequence",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "FDCC": {
+    "expansion": "Federal Desktop Core Configuration",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "FDE": {
+    "expansion": "Full Disk Encryption",
+    "blocks": {
+      "5": {
+        "entry": "full-disk-encryption",
+        "see": []
+      }
+    }
+  },
+  "FOIA": {
+    "expansion": "Freedom of Information Act",
+    "blocks": {
+      "5": {
+        "entry": "freedom-of-information-act-foia",
+        "see": []
+      }
+    }
+  },
+  "FOUO": {
+    "expansion": "For Official Use Only",
+    "blocks": {
+      "5": {
+        "entry": "for-official-use-only-fouo",
+        "see": []
+      }
+    }
+  },
+  "FQDN": {
+    "expansion": "Fully Qualified Domain Name",
+    "blocks": {
+      "4": {
+        "entry": "fully-qualified-domain-name",
+        "see": []
+      }
+    }
+  },
+  "FTP": {
+    "expansion": "File Transfer Protocol",
+    "blocks": {
+      "1": {
+        "entry": "file-transfer-protocol",
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "GHz": {
+    "expansion": "Gigahertz",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "GPF": {
+    "expansion": "General Protection Fault",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "GPO": {
+    "expansion": "Group Policy Object",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      },
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "GPT": {
+    "expansion": "GUID Partition Table",
+    "blocks": {
+      "2": {
+        "entry": "guid-partition-table",
+        "see": []
+      }
+    }
+  },
+  "GPU": {
+    "expansion": "Graphics Processing Unit",
+    "blocks": {
+      "4": {
+        "entry": "graphics-processing-unit",
+        "see": []
+      }
+    }
+  },
+  "GSA": {
+    "expansion": "General Services Administration",
+    "blocks": {
+      "5": {
+        "entry": "general-services-administration-gsa",
+        "see": []
+      }
+    }
+  },
+  "GUI": {
+    "expansion": "Graphical User Interface",
+    "blocks": {
+      "2": {
+        "entry": "graphical-user-interface",
+        "see": []
+      }
+    }
+  },
+  "GUID": {
+    "expansion": "Globally Unique Identifier",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "HCL": {
+    "expansion": "Hardware Compatibility List",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "HDD": {
+    "expansion": "Hard Disk Drive",
+    "blocks": {
+      "2": {
+        "entry": "hard-disk-drive",
+        "see": []
+      }
+    }
+  },
+  "HIDS": {
+    "expansion": "Host-Based Intrusion Detection System",
+    "blocks": {
+      "5": {
+        "entry": "host-based-intrusion-detection-system",
+        "see": []
+      }
+    }
+  },
+  "HINFO": {
+    "expansion": "Host Information",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "HIPS": {
+    "expansion": "Host-Based Intrusion Prevention System",
+    "blocks": {
+      "5": {
+        "entry": "host-based-intrusion-prevention-system",
+        "see": []
+      }
+    }
+  },
+  "HSM": {
+    "expansion": "Hardware Security Module",
+    "blocks": {
+      "5": {
+        "entry": "hardware-security-module",
+        "see": []
+      }
+    }
+  },
+  "HTTP": {
+    "expansion": "Hypertext Transfer Protocol",
+    "blocks": {
+      "1": {
+        "entry": "hypertext-transfer-protocol",
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "I/O": {
+    "expansion": "Input/output",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "IANA": {
+    "expansion": "Internet Assigned Numbers Authority",
+    "blocks": {
+      "1": {
+        "entry": "internet-assigned-numbers-authority",
+        "see": []
+      }
+    }
+  },
+  "ICMP": {
+    "expansion": "Internet Control Message Protocol",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": "internet-control-message-protocol",
+        "see": []
+      }
+    }
+  },
+  "ICS": {
+    "expansion": "Internet Connection Sharing",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "IDS": {
+    "expansion": "Intrusion Detection System",
+    "blocks": {
+      "1": {
+        "entry": "intrusion-detection-system-b1",
+        "see": []
+      },
+      "5": {
+        "entry": "intrusion-detection-system",
+        "see": []
+      }
+    }
+  },
+  "IE": {
+    "expansion": "Internet Explorer",
+    "blocks": {
+      "2": {
+        "entry": "internet-explorer",
+        "see": []
+      }
+    }
+  },
+  "IEEE": {
+    "expansion": "Institute of Electrical and Electronics Engineers",
+    "blocks": {
+      "1": {
+        "entry": "institute-of-electrical-and-electronics-engineers",
+        "see": []
+      }
+    }
+  },
+  "IGRP": {
+    "expansion": "Interior Gateway Routing Protocol",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "INFOSEC": {
+    "expansion": "Information Security",
+    "blocks": {
+      "5": {
+        "entry": "information-security-infosec",
+        "see": []
+      }
+    }
+  },
+  "IP": {
+    "expansion": "Internet Protocol",
+    "blocks": {
+      "1": {
+        "entry": "internet-protocol-b1",
+        "see": []
+      },
+      "3": {
+        "entry": "internet-protocol",
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "IPS": {
+    "expansion": "Intrusion Prevention System",
+    "blocks": {
+      "5": {
+        "entry": "intrusion-prevention-system",
+        "see": []
+      }
+    }
+  },
+  "IPv4": {
+    "expansion": "Internet Protocol Version 4",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "IPv6": {
+    "expansion": "Internet Protocol Version 6",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "ISL": {
+    "expansion": "Inter-Switch Link",
+    "blocks": {
+      "3": {
+        "entry": "inter-switch-link",
+        "see": [
+          "inter-switch-link-isl"
+        ]
+      }
+    }
+  },
+  "ISO": {
+    "expansion": "International Organization for Standardization",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "ITX": {
+    "expansion": "Information Technology eXtended",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "JER": {
+    "expansion": "Joint Ethics Regulation",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "LAN": {
+    "expansion": "Local Area Network",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "LBA": {
+    "expansion": "Logical Block Addressing",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "LED": {
+    "expansion": "Light Emitting Diode",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "LLC": {
+    "expansion": "Logical Link Control",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "LLDP": {
+    "expansion": "Link Layer Discovery Protocol",
+    "blocks": {
+      "3": {
+        "entry": "link-layer-discovery-protocol",
+        "see": []
+      }
+    }
+  },
+  "LSA": {
+    "expansion": "Link State Advertisement",
+    "blocks": {
+      "3": {
+        "entry": "link-state-advertisement",
+        "see": []
+      }
+    }
+  },
+  "LSD": {
+    "expansion": "Least Significant Digit",
+    "blocks": {
+      "1": {
+        "entry": "least-significant-digit",
+        "see": []
+      }
+    }
+  },
+  "LWAP": {
+    "expansion": "Lightweight Access Point",
+    "blocks": {
+      "1": {
+        "entry": "lightweight-access-point",
+        "see": []
+      }
+    }
+  },
+  "MAC": {
+    "expansion": "Media Access Control",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "MBR": {
+    "expansion": "Master Boot Record",
+    "blocks": {
+      "2": {
+        "entry": "master-boot-record",
+        "see": []
+      }
+    }
+  },
+  "MIB": {
+    "expansion": "Management Information Base",
+    "blocks": {
+      "1": {
+        "entry": "management-information-base",
+        "see": []
+      }
+    }
+  },
+  "MIL-STD": {
+    "expansion": "Military Standard",
+    "blocks": {
+      "1": {
+        "entry": "military-standard",
+        "see": []
+      }
+    }
+  },
+  "MMC": {
+    "expansion": "Microsoft Management Console",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "MMF": {
+    "expansion": "Multimode Fiber",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "MPEG": {
+    "expansion": "Moving Picture Experts Group",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "MSD": {
+    "expansion": "Most Significant Digit",
+    "blocks": {
+      "1": {
+        "entry": "most-significant-digit",
+        "see": []
+      }
+    }
+  },
+  "MSDOS": {
+    "expansion": "Microsoft Disk Operating System",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "NAC": {
+    "expansion": "Network Access Control",
+    "blocks": {
+      "5": {
+        "entry": "network-access-control",
+        "see": []
+      }
+    }
+  },
+  "NIC": {
+    "expansion": "Network Interface Card",
+    "blocks": {
+      "1": {
+        "entry": "network-interface-card-b1",
+        "see": []
+      },
+      "2": {
+        "entry": "network-interface-card-b2",
+        "see": []
+      },
+      "4": {
+        "entry": "network-interface-card",
+        "see": []
+      }
+    }
+  },
+  "NIDS": {
+    "expansion": "Network-Based Intrusion Detection System",
+    "blocks": {
+      "5": {
+        "entry": "network-based-intrusion-detection-system",
+        "see": []
+      }
+    }
+  },
+  "NIPRNET": {
+    "expansion": "Unclassified but sensitive information Internet Protocol Router Network",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "NIST": {
+    "expansion": "National Institute of Standards and Technology",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "NMI": {
+    "expansion": "Non-Maskable Interrupt",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "NMS": {
+    "expansion": "Network Monitoring System",
+    "blocks": {
+      "1": {
+        "entry": "network-monitoring-system",
+        "see": []
+      }
+    }
+  },
+  "NS": {
+    "expansion": "Name Server",
+    "blocks": {
+      "4": {
+        "entry": "name-server",
+        "see": []
+      }
+    }
+  },
+  "NSA": {
+    "expansion": "National Security Agency",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "NTFS": {
+    "expansion": "New Technology File System",
+    "blocks": {
+      "2": {
+        "entry": "new-technology-file-system-b2",
+        "see": []
+      },
+      "5": {
+        "entry": "new-technology-file-system",
+        "see": []
+      }
+    }
+  },
+  "NVRAM": {
+    "expansion": "Non-Volatile Random Access Memory",
+    "blocks": {
+      "3": {
+        "entry": "non-volatile-random-access-memory",
+        "see": []
+      }
+    }
+  },
+  "OCA": {
+    "expansion": "Original Classification Authority",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "OID": {
+    "expansion": "Object Identifier",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "OPSEC": {
+    "expansion": "Operations Security",
+    "blocks": {
+      "5": {
+        "entry": "operations-security-opsec",
+        "see": []
+      }
+    }
+  },
+  "OS": {
+    "expansion": "Operating System",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": "operating-system",
+        "see": []
+      },
+      "3": {
+        "entry": null,
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "OSI": {
+    "expansion": "Open Systems Interconnection",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "OSPF": {
+    "expansion": "Open Shortest Path First",
+    "blocks": {
+      "3": {
+        "entry": "open-shortest-path-first-ospf",
+        "see": []
+      }
+    }
+  },
+  "OU": {
+    "expansion": "Organizational Unit",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "PATA": {
+    "expansion": "Parallel ATA",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "PIN": {
+    "expansion": "Personal Identification Number",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      },
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "POA&M": {
+    "expansion": "Plan of Action and Milestones",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "POE": {
+    "expansion": "Power Over Ethernet",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "POST": {
+    "expansion": "Power-On Self-Test",
+    "blocks": {
+      "2": {
+        "entry": "power-on-self-test",
+        "see": []
+      }
+    }
+  },
+  "PPE": {
+    "expansion": "Personal Protective Equipment",
+    "blocks": {
+      "1": {
+        "entry": "personal-protective-equipment",
+        "see": []
+      }
+    }
+  },
+  "PPP": {
+    "expansion": "Point-to-Point Protocol",
+    "blocks": {
+      "3": {
+        "entry": "point-to-point-protocol",
+        "see": []
+      }
+    }
+  },
+  "PSU": {
+    "expansion": "Power Supply Unit",
+    "blocks": {
+      "2": {
+        "entry": "power-supply-unit",
+        "see": []
+      }
+    }
+  },
+  "RADIUS": {
+    "expansion": "Remote Authentication Dial-In User Service",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "RAID": {
+    "expansion": "Redundant Array of Independent Disks",
+    "blocks": {
+      "5": {
+        "entry": "redundant-array-of-independent-disks",
+        "see": []
+      }
+    }
+  },
+  "RAM": {
+    "expansion": "Random Access Memory",
+    "blocks": {
+      "2": {
+        "entry": "random-access-memory-b2",
+        "see": []
+      },
+      "3": {
+        "entry": "random-access-memory",
+        "see": []
+      },
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "RCA": {
+    "expansion": "Root Cause Analysis",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "RF": {
+    "expansion": "Radio Frequency",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "RFC": {
+    "expansion": "Request for Comments",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "RIP": {
+    "expansion": "Routing Information Protocol",
+    "blocks": {
+      "1": {
+        "entry": "routing-information-protocol",
+        "see": []
+      },
+      "3": {
+        "entry": "routing-information-protocol-rip",
+        "see": []
+      }
+    }
+  },
+  "ROM": {
+    "expansion": "Read Only Memory",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": "read-only-memory",
+        "see": []
+      }
+    }
+  },
+  "RPM": {
+    "expansion": "Revolutions Per Minute",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SAS": {
+    "expansion": "Serial Attached SCSI",
+    "blocks": {
+      "2": {
+        "entry": "serial-attached-scsi",
+        "see": []
+      }
+    }
+  },
+  "SATA": {
+    "expansion": "Serial ATA",
+    "blocks": {
+      "2": {
+        "entry": "serial-ata",
+        "see": []
+      }
+    }
+  },
+  "SCM": {
+    "expansion": "Service Control Manager",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SCSI": {
+    "expansion": "Small Computer System Interface",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SD": {
+    "expansion": "Secure Digital",
+    "blocks": {
+      "2": {
+        "entry": "secure-digital",
+        "see": []
+      }
+    }
+  },
+  "SDC": {
+    "expansion": "Standard Desktop Configuration",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SDLC": {
+    "expansion": "Software Development Life Cycle",
+    "blocks": {
+      "5": {
+        "entry": "software-development-life-cycle",
+        "see": []
+      }
+    }
+  },
+  "SDRAM": {
+    "expansion": "Synchronous Dynamic Random Access Memory",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SF": {
+    "expansion": "Standard Form",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SID": {
+    "expansion": "Security Identifier",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SMF": {
+    "expansion": "Single-Mode Fiber",
+    "blocks": {
+      "1": {
+        "entry": "single-mode-fiber",
+        "see": []
+      }
+    }
+  },
+  "SMTP": {
+    "expansion": "Simple Mail Transfer Protocol",
+    "blocks": {
+      "1": {
+        "entry": "simple-mail-transfer-protocol",
+        "see": []
+      }
+    }
+  },
+  "SNMP": {
+    "expansion": "Simple Network Management Protocol",
+    "blocks": {
+      "1": {
+        "entry": "simple-network-management-protocol",
+        "see": []
+      }
+    }
+  },
+  "SO-DIMM": {
+    "expansion": "Small Outline Dual In-line Memory Module",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SOA": {
+    "expansion": "Start of Authority",
+    "blocks": {
+      "4": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SOP": {
+    "expansion": "Standard Operating Procedure",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SPF": {
+    "expansion": "Shortest Path First",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SRAM": {
+    "expansion": "Static RAM",
+    "blocks": {
+      "2": {
+        "entry": "static-ram",
+        "see": []
+      }
+    }
+  },
+  "SSD": {
+    "expansion": "Solid State Drive",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "SSID": {
+    "expansion": "Service Set Identifier",
+    "blocks": {
+      "1": {
+        "entry": "service-set-identifier",
+        "see": []
+      }
+    }
+  },
+  "SSO": {
+    "expansion": "Single Sign-On",
+    "blocks": {
+      "5": {
+        "entry": "single-sign-on",
+        "see": []
+      }
+    }
+  },
+  "STIG": {
+    "expansion": "Security Technical Implementation Guide",
+    "blocks": {
+      "1": {
+        "entry": "security-technical-implementation-guide",
+        "see": []
+      },
+      "2": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": "security-technical-implementation-guide-stig",
+        "see": []
+      },
+      "4": {
+        "entry": "security-technical-implementation-guide-stig-b4",
+        "see": []
+      }
+    }
+  },
+  "STP": {
+    "expansion": "Spanning Tree Protocol",
+    "blocks": {
+      "1": {
+        "entry": "shielded-twisted-pair",
+        "see": [],
+        "expansion": "Shielded Twisted Pair"
+      },
+      "3": {
+        "entry": "spanning-tree-protocol",
+        "see": []
+      }
+    }
+  },
+  "TACACS": {
+    "expansion": "Terminal Access Controller Access Control System",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "TCP": {
+    "expansion": "Transmission Control Protocol",
+    "blocks": {
+      "1": {
+        "entry": "transmission-control-protocol-b1",
+        "see": []
+      },
+      "3": {
+        "entry": "transmission-control-protocol",
+        "see": []
+      },
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "TEMPEST": {
+    "expansion": "Transient Electromagnetic Pulse Emanation Surveillance Technology",
+    "blocks": {
+      "5": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "TIA": {
+    "expansion": "Telecommunications Industry Association",
+    "blocks": {
+      "1": {
+        "entry": "telecommunications-industry-association",
+        "see": []
+      },
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "TPM": {
+    "expansion": "Trusted Platform Module",
+    "blocks": {
+      "5": {
+        "entry": "trusted-platform-module",
+        "see": []
+      }
+    }
+  },
+  "UDLD": {
+    "expansion": "Unidirectional Link Detection",
+    "blocks": {
+      "3": {
+        "entry": "unidirectional-link-detection",
+        "see": []
+      }
+    }
+  },
+  "UDP": {
+    "expansion": "User Datagram Protocol",
+    "blocks": {
+      "1": {
+        "entry": "user-datagram-protocol",
+        "see": []
+      }
+    }
+  },
+  "UEFI": {
+    "expansion": "Unified Extensible Firmware Interface",
+    "blocks": {
+      "2": {
+        "entry": "unified-extensible-firmware-interface",
+        "see": []
+      }
+    }
+  },
+  "USB": {
+    "expansion": "Universal Serial Bus",
+    "blocks": {
+      "2": {
+        "entry": "universal-serial-bus",
+        "see": []
+      }
+    }
+  },
+  "USGCB": {
+    "expansion": "United States Government Configuration Baseline",
+    "blocks": {
+      "2": {
+        "entry": "united-states-government-configuration-baseline",
+        "see": []
+      }
+    }
+  },
+  "UTP": {
+    "expansion": "Unshielded Twisted-Pair",
+    "blocks": {
+      "1": {
+        "entry": "unshielded-twisted-pair",
+        "see": []
+      }
+    }
+  },
+  "VDI": {
+    "expansion": "Virtual Desktop Infrastructure",
+    "blocks": {
+      "4": {
+        "entry": "virtual-desktop-infrastructure",
+        "see": []
+      }
+    }
+  },
+  "VLAN": {
+    "expansion": "Virtual Local Area Network",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      },
+      "3": {
+        "entry": "virtual-local-area-network-vlan",
+        "see": []
+      }
+    }
+  },
+  "VLSM": {
+    "expansion": "Variable Length Subnet Mask",
+    "blocks": {
+      "3": {
+        "entry": "variable-length-subnet-mask-vlsm",
+        "see": [
+          "variable-length-subnet-masks-vlsm"
+        ]
+      }
+    }
+  },
+  "VM": {
+    "expansion": "Virtual Machine",
+    "blocks": {
+      "4": {
+        "entry": "virtual-machine",
+        "see": []
+      }
+    }
+  },
+  "VRAM": {
+    "expansion": "Video Random Access Memory",
+    "blocks": {
+      "2": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "VoIP": {
+    "expansion": "Voice over Internet Protocol",
+    "blocks": {
+      "1": {
+        "entry": "voice-over-internet-protocol",
+        "see": []
+      }
+    }
+  },
+  "WAN": {
+    "expansion": "Wide Area Network",
+    "blocks": {
+      "3": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "WLAN": {
+    "expansion": "Wireless Local Area Network",
+    "blocks": {
+      "1": {
+        "entry": "wireless-local-area-network",
+        "see": []
+      }
+    }
+  },
+  "WLC": {
+    "expansion": "Wireless LAN Controller",
+    "blocks": {
+      "1": {
+        "entry": "wireless-lan-controller",
+        "see": []
+      }
+    }
+  },
+  "WMAN": {
+    "expansion": "Wireless Metropolitan Area Network",
+    "blocks": {
+      "1": {
+        "entry": "wireless-metropolitan-area-network",
+        "see": []
+      }
+    }
+  },
+  "WMS": {
+    "expansion": "Warehouse Management System",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "WPA": {
+    "expansion": "Wi-Fi Protected Access",
+    "blocks": {
+      "1": {
+        "entry": null,
+        "see": []
+      }
+    }
+  },
+  "WPAN": {
+    "expansion": "Wireless Personal Area Network",
+    "blocks": {
+      "1": {
+        "entry": "wireless-personal-area-network",
+        "see": []
+      }
+    }
+  },
+  "WWAN": {
+    "expansion": "Wireless Wide Area Network",
+    "blocks": {
+      "1": {
+        "entry": "wireless-wide-area-network",
+        "see": []
+      }
+    }
+  },
+  "XSS": {
+    "expansion": "Cross-Site Scripting",
+    "blocks": {
+      "5": {
+        "entry": "cross-site-scripting",
+        "see": []
+      }
+    }
+  }
+}

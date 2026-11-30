@@ -1,0 +1,4928 @@
+{
+  "block": 3,
+  "documents": {
+    "B3-TEXT": "Block Text",
+    "B3-L1": "Unit 1 Slides",
+    "B3-L2": "Unit 2 Slides",
+    "B3-L3": "Unit 3 Slides",
+    "B3-L4": "Unit 4 Slides",
+    "B3-L5": "Unit 5 Slides",
+    "B3-L6": "Unit 6 Slides",
+    "B3-R1": "Block Review"
+  },
+  "links": {
+    "B3-H-U1-Q036": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 1520,
+        "end": 1666,
+        "text": "Store-and-Forward switches store the entire frame in internal memory and check the frame for errors before forwarding the frame to its destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 27,
+        "start": 166,
+        "end": 202,
+        "text": "Frame is discarded if error is found.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q037": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 2090,
+        "end": 2163,
+        "text": "Cut-Through switching copies only the destination MAC address into memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 28,
+        "start": 38,
+        "end": 85,
+        "text": "Copies only destination MAC address into memory.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q038": [
+      {
+        "doc": "B3-TEXT",
+        "page": 13,
+        "start": 341,
+        "end": 466,
+        "text": "The reason Fragment-Free only checks the first 64 bytes is because that is where frame fragmentation is most likely to happen.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 29,
+        "start": 87,
+        "end": 126,
+        "text": "Checks first 64 bytes for fragmentation.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q039": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 827,
+        "end": 957,
+        "text": "…is a loop-prevention protocol that allows switches to communicate with each other in order to discover physical loops in a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 18,
+        "start": 101,
+        "end": 168,
+        "text": "Prevent loops in ethernet networks to maintain a loop-free topology.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q041": [
+      {
+        "doc": "B3-TEXT",
+        "page": 9,
+        "start": 1010,
+        "end": 1189,
+        "text": "When any attached device transmits a frame, the switch takes the source address and places it in the MAC address table along with the interface ID on which the device is connected.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 23,
+        "start": 65,
+        "end": 129,
+        "text": "Learns source MAC address when attached device sends first frame.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q043": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 954,
+        "end": 1020,
+        "text": "A loop is simply having more than one path to a destination device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 30,
+        "start": 41,
+        "end": 85,
+        "text": "Loops are multiple paths to same destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q044": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 1834,
+        "end": 2101,
+        "text": "When different nodes are sending broadcast data over a network link, and the other network devices are rebroadcasting the data back to the network link in response, this process eventually overwhelms the whole network and leads to the failure of network communication.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 33,
+        "start": 109,
+        "end": 174,
+        "text": "Other network devices are rebroadcasting data back to the network.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q045": [
+      {
+        "doc": "B3-TEXT",
+        "page": 11,
+        "start": 206,
+        "end": 368,
+        "text": "Another problem is a device can receive multiple copies of the same frame of information because the frame can arrive from different LAN segments at the same time.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 35,
+        "start": 117,
+        "end": 181,
+        "text": "MAC address table becomes confused as to where device is located.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q046": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 1268,
+        "end": 1406,
+        "text": "Switches manage the flow of data across a network by only transmitting a received message to the device for which the message was intended.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 7,
+        "start": 38,
+        "end": 91,
+        "text": "Move frames at Layer 2 (Data Link Layer) of OSI model.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q047": [
+      {
+        "doc": "B3-TEXT",
+        "page": 6,
+        "start": 994,
+        "end": 1105,
+        "text": "Console Port (Figure 1-3)\nAllows direct local access to configure a switch using a dumb terminal or a computer…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 12,
+        "start": 121,
+        "end": 190,
+        "text": "According to DoD policy the console port should be password protected.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q048": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 713,
+        "end": 769,
+        "text": "Flash memory is where the operating system (OS) is saved.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 46,
+        "end": 85,
+        "text": "Flash Memory stores an operating system.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q051": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 1022,
+        "end": 1180,
+        "text": "RAM - is the running memory that the switch uses for all of it operations, when we make configuration changes on the switch it is stored here in a file called.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 183,
+        "end": 241,
+        "text": "RAM now contains running-configuration used for operations.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q052": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 1207,
+        "end": 1353,
+        "text": "NVRAM - is what we will access to save our startup-configuration, along with other pieces of information that need long term storage in the switch.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 137,
+        "end": 179,
+        "text": "NVRAM loads startup-configuration into RAM.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q053": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 2133,
+        "end": 2397,
+        "text": "Link layer discovery protocol is an open IEEE-standard layer 2 protocol. It is a vendor-neutral protocol that runs over the data link layer for heterogeneous networks and allows devices to advertise data and layer-2 configurations to their connected adjacent nodes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 21,
+        "start": 24,
+        "end": 168,
+        "text": "LLDP (Link Layer Discovery Protocol)\n• Non-Proprietary.\n• Allows devices to advertise configurations to their directly connected network devices.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "LLDP (Link Layer Discovery Protocol)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Non-Proprietary."
+              },
+              {
+                "t": "Allows devices to advertise configurations to their directly connected network devices."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-H-U1-Q054": [
+      {
+        "doc": "B3-TEXT",
+        "page": 9,
+        "start": 103,
+        "end": 223,
+        "text": "ISL also tags the frame but instead of using the frame as it is, ISL adds a new header and trailer to the existing frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 22,
+        "start": 179,
+        "end": 326,
+        "text": "ISL\n• Cisco Proprietary VLAN trunking protocol.\n• Tags frames with VLAN header as they move across trunks to identify specific traffic.\n• Deprecated.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "ISL"
+          },
+          {
+            "ul": [
+              {
+                "t": "Cisco Proprietary VLAN trunking protocol."
+              },
+              {
+                "t": "Tags frames with VLAN header as they move across trunks to identify specific traffic."
+              },
+              {
+                "t": "Deprecated."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-H-U1-Q055": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 267,
+        "end": 374,
+        "text": "The Layer 2 switch also uses the MAC address table to both forward and filter frames received on the switch.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 7,
+        "start": 95,
+        "end": 238,
+        "text": "Uses Application Specific Integrated Circuits (ASICs) to build and maintain MAC address tables, which is used to help make forwarding decisions.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U1-Q056": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 2697,
+        "end": 2832,
+        "text": "Point-to-Point Protocol establishes communication directly between two network devices without relying on any host or networking system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 17,
+        "start": 47,
+        "end": 146,
+        "text": "Establishes communication between two network devices without relying on any host or network system.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q018": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 608,
+        "end": 714,
+        "text": "When the frame is placed on an access port (a port that is a member of only one VLAN), this tag is removed.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 216,
+        "end": 317,
+        "text": "An access port is assigned a VLAN membership.\n(This is normally where end user devices are connected).",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q019": [
+      {
+        "doc": "B3-TEXT",
+        "page": 19,
+        "start": 18,
+        "end": 243,
+        "text": "Management VLAN is used for purposes such as telnet (logging on to a computer), Simple Network Management Protocol (SNMP) (manage and monitor network devices), and syslog (network devices sending messages to a logging server).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 17,
+        "start": 27,
+        "end": 81,
+        "text": "Management VLAN used for Telnet, SSH, SNMP, and Syslog.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q020": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 98,
+        "end": 209,
+        "text": "Frame tagging (frame identification or encapsulation) uniquely assigns a user-defined trunking ID to each frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 152,
+        "end": 212,
+        "text": "VLAN tags are applied to frames identifying individual VLANs.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q021": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 15,
+        "end": 96,
+        "text": "A trunk is a connection between network devices that can carry more than one VLAN.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 27,
+        "end": 111,
+        "text": "A trunk port also known as a trunk link, is a connection that carries multiple VLANs.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q022": [
+      {
+        "doc": "B3-TEXT",
+        "page": 17,
+        "start": 173,
+        "end": 297,
+        "text": "A VLAN membership indicates which VLAN or VLANs are assigned to a certain physical port for traffic forwarding and filtering.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 216,
+        "end": 260,
+        "text": "An access port is assigned a VLAN membership.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q023": [
+      {
+        "doc": "B3-TEXT",
+        "page": 19,
+        "start": 573,
+        "end": 655,
+        "text": "Therefore, VLAN 1 may unwisely span the entire network if not appropriately pruned.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-TEXT",
+        "page": 17,
+        "start": 78,
+        "end": 171,
+        "text": "Initially, all switch ports are assigned to default VLAN 1 until changed by the administrator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 9,
+        "start": 27,
+        "end": 87,
+        "text": "Switches are configured with default VLAN 1 by manufacturers.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U2-Q024": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 1224,
+        "end": 1318,
+        "text": "ISL only works with Cisco devices, where IEEE 802.1q works with all major manufacture’s models.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 15,
+        "start": 134,
+        "end": 176,
+        "text": "IEEE 802.1q\nOpen standard VLAN trunking.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q070": [
+      {
+        "doc": "B3-TEXT",
+        "page": 25,
+        "start": 77,
+        "end": 148,
+        "text": "The default gateway address is the nearest router interface on a subnet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 13,
+        "start": 198,
+        "end": 288,
+        "text": "Default Gateway Routers serves as an access point to and from a specific subnet or network.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q071": [
+      {
+        "doc": "B3-TEXT",
+        "page": 30,
+        "start": 796,
+        "end": 906,
+        "text": "If a packet’s time to live (TTL) counter expires while it is being routed through the network, it is discarded.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 25,
+        "start": 131,
+        "end": 161,
+        "text": "Time To Live (TTL) has expired.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q074": [
+      {
+        "doc": "B3-TEXT",
+        "page": 28,
+        "start": 21,
+        "end": 132,
+        "text": "The physical or MAC address is used to send information from one Layer 2 interface to another Layer 2 interface.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 19,
+        "start": 138,
+        "end": 206,
+        "text": "Used to send information from Layer 2 interface to Layer 2 interface.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q075": [
+      {
+        "doc": "B3-TEXT",
+        "page": 29,
+        "start": 0,
+        "end": 173,
+        "text": "A multicast (link-state advertisement) is another example of a message sent between routers throughout the network to inform other routers of the state of the sender's links.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 61,
+        "start": 240,
+        "end": 314,
+        "text": "Resembles Link State because topology changes trigger updates by multicast.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q076": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2132,
+        "end": 2231,
+        "text": "Routing tables contain the best path to known destination networks used by routers to route packets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 38,
+        "start": 49,
+        "end": 107,
+        "text": "Routers populate routing tables by learning other networks.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q077": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 341,
+        "end": 402,
+        "text": "EGPs are used to route information between autonomous systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 102,
+        "end": 158,
+        "text": "Exchanges routing information between autonomous systems.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q078": [
+      {
+        "doc": "B3-TEXT",
+        "page": 27,
+        "start": 1223,
+        "end": 1395,
+        "text": "The Internet protocols consist of a suite of communication protocols, of which the two best known are the Transmission Control Protocol (TCP) and the Internet Protocol (IP).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 18,
+        "start": 136,
+        "end": 189,
+        "text": "TCP/IP is the most popular open-system protocol suite.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q079": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 298,
+        "end": 431,
+        "text": "When a network address is successfully associated with a MAC address, the network device stores the information in memory (ARP Cache).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 29,
+        "start": 246,
+        "end": 300,
+        "text": "MAC address learned is stored in source host ARP cache.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q080": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 507,
+        "end": 566,
+        "text": "Ping sends an ICMP echo request to a destination IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 32,
+        "start": 140,
+        "end": 206,
+        "text": "Echo Request and Echo Reply known as Packet Internet.\nGroper (PING).",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q081": [
+      {
+        "doc": "B3-TEXT",
+        "page": 31,
+        "start": 378,
+        "end": 497,
+        "text": "Providing connectionless, best-effort delivery of packets through an internetwork based on logically assigned addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 28,
+        "start": 48,
+        "end": 188,
+        "text": "IP is a routed protocol.\nIPv4 and IPv6.\nPrepares data for network transfer.\nProvides connectionless best effort delivery of packets.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q082": [
+      {
+        "doc": "B3-TEXT",
+        "page": 24,
+        "start": 640,
+        "end": 724,
+        "text": "An example of an Autonomous System is the internal networks within an Air Force Base.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 11,
+        "start": 69,
+        "end": 204,
+        "text": "A connected group of one or more IP prefixes run by one or more network operators which has a single and clearly defined routing policy.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q083": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 1467,
+        "end": 1640,
+        "text": "Routing protocols implement routing algorithms to build and maintain routing tables. These protocols are used by routers to learn from other routers about available networks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 33,
+        "start": 171,
+        "end": 234,
+        "text": "Used by routers to learn about networks and calculate best path.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q084": [
+      {
+        "doc": "B3-TEXT",
+        "page": 29,
+        "start": 1927,
+        "end": 2140,
+        "text": "If the router knows how to forward the packet, it changes the source MAC addresses to that of its outbound interface and changes the destination MAC address to the next hop input interface and transmits the packet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 22,
+        "start": 137,
+        "end": 204,
+        "text": "Destination and source MAC change as packet travels through network.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q085": [
+      {
+        "doc": "B3-TEXT",
+        "page": 23,
+        "start": 548,
+        "end": 643,
+        "text": "The router’s network interfaces are located on the motherboard or on separate interface modules.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 8,
+        "start": 235,
+        "end": 277,
+        "text": "Serial interfaces used for WAN connections.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q086": [
+      {
+        "doc": "B3-TEXT",
+        "page": 35,
+        "start": 1340,
+        "end": 1556,
+        "text": "Static routes are basically nothing more than router table entries established by the network administrator prior to the beginning of routing.\nThese entries do not change unless the network administrator alters them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 41,
+        "start": 42,
+        "end": 85,
+        "text": "Manually configured by system administrator.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q087": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 129,
+        "end": 277,
+        "text": "A default route is a special static route manually defined by the system administrator as the path to take when no route to the destination is known.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 42,
+        "start": 67,
+        "end": 116,
+        "text": "Used by router if no path to destination is known.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q088": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2901,
+        "end": 3101,
+        "text": "Other routing protocols define hop count as a metric that specifies the number of passes (hops) through internetworking devices, such as routers, that a packet must take from a source to a destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 45,
+        "start": 209,
+        "end": 286,
+        "text": "Hop count is the number of internetworking devices from source to destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q089": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 3104,
+        "end": 3254,
+        "text": "Reliability, in the context of routing algorithms, refers to the dependability (usually described in terms of the bit-error rate) of each network link.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 60,
+        "end": 113,
+        "text": "…determine best route. (cont.)\n• Reliability – Up-time",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "…determine best route. (cont.)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Reliability – Up-time"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-H-U3-Q090": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 195,
+        "end": 307,
+        "text": "Delay refers to the length of time required to move a packet from source to destination through the internetwork.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 117,
+        "end": 190,
+        "text": "Delay: length of time required to move packet from source to destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q091": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 676,
+        "end": 736,
+        "text": "Bandwidth refers to the available traffic capacity of a link.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 194,
+        "end": 232,
+        "text": "Bandwidth: Available capacity of link.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q092": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 2571,
+        "end": 2666,
+        "text": "OSPFs metric is cost based on a 100 Mbps reference bandwidth divided by the interface bandwidth.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 53,
+        "start": 102,
+        "end": 135,
+        "text": "Metric is cost based on bandwidth.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q093": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 512,
+        "end": 599,
+        "text": "Update by broadcast and build their routing tables from their neighbor’s routing tables.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 49,
+        "start": 147,
+        "end": 215,
+        "text": "Updates by broadcast and build routing tables from neighbor's tables.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q094": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 711,
+        "end": 841,
+        "text": "Link state algorithms, also known as shortest path first algorithms, build a complete topological map of the entire area in memory…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 50,
+        "start": 93,
+        "end": 151,
+        "text": "Builds a complete topological map of entire area in memory.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q095": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 669,
+        "end": 847,
+        "text": "RIPs metric is hop count, limited to 15. When communicating with other routers, RIP sends broadcast routing update messages every 30 seconds and when the network topology changes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 52,
+        "start": 111,
+        "end": 150,
+        "text": "Metric is hop count, limited to 15 hops.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q098": [
+      {
+        "doc": "B3-TEXT",
+        "page": 41,
+        "start": 1215,
+        "end": 1336,
+        "text": "When a router discovers a new neighbor, it records the neighbor's address and interface as an entry in the neighbor table.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 58,
+        "end": 99,
+        "text": "Contains neighbors’ address and interface.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q099": [
+      {
+        "doc": "B3-TEXT",
+        "page": 41,
+        "start": 1447,
+        "end": 1540,
+        "text": "The topology table contains the collection of LSAs received from all routers in the same area.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 177,
+        "end": 232,
+        "text": "All routers in same area have identical topology tables.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q100": [
+      {
+        "doc": "B3-TEXT",
+        "page": 43,
+        "start": 1935,
+        "end": 2050,
+        "text": "…the table is acted on by the DUAL FSM to determine the best route (successor) and backup route (feasible successor).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 62,
+        "start": 205,
+        "end": 243,
+        "text": "Feasible successor is the backup route.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q101": [
+      {
+        "doc": "B3-TEXT",
+        "page": 43,
+        "start": 1935,
+        "end": 2050,
+        "text": "…the table is acted on by the DUAL FSM to determine the best route (successor) and backup route (feasible successor).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 62,
+        "start": 173,
+        "end": 200,
+        "text": "Successor is the best route.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q102": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 195,
+        "end": 410,
+        "text": "We will look at the most common interior gateway routing protocols which are based on either a distance vector algorithm (RIP), a link state algorithm (OSPF), or a balanced hybrid of the two algorithm types. (EIGRP).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 61,
+        "start": 117,
+        "end": 174,
+        "text": "Known as “balanced hybrid” because it combines advantages.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q103": [
+      {
+        "doc": "B3-TEXT",
+        "page": 46,
+        "start": 1722,
+        "end": 1875,
+        "text": "A Security Technical Implementation Guide or STIG is a methodology for standardized secure installation and maintenance of computer software and hardware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 73,
+        "start": 54,
+        "end": 118,
+        "text": "Methodology for standardized secure installation and maintenance.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U3-Q104": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 1122,
+        "end": 1323,
+        "text": "When routers receive the message, they copy the information for their own use and immediately resend the message through their other interfaces. This allows for very fast convergence of new information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 64,
+        "start": 48,
+        "end": 101,
+        "text": "Fast convergence when feasible successor is available.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U4-Q012": [
+      {
+        "doc": "B3-TEXT",
+        "page": 51,
+        "start": 2001,
+        "end": 2156,
+        "text": "The primary function of the distribution layer is to provide routing, filtering, WAN access and to determine how packets can access the core when necessary.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L4",
+        "page": 16,
+        "start": 102,
+        "end": 242,
+        "text": "Primary function of the distribution layer is providing routing, filtering, WAN access and determining how packets can access the core layer.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U5-Q009": [
+      {
+        "doc": "B3-TEXT",
+        "page": 59,
+        "start": 1455,
+        "end": 1640,
+        "text": "Any one subnet can be broken down into further subnets by indicating the proper VLSM. This makes IP addressing more efficient by allowing each subnet to have a different number of hosts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 15,
+        "start": 15,
+        "end": 300,
+        "text": "Variable Length Subnet Masking (VLSM)\n• Used when subnetting a network (Based on network needs).\n• Any one subnet can be broken down into further subnets.\n• Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Variable Length Subnet Masking (VLSM)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used when subnetting a network (Based on network needs)."
+              },
+              {
+                "t": "Any one subnet can be broken down into further subnets."
+              },
+              {
+                "t": "Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-H-U5-Q010": [
+      {
+        "doc": "B3-TEXT",
+        "page": 58,
+        "start": 1298,
+        "end": 1444,
+        "text": "CIDR is written out in a network/mask format, where the mask is tacked onto the network address in the form of the number of bits used in the mask.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 14,
+        "start": 117,
+        "end": 200,
+        "text": "Written with IP address followed by / and a number which describes the subnet masks.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U5-Q011": [
+      {
+        "doc": "B3-TEXT",
+        "page": 55,
+        "start": 617,
+        "end": 777,
+        "text": "A subnet mask is a 32-bit number used to differentiate the network component of an IP address by dividing the IP address into a network address and host address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 8,
+        "start": 15,
+        "end": 105,
+        "text": "The subnet mask of an IP address is used to determine the network portion of an IP address.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U5-Q012": [
+      {
+        "doc": "B3-TEXT",
+        "page": 54,
+        "start": 565,
+        "end": 654,
+        "text": "Subnetting, therefore, involves dividing the network into smaller portions called subnets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 7,
+        "start": 110,
+        "end": 186,
+        "text": "Subnetting is when the networking portion borrows bits from the host portion.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q026": [
+      {
+        "doc": "B3-TEXT",
+        "page": 68,
+        "start": 198,
+        "end": 310,
+        "text": "…distinguished for having all the nodes connected by a central medium (the “bus”) which has exactly two endpoints…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 8,
+        "start": 60,
+        "end": 166,
+        "text": "Distinguished for having all nodes connected by central medium (the “bus”) which has exactly two endpoints.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q027": [
+      {
+        "doc": "B3-TEXT",
+        "page": 69,
+        "start": 15,
+        "end": 219,
+        "text": "One of the most common topologies, the star topology (Figure 6-4) consists of a central hub or switch, through which all the data passes, along with all the peripheral nodes connected to that central node.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 10,
+        "start": 46,
+        "end": 220,
+        "text": "Star Topology\n• One of most common topologies.\n• Consists of central hub or switch, through which all data passes, along with all peripheral nodes connected to central node.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Star Topology"
+          },
+          {
+            "ul": [
+              {
+                "t": "One of most common topologies."
+              },
+              {
+                "t": "Consists of central hub or switch, through which all data passes, along with all peripheral nodes connected to central node."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-H-U6-Q029": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 644,
+        "end": 822,
+        "text": "Since only one system can be transmitting at any given time, Ethernet uses an access method or protocol, known as Carrier Sense Multiple Access with Collision Detection (CSMA/CD).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-TEXT",
+        "page": 73,
+        "start": 1225,
+        "end": 1294,
+        "text": "The most common example of network protocols is the Ethernet protocol.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 24,
+        "start": 113,
+        "end": 174,
+        "text": "Most common example of network protocols is Ethernet protocol.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q030": [
+      {
+        "doc": "B3-TEXT",
+        "page": 70,
+        "start": 365,
+        "end": 457,
+        "text": "Most networks employ some combination of topologies to yield what’s called a hybrid topology…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 14,
+        "start": 46,
+        "end": 99,
+        "text": "Hybrid Topology\nCombination of physical topologies.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q031": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 2116,
+        "end": 2188,
+        "text": "…processes - transforms of incoming data flow(s) to outgoing data flow(s).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 37,
+        "start": 170,
+        "end": 239,
+        "text": "…processes - transforms incoming data flow(s) to outgoing data flow(s).",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q032": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 1821,
+        "end": 1897,
+        "text": "The diagrams use four symbols to represent any system at any level of detail.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 36,
+        "start": 20,
+        "end": 83,
+        "text": "Use four symbols to represent any system at any level of detail.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q033": [
+      {
+        "doc": "B3-TEXT",
+        "page": 72,
+        "start": 547,
+        "end": 704,
+        "text": "…logical network diagrams typically show subnets (including VLAN IDs, masks, and addresses), network devices like routers and firewalls, and routing protocols.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 22,
+        "start": 107,
+        "end": 239,
+        "text": "Typically show subnets (including VLAN IDs, masks, and addresses), network devices like routers and firewalls, and routing protocols.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q034": [
+      {
+        "doc": "B3-TEXT",
+        "page": 73,
+        "start": 484,
+        "end": 609,
+        "text": "The main difference between physical topology and logical topology is that the logical topology is bound to network protocols.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 23,
+        "start": 74,
+        "end": 139,
+        "text": "Way network operates or how data travels or moves through network.",
+        "cleaned": true
+      }
+    ],
+    "B3-H-U6-Q035": [
+      {
+        "doc": "B3-TEXT",
+        "page": 70,
+        "start": 1070,
+        "end": 1184,
+        "text": "TIA standards are utilized when developing these diagrams to ensure the proper cable type and distance is utilized.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 16,
+        "start": 233,
+        "end": 296,
+        "text": "TIA standards utilized to ensure proper cable type and distance.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q089": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 1268,
+        "end": 1406,
+        "text": "Switches manage the flow of data across a network by only transmitting a received message to the device for which the message was intended.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 7,
+        "start": 38,
+        "end": 91,
+        "text": "Move frames at Layer 2 (Data Link Layer) of OSI model.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q090": [
+      {
+        "doc": "B3-TEXT",
+        "page": 4,
+        "start": 982,
+        "end": 1121,
+        "text": "A switch (Figure 1-1) is hardware based and utilizes Application Specific Integrated Circuits (ASICs) to help them make filtering decisions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 7,
+        "start": 95,
+        "end": 238,
+        "text": "Uses Application Specific Integrated Circuits (ASICs) to build and maintain MAC address tables, which is used to help make forwarding decisions.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q091": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 1408,
+        "end": 1523,
+        "text": "Each networked device connected to a switch can be identified using a 48-bit unique identifier called a MAC address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 8,
+        "start": 38,
+        "end": 116,
+        "text": "Learn each connected physical device identified by a unique 48-bit MAC address.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q092": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 1965,
+        "end": 2125,
+        "text": "Hubs provide neither security nor identification of connected devices. This means that messages sent to hubs have to be transmitted out of every port of the hub.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 5,
+        "start": 33,
+        "end": 184,
+        "text": "Frames or messages that enter one interface on a hub get copied and repeated out all-other interfaces, except the interface which it originally entered.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q093": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 2276,
+        "end": 2380,
+        "text": "Each port on a switch is a collision domain because the port does not share bandwidth with other devices.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 8,
+        "start": 150,
+        "end": 248,
+        "text": "Each port on a switch is a collision domain because it does not share bandwidth with other devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q094": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 2268,
+        "end": 2377,
+        "text": "Cut-Through switching reduces latency; however, bad frames are forwarded, and the destination will ultimately.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 28,
+        "start": 148,
+        "end": 192,
+        "text": "Reduces latency but bad frames are forwarded.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q095": [
+      {
+        "doc": "B3-TEXT",
+        "page": 6,
+        "start": 994,
+        "end": 1105,
+        "text": "Console Port (Figure 1-3)\nAllows direct local access to configure a switch using a dumb terminal or a computer…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 12,
+        "start": 121,
+        "end": 190,
+        "text": "According to DoD policy the console port should be password protected.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q096": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 713,
+        "end": 769,
+        "text": "Flash memory is where the operating system (OS) is saved.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 46,
+        "end": 85,
+        "text": "Flash Memory stores an operating system.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q097": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 596,
+        "end": 710,
+        "text": "The Flash Memory, Read Only Memory (ROM), Non-Volatile Random Access Memory (NVRAM) and Random Access Memory (RAM).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 89,
+        "end": 133,
+        "text": "ROM contains diagnostic and boot up routines.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q098": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 1022,
+        "end": 1095,
+        "text": "RAM - is the running memory that the switch uses for all of it operations…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 183,
+        "end": 241,
+        "text": "RAM now contains running-configuration used for operations.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q099": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 1207,
+        "end": 1353,
+        "text": "NVRAM - is what we will access to save our startup-configuration, along with other pieces of information that need long term storage in the switch.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 137,
+        "end": 179,
+        "text": "NVRAM loads startup-configuration into RAM.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q100": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 1022,
+        "end": 1180,
+        "text": "RAM - is the running memory that the switch uses for all of it operations, when we make configuration changes on the switch it is stored here in a file called.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 183,
+        "end": 241,
+        "text": "RAM now contains running-configuration used for operations.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q101": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 1207,
+        "end": 1353,
+        "text": "NVRAM - is what we will access to save our startup-configuration, along with other pieces of information that need long term storage in the switch.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 137,
+        "end": 179,
+        "text": "NVRAM loads startup-configuration into RAM.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q102": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 2697,
+        "end": 2832,
+        "text": "Point-to-Point Protocol establishes communication directly between two network devices without relying on any host or networking system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 17,
+        "start": 47,
+        "end": 146,
+        "text": "Establishes communication between two network devices without relying on any host or network system.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q103": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 827,
+        "end": 957,
+        "text": "…is a loop-prevention protocol that allows switches to communicate with each other in order to discover physical loops in a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 18,
+        "start": 101,
+        "end": 168,
+        "text": "Prevent loops in ethernet networks to maintain a loop-free topology.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q104": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 1159,
+        "end": 1272,
+        "text": "IEEE 802.1D\nThis is the Ethernet MAC bridges standard which includes bridging, Spanning Tree Protocol and others.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 37,
+        "start": 93,
+        "end": 151,
+        "text": "Spanning Tree Protocol IEEE 802.1D used for loop avoidance.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q105": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 1768,
+        "end": 1843,
+        "text": "UDLD causes the switch that is having trouble hearing to shut down the port.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 19,
+        "start": 63,
+        "end": 165,
+        "text": "Detects occurrences of traffic flowing in one direction due to a bad Tx/Rx, repeater, or cable segment.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q106": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 2133,
+        "end": 2397,
+        "text": "Link layer discovery protocol is an open IEEE-standard layer 2 protocol. It is a vendor-neutral protocol that runs over the data link layer for heterogeneous networks and allows devices to advertise data and layer-2 configurations to their connected adjacent nodes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 21,
+        "start": 24,
+        "end": 168,
+        "text": "LLDP (Link Layer Discovery Protocol)\n• Non-Proprietary.\n• Allows devices to advertise configurations to their directly connected network devices.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "LLDP (Link Layer Discovery Protocol)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Non-Proprietary."
+              },
+              {
+                "t": "Allows devices to advertise configurations to their directly connected network devices."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U1-Q107": [
+      {
+        "doc": "B3-TEXT",
+        "page": 9,
+        "start": 103,
+        "end": 223,
+        "text": "ISL also tags the frame but instead of using the frame as it is, ISL adds a new header and trailer to the existing frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 22,
+        "start": 179,
+        "end": 326,
+        "text": "ISL\n• Cisco Proprietary VLAN trunking protocol.\n• Tags frames with VLAN header as they move across trunks to identify specific traffic.\n• Deprecated.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "ISL"
+          },
+          {
+            "ul": [
+              {
+                "t": "Cisco Proprietary VLAN trunking protocol."
+              },
+              {
+                "t": "Tags frames with VLAN header as they move across trunks to identify specific traffic."
+              },
+              {
+                "t": "Deprecated."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U1-Q108": [
+      {
+        "doc": "B3-TEXT",
+        "page": 9,
+        "start": 1010,
+        "end": 1189,
+        "text": "When any attached device transmits a frame, the switch takes the source address and places it in the MAC address table along with the interface ID on which the device is connected.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 23,
+        "start": 65,
+        "end": 129,
+        "text": "Learns source MAC address when attached device sends first frame.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q109": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 267,
+        "end": 374,
+        "text": "The Layer 2 switch also uses the MAC address table to both forward and filter frames received on the switch.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 7,
+        "start": 95,
+        "end": 238,
+        "text": "Uses Application Specific Integrated Circuits (ASICs) to build and maintain MAC address tables, which is used to help make forwarding decisions.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q110": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 555,
+        "end": 697,
+        "text": "If the destination hardware address is listed in the MAC address table, the frame is only forwarded out the interface identified with the host.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 25,
+        "start": 50,
+        "end": 109,
+        "text": "Frame is only forwarded to port identified with MAC address.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q111": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 954,
+        "end": 1020,
+        "text": "A loop is simply having more than one path to a destination device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 30,
+        "start": 41,
+        "end": 85,
+        "text": "Loops are multiple paths to same destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q112": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 1834,
+        "end": 2101,
+        "text": "When different nodes are sending broadcast data over a network link, and the other network devices are rebroadcasting the data back to the network link in response, this process eventually overwhelms the whole network and leads to the failure of network communication.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 33,
+        "start": 109,
+        "end": 174,
+        "text": "Other network devices are rebroadcasting data back to the network.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q113": [
+      {
+        "doc": "B3-TEXT",
+        "page": 11,
+        "start": 206,
+        "end": 368,
+        "text": "Another problem is a device can receive multiple copies of the same frame of information because the frame can arrive from different LAN segments at the same time.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 35,
+        "start": 117,
+        "end": 181,
+        "text": "MAC address table becomes confused as to where device is located.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q114": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 16,
+        "end": 151,
+        "text": "One of the biggest problems is multiple loops generating throughout an internetwork. This means that loops can occur within other loops.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 37,
+        "start": 41,
+        "end": 89,
+        "text": "Loops can occur within loops consuming bandwidth.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q115": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 1520,
+        "end": 1666,
+        "text": "Store-and-Forward switches store the entire frame in internal memory and check the frame for errors before forwarding the frame to its destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 27,
+        "start": 166,
+        "end": 202,
+        "text": "Frame is discarded if error is found.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q116": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 2090,
+        "end": 2163,
+        "text": "Cut-Through switching copies only the destination MAC address into memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 28,
+        "start": 38,
+        "end": 85,
+        "text": "Copies only destination MAC address into memory.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q117": [
+      {
+        "doc": "B3-TEXT",
+        "page": 13,
+        "start": 341,
+        "end": 466,
+        "text": "The reason Fragment-Free only checks the first 64 bytes is because that is where frame fragmentation is most likely to happen.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 29,
+        "start": 87,
+        "end": 126,
+        "text": "Checks first 64 bytes for fragmentation.",
+        "cleaned": true
+      }
+    ],
+    "B3-U1-Q118": [
+      {
+        "doc": "B3-TEXT",
+        "page": 13,
+        "start": 469,
+        "end": 569,
+        "text": "When two system transmissions occur at the same time, on shared bandwidth, the result is a collision.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 8,
+        "start": 150,
+        "end": 248,
+        "text": "Each port on a switch is a collision domain because it does not share bandwidth with other devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q034": [
+      {
+        "doc": "B3-TEXT",
+        "page": 15,
+        "start": 1438,
+        "end": 1545,
+        "text": "A VLAN is defined as a “logical” grouping of network devices into a single broadcast domain or flat network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 5,
+        "start": 63,
+        "end": 129,
+        "text": "Logical grouping of network devices into a single broadcast domain.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q035": [
+      {
+        "doc": "B3-TEXT",
+        "page": 15,
+        "start": 1547,
+        "end": 1676,
+        "text": "Flat networks have a single broadcast domain, meaning that every connected device sees every broadcast packet that is transmitted.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 5,
+        "start": 63,
+        "end": 129,
+        "text": "Logical grouping of network devices into a single broadcast domain.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q036": [
+      {
+        "doc": "B3-TEXT",
+        "page": 16,
+        "start": 187,
+        "end": 280,
+        "text": "Security is increased because only those devices part of the same VLAN will receive the frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 7,
+        "start": 25,
+        "end": 90,
+        "text": "VLAN Benefits\n• Increased security.\n• Flexibility and scalability.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "VLAN Benefits"
+          },
+          {
+            "ul": [
+              {
+                "t": "Increased security."
+              },
+              {
+                "t": "Flexibility and scalability."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U2-Q037": [
+      {
+        "doc": "B3-TEXT",
+        "page": 17,
+        "start": 78,
+        "end": 171,
+        "text": "Initially, all switch ports are assigned to default VLAN 1 until changed by the administrator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 9,
+        "start": 27,
+        "end": 87,
+        "text": "Switches are configured with default VLAN 1 by manufacturers.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q038": [
+      {
+        "doc": "B3-TEXT",
+        "page": 17,
+        "start": 173,
+        "end": 297,
+        "text": "A VLAN membership indicates which VLAN or VLANs are assigned to a certain physical port for traffic forwarding and filtering.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 216,
+        "end": 260,
+        "text": "An access port is assigned a VLAN membership.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q039": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 15,
+        "end": 96,
+        "text": "A trunk is a connection between network devices that can carry more than one VLAN.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 27,
+        "end": 111,
+        "text": "A trunk port also known as a trunk link, is a connection that carries multiple VLANs.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q040": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 98,
+        "end": 209,
+        "text": "Frame tagging (frame identification or encapsulation) uniquely assigns a user-defined trunking ID to each frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 152,
+        "end": 212,
+        "text": "VLAN tags are applied to frames identifying individual VLANs.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q041": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 608,
+        "end": 714,
+        "text": "When the frame is placed on an access port (a port that is a member of only one VLAN), this tag is removed.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 216,
+        "end": 317,
+        "text": "An access port is assigned a VLAN membership.\n(This is normally where end user devices are connected).",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q042": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 1102,
+        "end": 1222,
+        "text": "ISL also tags the frame but instead of using the frame as it is, ISL adds a new header and trailer to the existing frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 15,
+        "start": 89,
+        "end": 130,
+        "text": "Adds new header and trailer to data frame.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q043": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 1224,
+        "end": 1318,
+        "text": "ISL only works with Cisco devices, where IEEE 802.1q works with all major manufacture’s models.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 15,
+        "start": 134,
+        "end": 176,
+        "text": "IEEE 802.1q\nOpen standard VLAN trunking.",
+        "cleaned": true
+      }
+    ],
+    "B3-U2-Q044": [
+      {
+        "doc": "B3-TEXT",
+        "page": 19,
+        "start": 18,
+        "end": 243,
+        "text": "Management VLAN is used for purposes such as telnet (logging on to a computer), Simple Network Management Protocol (SNMP) (manage and monitor network devices), and syslog (network devices sending messages to a logging server).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 17,
+        "start": 27,
+        "end": 81,
+        "text": "Management VLAN used for Telnet, SSH, SNMP, and Syslog.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q200": [
+      {
+        "doc": "B3-TEXT",
+        "page": 22,
+        "start": 101,
+        "end": 200,
+        "text": "A router is a Layer 3 networking device that uses IP addressing to forward packets between networks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 6,
+        "start": 23,
+        "end": 80,
+        "text": "Routers connect two or more lines from different networks.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q201": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2132,
+        "end": 2231,
+        "text": "Routing tables contain the best path to known destination networks used by routers to route packets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 38,
+        "start": 49,
+        "end": 107,
+        "text": "Routers populate routing tables by learning other networks.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q202": [
+      {
+        "doc": "B3-TEXT",
+        "page": 22,
+        "start": 491,
+        "end": 586,
+        "text": "Figure 3-1 illustrates routers in different networks can be connected to create an internetwork.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 6,
+        "start": 23,
+        "end": 122,
+        "text": "• Routers connect two or more lines from different networks.\n• These connections form an internetwork.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Routers connect two or more lines from different networks."
+              },
+              {
+                "t": "These connections form an internetwork."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q203": [
+      {
+        "doc": "B3-TEXT",
+        "page": 23,
+        "start": 147,
+        "end": 224,
+        "text": "The auxiliary port, allows you to configure the router remotely using a modem.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 8,
+        "start": 109,
+        "end": 158,
+        "text": "Auxiliary port allows configuration using a modem.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q204": [
+      {
+        "doc": "B3-TEXT",
+        "page": 23,
+        "start": 548,
+        "end": 643,
+        "text": "The router’s network interfaces are located on the motherboard or on separate interface modules.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 8,
+        "start": 235,
+        "end": 277,
+        "text": "Serial interfaces used for WAN connections.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q205": [
+      {
+        "doc": "B3-TEXT",
+        "page": 24,
+        "start": 0,
+        "end": 64,
+        "text": "Internet routing devices traditionally have been called gateways.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 10,
+        "start": 32,
+        "end": 106,
+        "text": "Historically, a term used to define functions performed by today's routers.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q206": [
+      {
+        "doc": "B3-TEXT",
+        "page": 24,
+        "start": 640,
+        "end": 724,
+        "text": "An example of an Autonomous System is the internal networks within an Air Force Base.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 11,
+        "start": 69,
+        "end": 204,
+        "text": "A connected group of one or more IP prefixes run by one or more network operators which has a single and clearly defined routing policy.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q207": [
+      {
+        "doc": "B3-TEXT",
+        "page": 24,
+        "start": 955,
+        "end": 1307,
+        "text": "Interior Gateway Routers are used for information exchange within Autonomous Systems and use a variety of Interior Gateway Protocols (IGPs) to accomplish this purpose. Common examples are Routing Information Protocol (RIP), Interior Gateway Routing Protocol (IGRP), Open Shortest Path First (OSPF) and Enhanced Interior Gateway Routing Protocol (EIGRP).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 52,
+        "start": 26,
+        "end": 107,
+        "text": "Interior Gateway Protocols\n• RIP: Routing Information Protocol (Distance Vector).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Interior Gateway Protocols"
+          },
+          {
+            "ul": [
+              {
+                "t": "RIP: Routing Information Protocol (Distance Vector)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q208": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 341,
+        "end": 402,
+        "text": "EGPs are used to route information between autonomous systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 102,
+        "end": 158,
+        "text": "Exchanges routing information between autonomous systems.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q209": [
+      {
+        "doc": "B3-TEXT",
+        "page": 25,
+        "start": 77,
+        "end": 148,
+        "text": "The default gateway address is the nearest router interface on a subnet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 13,
+        "start": 198,
+        "end": 288,
+        "text": "Default Gateway Routers serves as an access point to and from a specific subnet or network.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q210": [
+      {
+        "doc": "B3-TEXT",
+        "page": 27,
+        "start": 710,
+        "end": 858,
+        "text": "…a protocol is a formal set of rules and conventions that governs how computers and other network entities exchange information over a network medium.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 18,
+        "start": 76,
+        "end": 131,
+        "text": "Protocols are rules that govern how devices communicate.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q211": [
+      {
+        "doc": "B3-TEXT",
+        "page": 27,
+        "start": 1223,
+        "end": 1395,
+        "text": "The Internet protocols consist of a suite of communication protocols, of which the two best known are the Transmission Control Protocol (TCP) and the Internet Protocol (IP).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 18,
+        "start": 136,
+        "end": 189,
+        "text": "TCP/IP is the most popular open-system protocol suite.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q212": [
+      {
+        "doc": "B3-TEXT",
+        "page": 28,
+        "start": 21,
+        "end": 132,
+        "text": "The physical or MAC address is used to send information from one Layer 2 interface to another Layer 2 interface.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 19,
+        "start": 138,
+        "end": 206,
+        "text": "Used to send information from Layer 2 interface to Layer 2 interface.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q213": [
+      {
+        "doc": "B3-TEXT",
+        "page": 28,
+        "start": 1557,
+        "end": 1653,
+        "text": "Path Determination is when a router determines the optimal path (network) for a packet to travel.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 21,
+        "start": 62,
+        "end": 124,
+        "text": "Router determines optimal path or network for packet to travel.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q214": [
+      {
+        "doc": "B3-TEXT",
+        "page": 29,
+        "start": 0,
+        "end": 173,
+        "text": "A multicast (link-state advertisement) is another example of a message sent between routers throughout the network to inform other routers of the state of the sender's links.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 61,
+        "start": 240,
+        "end": 314,
+        "text": "Resembles Link State because topology changes trigger updates by multicast.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q215": [
+      {
+        "doc": "B3-TEXT",
+        "page": 29,
+        "start": 1927,
+        "end": 2140,
+        "text": "If the router knows how to forward the packet, it changes the source MAC addresses to that of its outbound interface and changes the destination MAC address to the next hop input interface and transmits the packet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 22,
+        "start": 137,
+        "end": 204,
+        "text": "Destination and source MAC change as packet travels through network.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q216": [
+      {
+        "doc": "B3-TEXT",
+        "page": 30,
+        "start": 796,
+        "end": 906,
+        "text": "If a packet’s time to live (TTL) counter expires while it is being routed through the network, it is discarded.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 25,
+        "start": 131,
+        "end": 161,
+        "text": "Time To Live (TTL) has expired.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q217": [
+      {
+        "doc": "B3-TEXT",
+        "page": 31,
+        "start": 378,
+        "end": 497,
+        "text": "Providing connectionless, best-effort delivery of packets through an internetwork based on logically assigned addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 28,
+        "start": 48,
+        "end": 188,
+        "text": "IP is a routed protocol.\nIPv4 and IPv6.\nPrepares data for network transfer.\nProvides connectionless best effort delivery of packets.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q218": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 35,
+        "end": 252,
+        "text": "A key protocol that works within the Datalink and Network Layers is called Address Resolution Protocol (ARP). It is designed for Address resolution which is the process of mapping IP network addresses to MAC addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 29,
+        "start": 85,
+        "end": 119,
+        "text": "Resolves IP address to MAC address.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q219": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 298,
+        "end": 431,
+        "text": "When a network address is successfully associated with a MAC address, the network device stores the information in memory (ARP Cache).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 29,
+        "start": 246,
+        "end": 300,
+        "text": "MAC address learned is stored in source host ARP cache.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q220": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 3223,
+        "end": 3345,
+        "text": "Hello messages are also sent at specific intervals to act as a keep-alive to ensure a connected router is still functional.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 30,
+        "start": 48,
+        "end": 126,
+        "text": "Hello Protocol\nEnables network devices to learn about other network devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q221": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 2912,
+        "end": 3072,
+        "text": "Various routing protocols employ a Network Layer hello protocol that enables network devices to identify one another through a process called neighbor discovery.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 30,
+        "start": 161,
+        "end": 199,
+        "text": "Process is known as neighbor discovery.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q222": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 42,
+        "end": 253,
+        "text": "The Internet Control Message Protocol (ICMP) is a Network Layer Internet management protocol that provides message packets to report errors and other information regarding IP packet processing back to the source.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 31,
+        "start": 48,
+        "end": 199,
+        "text": "ICMP - Internet Control Message Protocol Network\n• Layer management protocol.\n• Provides message packets to report errors regarding IP packet processing.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "ICMP - Internet Control Message Protocol Network"
+          },
+          {
+            "ul": [
+              {
+                "t": "Layer management protocol."
+              },
+              {
+                "t": "Provides message packets to report errors regarding IP packet processing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q223": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 507,
+        "end": 566,
+        "text": "Ping sends an ICMP echo request to a destination IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 32,
+        "start": 140,
+        "end": 206,
+        "text": "Echo Request and Echo Reply known as Packet Internet.\nGroper (PING).",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q224": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 1467,
+        "end": 1640,
+        "text": "Routing protocols implement routing algorithms to build and maintain routing tables. These protocols are used by routers to learn from other routers about available networks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 33,
+        "start": 171,
+        "end": 234,
+        "text": "Used by routers to learn about networks and calculate best path.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q225": [
+      {
+        "doc": "B3-TEXT",
+        "page": 35,
+        "start": 1340,
+        "end": 1556,
+        "text": "Static routes are basically nothing more than router table entries established by the network administrator prior to the beginning of routing.\nThese entries do not change unless the network administrator alters them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 41,
+        "start": 42,
+        "end": 85,
+        "text": "Manually configured by system administrator.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q226": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 129,
+        "end": 277,
+        "text": "A default route is a special static route manually defined by the system administrator as the path to take when no route to the destination is known.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 42,
+        "start": 67,
+        "end": 116,
+        "text": "Used by router if no path to destination is known.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q227": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2402,
+        "end": 2475,
+        "text": "Routing algorithms use many different metrics to determine the best route.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 45,
+        "start": 26,
+        "end": 80,
+        "text": "Routing algorithms use metrics to determine best route.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q228": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2901,
+        "end": 3101,
+        "text": "Other routing protocols define hop count as a metric that specifies the number of passes (hops) through internetworking devices, such as routers, that a packet must take from a source to a destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 45,
+        "start": 209,
+        "end": 286,
+        "text": "Hop count is the number of internetworking devices from source to destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q229": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 3104,
+        "end": 3254,
+        "text": "Reliability, in the context of routing algorithms, refers to the dependability (usually described in terms of the bit-error rate) of each network link.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 60,
+        "end": 113,
+        "text": "…determine best route. (cont.)\n• Reliability – Up-time",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "…determine best route. (cont.)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Reliability – Up-time"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q230": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 195,
+        "end": 307,
+        "text": "Delay refers to the length of time required to move a packet from source to destination through the internetwork.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 117,
+        "end": 190,
+        "text": "Delay: length of time required to move packet from source to destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q231": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 676,
+        "end": 736,
+        "text": "Bandwidth refers to the available traffic capacity of a link.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 194,
+        "end": 232,
+        "text": "Bandwidth: Available capacity of link.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q232": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 1155,
+        "end": 1235,
+        "text": "Load refers to the degree to which a network resource, such as a router, is busy.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 303,
+        "end": 352,
+        "text": "Load: degree to which a network resource is busy.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q233": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 1987,
+        "end": 2166,
+        "text": "The algorithm takes a variety of weighted metric costs to calculate overall optimal path costs to destination networks. The lowest cost path(s) will be placed in the routing table.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 26,
+        "end": 80,
+        "text": "Routing algorithms use metrics to determine best route.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q234": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 512,
+        "end": 599,
+        "text": "Update by broadcast and build their routing tables from their neighbor’s routing tables.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 49,
+        "start": 147,
+        "end": 215,
+        "text": "Updates by broadcast and build routing tables from neighbor's tables.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q235": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 711,
+        "end": 841,
+        "text": "Link state algorithms, also known as shortest path first algorithms, build a complete topological map of the entire area in memory…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 50,
+        "start": 93,
+        "end": 151,
+        "text": "Builds a complete topological map of entire area in memory.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q236": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 1122,
+        "end": 1323,
+        "text": "When routers receive the message, they copy the information for their own use and immediately resend the message through their other interfaces. This allows for very fast convergence of new information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 64,
+        "start": 48,
+        "end": 101,
+        "text": "Fast convergence when feasible successor is available.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q237": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 1467,
+        "end": 1635,
+        "text": "Benefits provided by link state algorithms are support for variable length subnet masks (VLSM) and each router sending information describing the state of its own links.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 64,
+        "start": 105,
+        "end": 147,
+        "text": "Variable Length Subnet Masks are supported.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q238": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 2346,
+        "end": 2458,
+        "text": "Interface information, metrics used, and other variables are included in OSPF’s Link State Advertisements (LSAs).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 103,
+        "end": 172,
+        "text": "Topology table contains collection of Link State Advertisements (LSA).",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q239": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 669,
+        "end": 847,
+        "text": "RIPs metric is hop count, limited to 15. When communicating with other routers, RIP sends broadcast routing update messages every 30 seconds and when the network topology changes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 52,
+        "start": 111,
+        "end": 150,
+        "text": "Metric is hop count, limited to 15 hops.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q240": [
+      {
+        "doc": "B3-TEXT",
+        "page": 40,
+        "start": 775,
+        "end": 965,
+        "text": "OSPF operates best within a hierarchy. The largest entity within the hierarchy is the AS, which is a collection of networks under a common administration that share a common routing strategy.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 55,
+        "start": 26,
+        "end": 90,
+        "text": "Open Shortest Path First (OSPF)\n• Operates Best Within Hierarchy",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Open Shortest Path First (OSPF)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Operates Best Within Hierarchy"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q241": [
+      {
+        "doc": "B3-TEXT",
+        "page": 42,
+        "start": 284,
+        "end": 461,
+        "text": "The SPF routing algorithm is the basis for OSPF operations. This algorithm uses the information from the topology table to calculate entries for insertion into the routing table.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 59,
+        "start": 146,
+        "end": 190,
+        "text": "SPF algorithm utilizes more processing power.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q242": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 2571,
+        "end": 2666,
+        "text": "OSPFs metric is cost based on a 100 Mbps reference bandwidth divided by the interface bandwidth.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 53,
+        "start": 102,
+        "end": 135,
+        "text": "Metric is cost based on bandwidth.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q243": [
+      {
+        "doc": "B3-TEXT",
+        "page": 40,
+        "start": 1733,
+        "end": 1860,
+        "text": "IP subnet masks are included with each advertised destination, enabling variable-length subnet masks. This is classless routing.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 58,
+        "start": 114,
+        "end": 179,
+        "text": "• Supports classless routing.\n• Smaller updates only when necessary.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Supports classless routing."
+              },
+              {
+                "t": "Smaller updates only when necessary."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q244": [
+      {
+        "doc": "B3-TEXT",
+        "page": 40,
+        "start": 1942,
+        "end": 2042,
+        "text": "An OSPF backbone (commonly Area 0) is responsible for distributing routing information between areas.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 55,
+        "start": 181,
+        "end": 248,
+        "text": "Area 0 or backbone is mandatory and is connected to all other areas.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q245": [
+      {
+        "doc": "B3-TEXT",
+        "page": 41,
+        "start": 1215,
+        "end": 1336,
+        "text": "When a router discovers a new neighbor, it records the neighbor's address and interface as an entry in the neighbor table.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 58,
+        "end": 99,
+        "text": "Contains neighbors’ address and interface.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q246": [
+      {
+        "doc": "B3-TEXT",
+        "page": 41,
+        "start": 1447,
+        "end": 1540,
+        "text": "The topology table contains the collection of LSAs received from all routers in the same area.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 177,
+        "end": 232,
+        "text": "All routers in same area have identical topology tables.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q247": [
+      {
+        "doc": "B3-TEXT",
+        "page": 43,
+        "start": 1935,
+        "end": 2050,
+        "text": "…the table is acted on by the DUAL FSM to determine the best route (successor) and backup route (feasible successor).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 62,
+        "start": 205,
+        "end": 243,
+        "text": "Feasible successor is the backup route.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q248": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 195,
+        "end": 410,
+        "text": "We will look at the most common interior gateway routing protocols which are based on either a distance vector algorithm (RIP), a link state algorithm (OSPF), or a balanced hybrid of the two algorithm types. (EIGRP).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 61,
+        "start": 117,
+        "end": 174,
+        "text": "Known as “balanced hybrid” because it combines advantages.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q249": [
+      {
+        "doc": "B3-TEXT",
+        "page": 43,
+        "start": 1935,
+        "end": 2050,
+        "text": "…the table is acted on by the DUAL FSM to determine the best route (successor) and backup route (feasible successor).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 62,
+        "start": 173,
+        "end": 200,
+        "text": "Successor is the best route.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q250": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 806,
+        "end": 939,
+        "text": "The primary function of BGP is to exchange routing information between autonomous systems while guaranteeing loop-free path selection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 102,
+        "end": 158,
+        "text": "Exchanges routing information between autonomous systems.",
+        "cleaned": true
+      }
+    ],
+    "B3-U3-Q251": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 1305,
+        "end": 1482,
+        "text": "BGP is capable of detecting routing loops and uses many route parameters, called attributes or path vectors, to define routing policies and maintain a stable routing environment.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 26,
+        "end": 98,
+        "text": "Exterior Gateway Protocols (Path Vector)\n• Border Gateway Protocol (BGP)",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Exterior Gateway Protocols (Path Vector)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Border Gateway Protocol (BGP)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q252": [
+      {
+        "doc": "B3-TEXT",
+        "page": 21,
+        "start": 1292,
+        "end": 1411,
+        "text": "…logical security in the form of Access Control Lists and Security Technical Implementation Guides (STIGs) are addressed.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 3,
+        "start": 87,
+        "end": 165,
+        "text": "Layer 3 Protocol Concepts\n• Logical Security Implementation\n• STIG Application",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Layer 3 Protocol Concepts"
+          },
+          {
+            "ul": [
+              {
+                "t": "Logical Security Implementation"
+              },
+              {
+                "t": "STIG Application"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U3-Q253": [
+      {
+        "doc": "B3-TEXT",
+        "page": 46,
+        "start": 1722,
+        "end": 1875,
+        "text": "A Security Technical Implementation Guide or STIG is a methodology for standardized secure installation and maintenance of computer software and hardware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 73,
+        "start": 54,
+        "end": 118,
+        "text": "Methodology for standardized secure installation and maintenance.",
+        "cleaned": true
+      }
+    ],
+    "B3-U4-Q033": [
+      {
+        "doc": "B3-TEXT",
+        "page": 50,
+        "start": 965,
+        "end": 1058,
+        "text": "The core layer is literally the core of the network and is often called a high-speed backbone.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L4",
+        "page": 7,
+        "start": 88,
+        "end": 162,
+        "text": "Only purpose is to transport large amounts of traffic quickly and reliably.",
+        "cleaned": true
+      }
+    ],
+    "B3-U4-Q034": [
+      {
+        "doc": "B3-TEXT",
+        "page": 51,
+        "start": 2001,
+        "end": 2156,
+        "text": "The primary function of the distribution layer is to provide routing, filtering, WAN access and to determine how packets can access the core when necessary.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L4",
+        "page": 16,
+        "start": 102,
+        "end": 242,
+        "text": "Primary function of the distribution layer is providing routing, filtering, WAN access and determining how packets can access the core layer.",
+        "cleaned": true
+      }
+    ],
+    "B3-U4-Q035": [
+      {
+        "doc": "B3-TEXT",
+        "page": 52,
+        "start": 684,
+        "end": 760,
+        "text": "The access layer ensures that frames are delivered to the end user computers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L4",
+        "page": 23,
+        "start": 14,
+        "end": 81,
+        "text": "The Access Layer ensures frames are delivered to end user computers.",
+        "cleaned": true
+      }
+    ],
+    "B3-U5-Q021": [
+      {
+        "doc": "B3-TEXT",
+        "page": 53,
+        "start": 1325,
+        "end": 1427,
+        "text": "A subnet then, is a logical division of a network of connected network devices based on the IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 6,
+        "start": 54,
+        "end": 128,
+        "text": "Logical division of a network of connected devices based on the IP address.",
+        "cleaned": true
+      }
+    ],
+    "B3-U5-Q022": [
+      {
+        "doc": "B3-TEXT",
+        "page": 54,
+        "start": 565,
+        "end": 654,
+        "text": "Subnetting, therefore, involves dividing the network into smaller portions called subnets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 7,
+        "start": 110,
+        "end": 186,
+        "text": "Subnetting is when the networking portion borrows bits from the host portion.",
+        "cleaned": true
+      }
+    ],
+    "B3-U5-Q023": [
+      {
+        "doc": "B3-TEXT",
+        "page": 55,
+        "start": 617,
+        "end": 777,
+        "text": "A subnet mask is a 32-bit number used to differentiate the network component of an IP address by dividing the IP address into a network address and host address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 8,
+        "start": 15,
+        "end": 105,
+        "text": "The subnet mask of an IP address is used to determine the network portion of an IP address.",
+        "cleaned": true
+      }
+    ],
+    "B3-U5-Q024": [
+      {
+        "doc": "B3-TEXT",
+        "page": 58,
+        "start": 1298,
+        "end": 1444,
+        "text": "CIDR is written out in a network/mask format, where the mask is tacked onto the network address in the form of the number of bits used in the mask.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 14,
+        "start": 117,
+        "end": 200,
+        "text": "Written with IP address followed by / and a number which describes the subnet masks.",
+        "cleaned": true
+      }
+    ],
+    "B3-U5-Q025": [
+      {
+        "doc": "B3-TEXT",
+        "page": 59,
+        "start": 1455,
+        "end": 1640,
+        "text": "Any one subnet can be broken down into further subnets by indicating the proper VLSM. This makes IP addressing more efficient by allowing each subnet to have a different number of hosts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 15,
+        "start": 15,
+        "end": 300,
+        "text": "Variable Length Subnet Masking (VLSM)\n• Used when subnetting a network (Based on network needs).\n• Any one subnet can be broken down into further subnets.\n• Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Variable Length Subnet Masking (VLSM)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used when subnetting a network (Based on network needs)."
+              },
+              {
+                "t": "Any one subnet can be broken down into further subnets."
+              },
+              {
+                "t": "Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U5-Q026": [
+      {
+        "doc": "B3-TEXT",
+        "page": 54,
+        "start": 237,
+        "end": 314,
+        "text": "In terms of IP addressing and subnets, these devices are referred to as hosts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 15,
+        "start": 15,
+        "end": 300,
+        "text": "Variable Length Subnet Masking (VLSM)\n• Used when subnetting a network (Based on network needs).\n• Any one subnet can be broken down into further subnets.\n• Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Variable Length Subnet Masking (VLSM)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used when subnetting a network (Based on network needs)."
+              },
+              {
+                "t": "Any one subnet can be broken down into further subnets."
+              },
+              {
+                "t": "Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U6-Q069": [
+      {
+        "doc": "B3-TEXT",
+        "page": 68,
+        "start": 60,
+        "end": 139,
+        "text": "The Physical Topology refers to the physical interconnection of network devices.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 7,
+        "start": 88,
+        "end": 160,
+        "text": "Physical Topology: refers to physical interconnection of network devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q070": [
+      {
+        "doc": "B3-TEXT",
+        "page": 68,
+        "start": 198,
+        "end": 310,
+        "text": "…distinguished for having all the nodes connected by a central medium (the “bus”) which has exactly two endpoints…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 8,
+        "start": 60,
+        "end": 166,
+        "text": "Distinguished for having all nodes connected by central medium (the “bus”) which has exactly two endpoints.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q071": [
+      {
+        "doc": "B3-TEXT",
+        "page": 69,
+        "start": 15,
+        "end": 219,
+        "text": "One of the most common topologies, the star topology (Figure 6-4) consists of a central hub or switch, through which all the data passes, along with all the peripheral nodes connected to that central node.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 10,
+        "start": 46,
+        "end": 220,
+        "text": "Star Topology\n• One of most common topologies.\n• Consists of central hub or switch, through which all data passes, along with all peripheral nodes connected to central node.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Star Topology"
+          },
+          {
+            "ul": [
+              {
+                "t": "One of most common topologies."
+              },
+              {
+                "t": "Consists of central hub or switch, through which all data passes, along with all peripheral nodes connected to central node."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-U6-Q072": [
+      {
+        "doc": "B3-TEXT",
+        "page": 70,
+        "start": 365,
+        "end": 457,
+        "text": "Most networks employ some combination of topologies to yield what’s called a hybrid topology…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 14,
+        "start": 46,
+        "end": 99,
+        "text": "Hybrid Topology\nCombination of physical topologies.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q073": [
+      {
+        "doc": "B3-TEXT",
+        "page": 70,
+        "start": 807,
+        "end": 863,
+        "text": "If fiber optic, then will it be single mode or multimode.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 15,
+        "start": 162,
+        "end": 202,
+        "text": "If fiber optic, single mode or multimode.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q074": [
+      {
+        "doc": "B3-TEXT",
+        "page": 70,
+        "start": 1070,
+        "end": 1184,
+        "text": "TIA standards are utilized when developing these diagrams to ensure the proper cable type and distance is utilized.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 16,
+        "start": 233,
+        "end": 296,
+        "text": "TIA standards utilized to ensure proper cable type and distance.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q075": [
+      {
+        "doc": "B3-TEXT",
+        "page": 72,
+        "start": 547,
+        "end": 704,
+        "text": "…logical network diagrams typically show subnets (including VLAN IDs, masks, and addresses), network devices like routers and firewalls, and routing protocols.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 22,
+        "start": 107,
+        "end": 239,
+        "text": "Typically show subnets (including VLAN IDs, masks, and addresses), network devices like routers and firewalls, and routing protocols.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q076": [
+      {
+        "doc": "B3-TEXT",
+        "page": 73,
+        "start": 484,
+        "end": 609,
+        "text": "The main difference between physical topology and logical topology is that the logical topology is bound to network protocols.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 23,
+        "start": 74,
+        "end": 139,
+        "text": "Way network operates or how data travels or moves through network.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q077": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 20,
+        "end": 87,
+        "text": "The various devices hear it and look to see if the data is for them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 25,
+        "start": 127,
+        "end": 209,
+        "text": "Each time device on network has data to send, it broadcasts data to entire network.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q078": [
+      {
+        "doc": "B3-TEXT",
+        "page": 73,
+        "start": 1225,
+        "end": 1294,
+        "text": "The most common example of network protocols is the Ethernet protocol.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 24,
+        "start": 113,
+        "end": 174,
+        "text": "Most common example of network protocols is Ethernet protocol.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q079": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 1057,
+        "end": 1116,
+        "text": "CS = Carrier Sense: all devices listen before transmitting.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 29,
+        "start": 208,
+        "end": 267,
+        "text": "CS = Carrier Sense: all devices listen before transmitting.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q080": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 1821,
+        "end": 1897,
+        "text": "The diagrams use four symbols to represent any system at any level of detail.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 36,
+        "start": 20,
+        "end": 83,
+        "text": "Use four symbols to represent any system at any level of detail.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q081": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 2006,
+        "end": 2049,
+        "text": "…data flows - movement of data in the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 37,
+        "start": 64,
+        "end": 103,
+        "text": "…data flows - movement of data in system.",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q082": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 2116,
+        "end": 2188,
+        "text": "…processes - transforms of incoming data flow(s) to outgoing data flow(s).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 37,
+        "start": 170,
+        "end": 239,
+        "text": "…processes - transforms incoming data flow(s) to outgoing data flow(s).",
+        "cleaned": true
+      }
+    ],
+    "B3-U6-Q083": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 2192,
+        "end": 2273,
+        "text": "…external entities - sources or destinations outside the specified system boundary.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 37,
+        "start": 243,
+        "end": 320,
+        "text": "…external entities - sources or destinations outside specified system boundary.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q033": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 1965,
+        "end": 2125,
+        "text": "Hubs provide neither security nor identification of connected devices. This means that messages sent to hubs have to be transmitted out of every port of the hub.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 5,
+        "start": 33,
+        "end": 184,
+        "text": "Frames or messages that enter one interface on a hub get copied and repeated out all-other interfaces, except the interface which it originally entered.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q034": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 2276,
+        "end": 2380,
+        "text": "Each port on a switch is a collision domain because the port does not share bandwidth with other devices.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 8,
+        "start": 150,
+        "end": 248,
+        "text": "Each port on a switch is a collision domain because it does not share bandwidth with other devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q035": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 2268,
+        "end": 2377,
+        "text": "Cut-Through switching reduces latency; however, bad frames are forwarded, and the destination will ultimately.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 28,
+        "start": 148,
+        "end": 192,
+        "text": "Reduces latency but bad frames are forwarded.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q036": [
+      {
+        "doc": "B3-TEXT",
+        "page": 4,
+        "start": 982,
+        "end": 1121,
+        "text": "A switch (Figure 1-1) is hardware based and utilizes Application Specific Integrated Circuits (ASICs) to help them make filtering decisions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 7,
+        "start": 95,
+        "end": 238,
+        "text": "Uses Application Specific Integrated Circuits (ASICs) to build and maintain MAC address tables, which is used to help make forwarding decisions.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q037": [
+      {
+        "doc": "B3-TEXT",
+        "page": 5,
+        "start": 1408,
+        "end": 1523,
+        "text": "Each networked device connected to a switch can be identified using a 48-bit unique identifier called a MAC address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 8,
+        "start": 38,
+        "end": 116,
+        "text": "Learn each connected physical device identified by a unique 48-bit MAC address.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q038": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 1159,
+        "end": 1272,
+        "text": "IEEE 802.1D\nThis is the Ethernet MAC bridges standard which includes bridging, Spanning Tree Protocol and others.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 37,
+        "start": 93,
+        "end": 151,
+        "text": "Spanning Tree Protocol IEEE 802.1D used for loop avoidance.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q039": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 16,
+        "end": 151,
+        "text": "One of the biggest problems is multiple loops generating throughout an internetwork. This means that loops can occur within other loops.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 37,
+        "start": 41,
+        "end": 89,
+        "text": "Loops can occur within loops consuming bandwidth.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q040": [
+      {
+        "doc": "B3-TEXT",
+        "page": 13,
+        "start": 469,
+        "end": 569,
+        "text": "When two system transmissions occur at the same time, on shared bandwidth, the result is a collision.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 8,
+        "start": 150,
+        "end": 248,
+        "text": "Each port on a switch is a collision domain because it does not share bandwidth with other devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q041": [
+      {
+        "doc": "B3-TEXT",
+        "page": 7,
+        "start": 596,
+        "end": 710,
+        "text": "The Flash Memory, Read Only Memory (ROM), Non-Volatile Random Access Memory (NVRAM) and Random Access Memory (RAM).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 14,
+        "start": 89,
+        "end": 133,
+        "text": "ROM contains diagnostic and boot up routines.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q042": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 1520,
+        "end": 1666,
+        "text": "Store-and-Forward switches store the entire frame in internal memory and check the frame for errors before forwarding the frame to its destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 27,
+        "start": 166,
+        "end": 202,
+        "text": "Frame is discarded if error is found.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q043": [
+      {
+        "doc": "B3-TEXT",
+        "page": 12,
+        "start": 2090,
+        "end": 2163,
+        "text": "Cut-Through switching copies only the destination MAC address into memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 28,
+        "start": 38,
+        "end": 85,
+        "text": "Copies only destination MAC address into memory.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q045": [
+      {
+        "doc": "B3-TEXT",
+        "page": 9,
+        "start": 1010,
+        "end": 1189,
+        "text": "When any attached device transmits a frame, the switch takes the source address and places it in the MAC address table along with the interface ID on which the device is connected.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 23,
+        "start": 65,
+        "end": 129,
+        "text": "Learns source MAC address when attached device sends first frame.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q046": [
+      {
+        "doc": "B3-TEXT",
+        "page": 10,
+        "start": 2104,
+        "end": 2238,
+        "text": "There are many reasons a broadcast storm occurs, including poor technology, low port rate switches and improper network configurations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 33,
+        "start": 109,
+        "end": 174,
+        "text": "Other network devices are rebroadcasting data back to the network.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q047": [
+      {
+        "doc": "B3-TEXT",
+        "page": 6,
+        "start": 994,
+        "end": 1105,
+        "text": "Console Port (Figure 1-3)\nAllows direct local access to configure a switch using a dumb terminal or a computer…",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 12,
+        "start": 121,
+        "end": 190,
+        "text": "According to DoD policy the console port should be password protected.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q048": [
+      {
+        "doc": "B3-TEXT",
+        "page": 8,
+        "start": 769,
+        "end": 957,
+        "text": "The Spanning Tree Protocol (STP), defined by IEEE 802.1D, is a loop-prevention protocol that allows switches to communicate with each other in order to discover physical loops in a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 18,
+        "start": 101,
+        "end": 168,
+        "text": "Prevent loops in ethernet networks to maintain a loop-free topology.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U1-Q049": [
+      {
+        "doc": "B3-TEXT",
+        "page": 13,
+        "start": 341,
+        "end": 466,
+        "text": "The reason Fragment-Free only checks the first 64 bytes is because that is where frame fragmentation is most likely to happen.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L1",
+        "page": 29,
+        "start": 87,
+        "end": 126,
+        "text": "Checks first 64 bytes for fragmentation.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U2-Q012": [
+      {
+        "doc": "B3-TEXT",
+        "page": 15,
+        "start": 1438,
+        "end": 1545,
+        "text": "A VLAN is defined as a “logical” grouping of network devices into a single broadcast domain or flat network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 5,
+        "start": 63,
+        "end": 129,
+        "text": "Logical grouping of network devices into a single broadcast domain.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U2-Q013": [
+      {
+        "doc": "B3-TEXT",
+        "page": 15,
+        "start": 1547,
+        "end": 1676,
+        "text": "Flat networks have a single broadcast domain, meaning that every connected device sees every broadcast packet that is transmitted.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 5,
+        "start": 63,
+        "end": 129,
+        "text": "Logical grouping of network devices into a single broadcast domain.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U2-Q014": [
+      {
+        "doc": "B3-TEXT",
+        "page": 16,
+        "start": 704,
+        "end": 905,
+        "text": "By using VLANs, you are no longer confined to creating workgroups based on physical locations (Figure 2-1). A VLAN can span multiple “physical” LAN segments but have the same Broadcast Domain (Logical).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 7,
+        "start": 25,
+        "end": 134,
+        "text": "VLAN Benefits\n• Increased security.\n• Flexibility and scalability.\n• Removes geographical barrier limitations.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "VLAN Benefits"
+          },
+          {
+            "ul": [
+              {
+                "t": "Increased security."
+              },
+              {
+                "t": "Flexibility and scalability."
+              },
+              {
+                "t": "Removes geographical barrier limitations."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U2-Q015": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 1102,
+        "end": 1222,
+        "text": "ISL also tags the frame but instead of using the frame as it is, ISL adds a new header and trailer to the existing frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 15,
+        "start": 89,
+        "end": 130,
+        "text": "Adds new header and trailer to data frame.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U2-Q016": [
+      {
+        "doc": "B3-TEXT",
+        "page": 17,
+        "start": 78,
+        "end": 171,
+        "text": "Initially, all switch ports are assigned to default VLAN 1 until changed by the administrator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 9,
+        "start": 27,
+        "end": 87,
+        "text": "Switches are configured with default VLAN 1 by manufacturers.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U2-Q017": [
+      {
+        "doc": "B3-TEXT",
+        "page": 18,
+        "start": 98,
+        "end": 209,
+        "text": "Frame tagging (frame identification or encapsulation) uniquely assigns a user-defined trunking ID to each frame.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L2",
+        "page": 11,
+        "start": 152,
+        "end": 212,
+        "text": "VLAN tags are applied to frames identifying individual VLANs.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q053": [
+      {
+        "doc": "B3-TEXT",
+        "page": 28,
+        "start": 1557,
+        "end": 1653,
+        "text": "Path Determination is when a router determines the optimal path (network) for a packet to travel.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 21,
+        "start": 62,
+        "end": 124,
+        "text": "Router determines optimal path or network for packet to travel.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q054": [
+      {
+        "doc": "B3-TEXT",
+        "page": 22,
+        "start": 491,
+        "end": 586,
+        "text": "Figure 3-1 illustrates routers in different networks can be connected to create an internetwork.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 6,
+        "start": 23,
+        "end": 122,
+        "text": "• Routers connect two or more lines from different networks.\n• These connections form an internetwork.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Routers connect two or more lines from different networks."
+              },
+              {
+                "t": "These connections form an internetwork."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q055": [
+      {
+        "doc": "B3-TEXT",
+        "page": 23,
+        "start": 2618,
+        "end": 2756,
+        "text": "In today's terminology, the term gateway often refers to a device that converts information or data from one protocol or format to another…",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q056": [
+      {
+        "doc": "B3-TEXT",
+        "page": 24,
+        "start": 955,
+        "end": 1307,
+        "text": "Interior Gateway Routers are used for information exchange within Autonomous Systems and use a variety of Interior Gateway Protocols (IGPs) to accomplish this purpose. Common examples are Routing Information Protocol (RIP), Interior Gateway Routing Protocol (IGRP), Open Shortest Path First (OSPF) and Enhanced Interior Gateway Routing Protocol (EIGRP).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 52,
+        "start": 26,
+        "end": 107,
+        "text": "Interior Gateway Protocols\n• RIP: Routing Information Protocol (Distance Vector).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Interior Gateway Protocols"
+          },
+          {
+            "ul": [
+              {
+                "t": "RIP: Routing Information Protocol (Distance Vector)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q057": [
+      {
+        "doc": "B3-TEXT",
+        "page": 30,
+        "start": 2869,
+        "end": 2992,
+        "text": "One very simplified way to look at this is that routed protocols are messages, and routing protocols deliver those messages.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 27,
+        "start": 200,
+        "end": 264,
+        "text": "Routed protocols are messages and Routing protocols deliver them.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q058": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 35,
+        "end": 252,
+        "text": "A key protocol that works within the Datalink and Network Layers is called Address Resolution Protocol (ARP). It is designed for Address resolution which is the process of mapping IP network addresses to MAC addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 29,
+        "start": 85,
+        "end": 119,
+        "text": "Resolves IP address to MAC address.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q059": [
+      {
+        "doc": "B3-TEXT",
+        "page": 32,
+        "start": 2912,
+        "end": 3072,
+        "text": "Various routing protocols employ a Network Layer hello protocol that enables network devices to identify one another through a process called neighbor discovery.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 30,
+        "start": 161,
+        "end": 199,
+        "text": "Process is known as neighbor discovery.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q060": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 279,
+        "end": 390,
+        "text": "A default route, often called the gateway of last resort, is a route to which all non-routable packets are sent.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 38,
+        "start": 49,
+        "end": 107,
+        "text": "Routers populate routing tables by learning other networks.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q061": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 806,
+        "end": 1022,
+        "text": "The primary function of BGP is to exchange routing information between autonomous systems while guaranteeing loop-free path selection. BGP is the protocol used between Internet service providers (ISP) on the Internet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 102,
+        "end": 158,
+        "text": "Exchanges routing information between autonomous systems.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q062": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 42,
+        "end": 253,
+        "text": "The Internet Control Message Protocol (ICMP) is a Network Layer Internet management protocol that provides message packets to report errors and other information regarding IP packet processing back to the source.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 31,
+        "start": 48,
+        "end": 199,
+        "text": "ICMP - Internet Control Message Protocol Network\n• Layer management protocol.\n• Provides message packets to report errors regarding IP packet processing.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "ICMP - Internet Control Message Protocol Network"
+          },
+          {
+            "ul": [
+              {
+                "t": "Layer management protocol."
+              },
+              {
+                "t": "Provides message packets to report errors regarding IP packet processing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q063": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 1777,
+        "end": 2032,
+        "text": "When configuring dynamic routes (routing protocols), you configure the networks that are connected directly to the router. As routers share information, these networks will appear in the routing tables of other routers depending on the protocol configured.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 43,
+        "start": 26,
+        "end": 97,
+        "text": "Dynamic Routes\n• Routing protocols exchange information between routers.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Dynamic Routes"
+          },
+          {
+            "ul": [
+              {
+                "t": "Routing protocols exchange information between routers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q064": [
+      {
+        "doc": "B3-TEXT",
+        "page": 33,
+        "start": 507,
+        "end": 566,
+        "text": "Ping sends an ICMP echo request to a destination IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 32,
+        "start": 140,
+        "end": 206,
+        "text": "Echo Request and Echo Reply known as Packet Internet.\nGroper (PING).",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q066": [
+      {
+        "doc": "B3-TEXT",
+        "page": 25,
+        "start": 77,
+        "end": 148,
+        "text": "The default gateway address is the nearest router interface on a subnet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 13,
+        "start": 198,
+        "end": 288,
+        "text": "Default Gateway Routers serves as an access point to and from a specific subnet or network.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q067": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 806,
+        "end": 939,
+        "text": "The primary function of BGP is to exchange routing information between autonomous systems while guaranteeing loop-free path selection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 102,
+        "end": 158,
+        "text": "Exchanges routing information between autonomous systems.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q068": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2402,
+        "end": 2475,
+        "text": "Routing algorithms use many different metrics to determine the best route.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 45,
+        "start": 26,
+        "end": 80,
+        "text": "Routing algorithms use metrics to determine best route.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q069": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 1155,
+        "end": 1235,
+        "text": "Load refers to the degree to which a network resource, such as a router, is busy.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 303,
+        "end": 352,
+        "text": "Load: degree to which a network resource is busy.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q070": [
+      {
+        "doc": "B3-TEXT",
+        "page": 37,
+        "start": 1987,
+        "end": 2166,
+        "text": "The algorithm takes a variety of weighted metric costs to calculate overall optimal path costs to destination networks. The lowest cost path(s) will be placed in the routing table.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 46,
+        "start": 26,
+        "end": 80,
+        "text": "Routing algorithms use metrics to determine best route.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q071": [
+      {
+        "doc": "B3-TEXT",
+        "page": 38,
+        "start": 1467,
+        "end": 1635,
+        "text": "Benefits provided by link state algorithms are support for variable length subnet masks (VLSM) and each router sending information describing the state of its own links.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 64,
+        "start": 105,
+        "end": 147,
+        "text": "Variable Length Subnet Masks are supported.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q072": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 2346,
+        "end": 2458,
+        "text": "Interface information, metrics used, and other variables are included in OSPF’s Link State Advertisements (LSAs).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 103,
+        "end": 172,
+        "text": "Topology table contains collection of Link State Advertisements (LSA).",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q073": [
+      {
+        "doc": "B3-TEXT",
+        "page": 42,
+        "start": 284,
+        "end": 461,
+        "text": "The SPF routing algorithm is the basis for OSPF operations. This algorithm uses the information from the topology table to calculate entries for insertion into the routing table.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 59,
+        "start": 146,
+        "end": 190,
+        "text": "SPF algorithm utilizes more processing power.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q074": [
+      {
+        "doc": "B3-TEXT",
+        "page": 40,
+        "start": 1733,
+        "end": 1860,
+        "text": "IP subnet masks are included with each advertised destination, enabling variable-length subnet masks. This is classless routing.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 58,
+        "start": 114,
+        "end": 179,
+        "text": "• Supports classless routing.\n• Smaller updates only when necessary.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Supports classless routing."
+              },
+              {
+                "t": "Smaller updates only when necessary."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q075": [
+      {
+        "doc": "B3-TEXT",
+        "page": 44,
+        "start": 1305,
+        "end": 1482,
+        "text": "BGP is capable of detecting routing loops and uses many route parameters, called attributes or path vectors, to define routing policies and maintain a stable routing environment.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 67,
+        "start": 26,
+        "end": 98,
+        "text": "Exterior Gateway Protocols (Path Vector)\n• Border Gateway Protocol (BGP)",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Exterior Gateway Protocols (Path Vector)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Border Gateway Protocol (BGP)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q076": [
+      {
+        "doc": "B3-TEXT",
+        "page": 21,
+        "start": 1292,
+        "end": 1411,
+        "text": "…logical security in the form of Access Control Lists and Security Technical Implementation Guides (STIGs) are addressed.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 3,
+        "start": 87,
+        "end": 165,
+        "text": "Layer 3 Protocol Concepts\n• Logical Security Implementation\n• STIG Application",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Layer 3 Protocol Concepts"
+          },
+          {
+            "ul": [
+              {
+                "t": "Logical Security Implementation"
+              },
+              {
+                "t": "STIG Application"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U3-Q077": [
+      {
+        "doc": "B3-TEXT",
+        "page": 43,
+        "start": 1935,
+        "end": 2050,
+        "text": "…the table is acted on by the DUAL FSM to determine the best route (successor) and backup route (feasible successor).",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 63,
+        "start": 118,
+        "end": 194,
+        "text": "If successor route fails, then feasible successor is placed in routing table.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q078": [
+      {
+        "doc": "B3-TEXT",
+        "page": 41,
+        "start": 1447,
+        "end": 1540,
+        "text": "The topology table contains the collection of LSAs received from all routers in the same area.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 57,
+        "start": 177,
+        "end": 232,
+        "text": "All routers in same area have identical topology tables.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q079": [
+      {
+        "doc": "B3-TEXT",
+        "page": 35,
+        "start": 1340,
+        "end": 1556,
+        "text": "Static routes are basically nothing more than router table entries established by the network administrator prior to the beginning of routing.\nThese entries do not change unless the network administrator alters them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 41,
+        "start": 42,
+        "end": 85,
+        "text": "Manually configured by system administrator.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q080": [
+      {
+        "doc": "B3-TEXT",
+        "page": 39,
+        "start": 1749,
+        "end": 1879,
+        "text": "RIPv2 improves on RIP by allowing the use of variable length subnet masking as it includes subnet mask data in all routing updates.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 52,
+        "start": 111,
+        "end": 150,
+        "text": "Metric is hop count, limited to 15 hops.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U3-Q082": [
+      {
+        "doc": "B3-TEXT",
+        "page": 36,
+        "start": 2901,
+        "end": 3101,
+        "text": "Other routing protocols define hop count as a metric that specifies the number of passes (hops) through internetworking devices, such as routers, that a packet must take from a source to a destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L3",
+        "page": 45,
+        "start": 209,
+        "end": 286,
+        "text": "Hop count is the number of internetworking devices from source to destination.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U4-Q013": [
+      {
+        "doc": "B3-TEXT",
+        "page": 50,
+        "start": 965,
+        "end": 1058,
+        "text": "The core layer is literally the core of the network and is often called a high-speed backbone.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L4",
+        "page": 7,
+        "start": 88,
+        "end": 162,
+        "text": "Only purpose is to transport large amounts of traffic quickly and reliably.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-TEXT",
+        "page": 51,
+        "start": 1103,
+        "end": 1190,
+        "text": "If performance becomes an issue in the core, give preference to upgrades over expansion.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U4-Q014": [
+      {
+        "doc": "B3-TEXT",
+        "page": 51,
+        "start": 2001,
+        "end": 2156,
+        "text": "The primary function of the distribution layer is to provide routing, filtering, WAN access and to determine how packets can access the core when necessary.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L4",
+        "page": 16,
+        "start": 102,
+        "end": 242,
+        "text": "Primary function of the distribution layer is providing routing, filtering, WAN access and determining how packets can access the core layer.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U5-Q012": [
+      {
+        "doc": "B3-TEXT",
+        "page": 54,
+        "start": 237,
+        "end": 314,
+        "text": "In terms of IP addressing and subnets, these devices are referred to as hosts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 15,
+        "start": 15,
+        "end": 300,
+        "text": "Variable Length Subnet Masking (VLSM)\n• Used when subnetting a network (Based on network needs).\n• Any one subnet can be broken down into further subnets.\n• Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Variable Length Subnet Masking (VLSM)"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used when subnetting a network (Based on network needs)."
+              },
+              {
+                "t": "Any one subnet can be broken down into further subnets."
+              },
+              {
+                "t": "Allows efficient use of IP addressing by allowing each subnet to have a different number of host, depending on their requirements."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "doc": "B3-TEXT",
+        "page": 55,
+        "start": 1561,
+        "end": 1660,
+        "text": "Of course, more bits borrowed means fewer individually addressable hosts that can be on the network.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U5-Q013": [
+      {
+        "doc": "B3-TEXT",
+        "page": 58,
+        "start": 1298,
+        "end": 1444,
+        "text": "CIDR is written out in a network/mask format, where the mask is tacked onto the network address in the form of the number of bits used in the mask.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L5",
+        "page": 14,
+        "start": 117,
+        "end": 200,
+        "text": "Written with IP address followed by / and a number which describes the subnet masks.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U6-Q023": [
+      {
+        "doc": "B3-TEXT",
+        "page": 68,
+        "start": 60,
+        "end": 139,
+        "text": "The Physical Topology refers to the physical interconnection of network devices.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 7,
+        "start": 88,
+        "end": 160,
+        "text": "Physical Topology: refers to physical interconnection of network devices.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U6-Q024": [
+      {
+        "doc": "B3-TEXT",
+        "page": 73,
+        "start": 484,
+        "end": 609,
+        "text": "The main difference between physical topology and logical topology is that the logical topology is bound to network protocols.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 23,
+        "start": 74,
+        "end": 139,
+        "text": "Way network operates or how data travels or moves through network.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U6-Q025": [
+      {
+        "doc": "B3-TEXT",
+        "page": 73,
+        "start": 1225,
+        "end": 1294,
+        "text": "The most common example of network protocols is the Ethernet protocol.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 24,
+        "start": 113,
+        "end": 174,
+        "text": "Most common example of network protocols is Ethernet protocol.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U6-Q026": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 2006,
+        "end": 2049,
+        "text": "…data flows - movement of data in the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 37,
+        "start": 64,
+        "end": 103,
+        "text": "…data flows - movement of data in system.",
+        "cleaned": true
+      }
+    ],
+    "B3-X-U6-Q028": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 20,
+        "end": 87,
+        "text": "The various devices hear it and look to see if the data is for them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 25,
+        "start": 127,
+        "end": 209,
+        "text": "Each time device on network has data to send, it broadcasts data to entire network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 25,
+        "start": 24,
+        "end": 64,
+        "text": "Logical Topology:\n• Logical Bus Topology",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Logical Topology:"
+          },
+          {
+            "ul": [
+              {
+                "t": "Logical Bus Topology"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B3-X-U6-Q030": [
+      {
+        "doc": "B3-TEXT",
+        "page": 74,
+        "start": 1188,
+        "end": 1246,
+        "text": "CD = Collision Detection: rules to manage data collisions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B3-L6",
+        "page": 29,
+        "start": 333,
+        "end": 391,
+        "text": "CD = Collision Detection: rules to manage data collisions.",
+        "cleaned": true
+      }
+    ]
+  }
+}

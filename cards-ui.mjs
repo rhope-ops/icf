@@ -1,7 +1,7 @@
 // Flash card screens and the SAVE button: the card catalog in use, saved card sets, the card study screen, the Manual
-// toggle and the save toast. Inputs: the shared state (app-state.mjs), the card catalog (cards.json, loaded by
+// toggle and the save toast. Inputs: the shared state (app-state.mjs), the card catalog (derived from glossary.json by
 // data-load.mjs) and the bank. Outputs: the card screens in the page. Run: loaded by the browser as part of the app.
-// Network: the site's own cards.json, whose load catalogCards starts (data-load.loadCards).
+// Network: glossary.json via data-load.loadCards.
 // Writes: browser storage through persist() (card sets) and the page DOM. Credentials: none.
 import { shared } from './app-state.mjs';
 import { $, cardStore, main, persist } from './app.mjs';
@@ -21,13 +21,13 @@ export const setsGroup = () => shared.setsView && shared.setsView.for === shared
 // Bind a card-set block filter (select element by ID): keep the choice for the open block, redraw, keep focus.
 export function bindSetsGroup(id) { const select = $(`#${id}`); if (!select) return;
   select.onchange = () => { shared.setsView = {for:shared.groupId, value:setsBlockValue(select.value)}; keepScroll(render); $(`#${id}`)?.focus({preventScroll:true}); }; }
-// The cards that can be studied now (previewCards over the loaded catalog). Before cards.json is in: none, and the call
+// The cards that can be studied now (previewCards over the loaded catalog). Before the glossary is in: none, and the call
 // starts its load (a card need), or tries it again after a failure.
 export function catalogCards(){
   if(!shared.cardData){loadCards();return [];}
   return shared.cardCatalog||=previewCards(shared.bank.questions,shared.cardData);
 }
-// Write the missed questions that waited for the card file into Missed Questions, once each, while Dynamic Flash Cards is
+// Write the missed questions that waited for the card catalog into Missed Questions, once each, while Dynamic Flash Cards is
 // still on (switched off meanwhile: nothing is written). The last one becomes the SAVE box of its appearance, so the
 // question screen does not write it a second time.
 export function writeWaitingMissed(){
@@ -35,7 +35,7 @@ export function writeWaitingMissed(){
     if(!inMissed(card))writeSetCard(cardStore,MISSED_ID,card,true);shared.pendingCard={key,card};}
   shared.missedWaiting.clear();
 }
-// The cards of these questions, for the unit counts of the card setup; none until cards.json has loaded.
+// The cards of these questions, for the unit counts of the card setup; none until the glossary has loaded.
 export const cardsFor=questions=>shared.cardData?previewCards(questions,shared.cardData):[];
 // Save the card sets; on success they become the current sets. Returns false when the write failed.
 export function persistCardSets(next) {

@@ -10,7 +10,7 @@ import { APP, DEFAULTS, FEATURES } from './settings.mjs';
 import { shared } from './app-state.mjs';
 import { POOL_KINDS, inspectStats, toPoolKind } from './analytics.mjs';
 import { persistCardSets } from './cards-ui.mjs';
-import { fetchJson, loadExtras } from './data-load.mjs';
+import { fetchJson, loadBlockQuestions, loadExtras } from './data-load.mjs';
 import { APP_VERSION } from './diagnostics.mjs';
 import { transition } from './engine.mjs';
 import { examTick, finalizeExam, sendExam, showExamQuestion } from './exam-ui.mjs';
@@ -26,7 +26,7 @@ import { holdScholarHeights, openScholar, scholarHold } from './scholar-ui.mjs';
 import { itemById } from './scholar.mjs';
 import * as screens from './screens.mjs';
 import { allSections, noteGroup, pauseStudy, resumeStudy, save, saveUnderstanding, send, servedGroup, sessionDone, sessionOpen, updateStats, updateStudy } from './session.mjs';
-import { migrateLearning, migrateReview, migrateSession, persistence, restoreSession, savedBoolean, validateBank, withMigrations } from './storage.mjs';
+import { persistence, restoreSession, savedBoolean, validateBank } from './storage.mjs';
 import { positionStudyQuestion, updateTrack } from './study-ui.mjs';
 // Short for document.querySelector: return the first page element that matches the selector.
 export const $ = s => document.querySelector(s);
@@ -104,15 +104,13 @@ shared.scholarPlay=!window.matchMedia('(prefers-reduced-motion: reduce)').matche
 shared.flashPreview=null;shared.flashSetId=null;shared.flashMessage='';
 // Card source on setup, Saved-sets screen state and Dynamic Flash Cards.
 shared.pickSetId=null;shared.setsReturn='blocks';shared.pendingCard=null;shared.cardCatalog=null;
-// The card file (cards.json, data-load.loadCards): its cards once in (cardData), its load in flight (cardLoad), and the
-// missed questions that wait for it to reach Missed Questions (missedWaiting: question ID to its answer's SAVE key; this
-// page only).
-shared.cardData=null;shared.cardLoad=null;shared.missedWaiting=new Map();
+// Flash cards are derived in memory from glossary.json (data-load.loadCards); missedWaiting holds missed questions
+// until the glossary arrives. blockLoads deduplicates in-flight per-block question fetches.
+shared.cardData=null;shared.cardLoad=null;shared.glossaryLoad=null;shared.blockLoads=new Map();shared.missedWaiting=new Map();
 // Saved sets block filter: the current block by default; a choice holds while that block stays current.
 shared.setsView=null;
 shared.dynamicCards=read('dynamicCards', true) !== false;
-// Card sets: Missed Questions and Manual. An older library (schema 1 or 2) migrates on load and is saved at once
-// as schema 3; damaged data is left in storage untouched until the next card change.
+// Card sets: Missed Questions and Manual (schema 3). Damaged or unknown data is left in storage untouched until the next card change.
 shared.cardSetsRead=false;
 { const raw = read('cardSets', null);
   try { shared.cardSets = restoreCardSets(raw ?? undefined); shared.cardSetsRead = true; if (raw && raw.schema !== shared.cardSets.schema) persist('cardSets', shared.cardSets); }
@@ -308,25 +306,26 @@ try {
   requestOfflineStatus();
   shared.bank=validateBank(withFeatures(await fetchJson('./questions.json')));
   // Only blocks with questions show anywhere in the app.
-  shared.bank.blocks=shared.bank.blocks.filter(b=>shared.bank.questions.some(q=>q.block===b.id));
+  shared.bank.blocks=shared.bank.blocks.filter(b=>(b.questionCount??0)>0||shared.bank.questions.some(q=>q.block===b.id));
   shared.lastGroup=servedGroup(read('lastBlock',null))?read('lastBlock',null):null;
   shared.groupId=shared.lastGroup??shared.bank.blocks[0].id; shared.sections=allSections();
-  const saved=read('session'), scholarSaved=saved?.mode==='Scholar', savedExam=read('exam');
-  // Save migrations load only for a session or exam saved on an older version. Held (offline, a failed or damaged file): both saves stay stored, nothing is restored, the next start tries again.
-  // Save migrations switched off: an older save is not restored and nothing is held.
-  const opened=FEATURES.legacyMigrations?await withMigrations(shared.bank,[scholarSaved?null:saved,savedExam],()=>fetchJson('./migrations.json')):{bank:shared.bank,held:false},held=opened.held;shared.bank=opened.bank;shared.session=scholarSaved||held?null:restoreSession(await migrateSession(saved,shared.bank),shared.bank);
-  if(shared.lastGroup===null&&shared.session)noteGroup(shared.session.questions[0]?.block); // upgrade: an open session names the last block
+  const saved=read('session'), scholarSaved=saved?.mode==='Scholar', savedExam=read('exam'), savedReview=read('missedReview');
+  // Lazily fetch only the block(s) needed to restore an open session, exam or missed review before first render.
+  const idBlock=id=>Number(String(id||'').match(/^B(\d+)-/)?.[1]||0);
+  const needed=new Set([!scholarSaved&&saved?.pool?.[0]?idBlock(saved.pool[0]):0, savedExam?.block||0, savedReview?.ids?.[0]?idBlock(savedReview.ids[0]):0].filter(Boolean));
+  if(needed.size)await Promise.all([...needed].map(loadBlockQuestions));
+  shared.session=scholarSaved?null:restoreSession(saved,shared.bank);
+  if(shared.lastGroup===null&&shared.session)noteGroup(shared.session.questions[0]?.block);
   if(scholarSaved){persist('session',null);notice('Your session from an older Scholar mode was closed; its answers stay in your stats.');}
   if(shared.session&&!POOL_KINDS.includes(shared.session.poolKind))delete shared.session.poolKind;
-  shared.understanding=migrateLearning(shared.understanding,shared.bank);saveUnderstanding();
-  shared.missedReview=restoreReview(migrateReview(read('missedReview'),shared.bank),shared.bank);
+  shared.missedReview=restoreReview(savedReview,shared.bank);
   if(shared.session){updateStats();save();const missing=sessionMissedIds(shared.session).filter(id=>!understandingRecord(shared.understanding,shared.session.version,id));if(missing.length){shared.understanding=markMissed(shared.understanding,shared.session.version,missing,new Date().toISOString());saveUnderstanding();}}
-  if(saved&&!shared.session&&!scholarSaved&&!held)notice('The saved session is incompatible or damaged. Start a new session; review notes are kept.');
+  if(saved&&!shared.session&&!scholarSaved)notice('The saved session is incompatible or damaged. Start a new session; review notes are kept.');
   // Exam: restore it; a deadline that passed while the app was closed submits it at 0:00 and opens its results.
   shared.examHistory=restoreHistory(read('examHistory',[]));
   // Form cycle: schema 1 as saved, or rebuilt from history when missing or unreadable (then saved).
   { const raw=read('examCycle',null);shared.examCycles=restoreCycles(raw,shared.examHistory,shared.bank);if(JSON.stringify(raw)!==JSON.stringify(shared.examCycles))persist('examCycle',shared.examCycles); }
-  shared.exam=held?null:restoreExam(savedExam,shared.bank);if(savedExam&&!shared.exam&&!held){persist('exam',null);notice('The saved exam does not match this question set and was closed.');}else if(held)notice('Your saved session or exam could not be opened yet. It stays on this device; reload when you are online.');
+  shared.exam=restoreExam(savedExam,shared.bank);if(savedExam&&!shared.exam){persist('exam',null);notice('The saved exam does not match this question set and was closed.');}
   if(shared.exam){
     const wasLive=examLive(shared.exam);shared.exam=settleExam(shared.exam,Date.now());
     if(shared.exam.submitted){finalizeExam();shared.resultsKind=sessionDone()&&!wasLive?'study':'exam';if(wasLive){shared.step='exam-results';shared.examFilter='missed';shared.groupId=shared.exam.block;shared.sections=allSections();}}

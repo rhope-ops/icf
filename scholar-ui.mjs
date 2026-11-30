@@ -189,6 +189,7 @@ function renderScholarReview(block){
   if($('#scholar-check'))$('#scholar-check').onclick=()=>apply({type:'answer',value:draftOf(qn,tries,reviewDraft)},()=>main.querySelector('.scholar-row.is-wrong :is(button:not(:disabled),input)'));
   if($('#scholar-hint'))$('#scholar-hint').onclick=()=>{reviewHints.add(qn.id);keepScroll(render);$('#scholar-hint-text')?.focus({preventScroll:true});};
   holdScholarHeights(item,qn);
+  if(item.picture)fitPictures(item);
   { const say=main.querySelector('.scholar-q [data-say]');if(shared.scholarSay&&say?.dataset.say)setTimeout(()=>{if(say.isConnected)say.textContent=say.dataset.say;},150);shared.scholarSay=false; }
   // Show review card number k and move focus to the review heading.
   const go=k=>{rv.k=k;render();window.scrollTo({top:0,behavior:'instant'});focusHeading($('#scholar-review-title'));};
@@ -265,8 +266,8 @@ const shownWidth=svg=>String(Math.round(svg.getBoundingClientRect().width));
 const PLATE_ROOM=2;
 // Frame each drawing of the term's picture not yet framed at its present width.
 const fitPictures=item=>main.querySelectorAll('svg.pic').forEach(svg=>{if(svg.dataset.fit!==shownWidth(svg))fitPicture(svg,item.picture);});
-// A resize frames the term page's drawings again (not the review: its boards can be other terms).
-window.addEventListener('resize',()=>{if(shared.step!=='scholar'||shared.scholarReview||!main.querySelector('#scholar-term')||!shared.scholarPic?.item)return;const it=itemById(shared.scholar,shared.scholarPic.item);if(it?.picture)fitPictures(it);});
+// A resize frames the active Scholar drawing again (term page or unit review).
+window.addEventListener('resize',()=>{if(shared.step!=='scholar')return;const id=shared.scholarReview?shared.scholarReview.deck[shared.scholarReview.k]?.item:main.querySelector('#scholar-term')?shared.scholarPic?.item:null;const it=id?itemById(shared.scholar,id):null;if(it?.picture)fitPictures(it);});
 /**
  * Frame a drawing to its content (fitViewBox; hidden parts keep their box); the frame keeps its height.
  * @param {SVGSVGElement} svg the drawing on the page

@@ -1,0 +1,5333 @@
+{
+  "block": 5,
+  "documents": {
+    "B5-TEXT": "Block Text",
+    "B5-L1": "Unit 1 Slides",
+    "B5-L2": "Unit 2 Slides",
+    "B5-L3": "Unit 3 Slides",
+    "B5-L4": "Unit 4 Slides",
+    "B5-L5": "Unit 5 Slides",
+    "B5-L6": "Unit 6 Slides",
+    "B5-L7": "Unit 7 Slides",
+    "B5-R1": "Unit 1 Review",
+    "B5-R2": "Unit 2 Review",
+    "B5-R3": "Unit 3 Review",
+    "B5-R4": "Unit 4 Review",
+    "B5-R5": "Unit 5 Review",
+    "B5-R6": "Unit 6 Review",
+    "B5-R7": "Unit 7 Review",
+    "B5-W1": "Unit 1 Lesson",
+    "B5-W2": "Unit 2 Lesson",
+    "B5-W3": "Unit 3 Lesson",
+    "B5-W4": "Unit 4 Lesson",
+    "B5-W5": "Unit 5 Lesson",
+    "B5-W6": "Unit 6 Lesson",
+    "B5-W7": "Unit 7 Lesson",
+    "B5-WA": "Acronyms Lesson"
+  },
+  "links": {
+    "B5-H-U1-Q063": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 29,
+        "end": 123,
+        "text": "An inside attack is initiated by an insider, which is an entity inside of a security perimeter.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 8,
+        "start": 76,
+        "end": 125,
+        "text": "Initiated by entity inside the security perimeter.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q064": [
+      {
+        "doc": "B5-TEXT",
+        "page": 3,
+        "start": 1741,
+        "end": 1810,
+        "text": "Repudiation: Claiming you didn't do something or were not responsible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 6,
+        "start": 201,
+        "end": 294,
+        "text": "Repudiation: Claiming you didn't do something or were not responsible; can be honest or false.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q065": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 162,
+        "end": 244,
+        "text": "…involves multiple computers sending requests, and is usually performed by a botnet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 16,
+        "start": 83,
+        "end": 163,
+        "text": "Involves multiple computers sending request and is usually performed by a botnet.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q066": [
+      {
+        "doc": "B5-TEXT",
+        "page": 6,
+        "start": 17,
+        "end": 127,
+        "text": "Data diddling occurs when an attacker makes small changes or entries in records to change the original meaning.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 20,
+        "start": 83,
+        "end": 117,
+        "text": "Attacker changes entries in record.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q067": [
+      {
+        "doc": "B5-TEXT",
+        "page": 7,
+        "start": 434,
+        "end": 621,
+        "text": "Phishing techniques attempt to acquire sensitive data, such as bank account numbers, passwords, email accounts, etc., through fraudulent solicitation via email, text messages, or websites.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 24,
+        "start": 125,
+        "end": 178,
+        "text": "Fraudulent solicitations via email, text, or websites.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q069": [
+      {
+        "doc": "B5-TEXT",
+        "page": 13,
+        "start": 754,
+        "end": 934,
+        "text": "Anti-virus programs inspect the contents of each file. They search for a virus signature, that is, specific patterns that match a malicious profile of something known to be harmful.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 49,
+        "start": 190,
+        "end": 229,
+        "text": "The system’s protection against viruses.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q071": [
+      {
+        "doc": "B5-TEXT",
+        "page": 10,
+        "start": 1639,
+        "end": 1705,
+        "text": "A Trojan horse is a program that a user is tricked into installing.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 38,
+        "start": 96,
+        "end": 169,
+        "text": "User is tricked into installing because it appears to be something useful.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q072": [
+      {
+        "doc": "B5-TEXT",
+        "page": 10,
+        "start": 2134,
+        "end": 2221,
+        "text": "A worm is like a virus except that worms require no user intervention to self-replicate.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 38,
+        "start": 232,
+        "end": 273,
+        "text": "Replicates itself without user activation.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q073": [
+      {
+        "doc": "B5-TEXT",
+        "page": 11,
+        "start": 1661,
+        "end": 1834,
+        "text": "Spyware is hidden software that monitors and collects information about a user and their activities and then sends that information to a remote system for a hacker to review.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 41,
+        "start": 81,
+        "end": 135,
+        "text": "Hidden software that monitors and collects information.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 12,
+        "start": 2019,
+        "end": 2127,
+        "text": "A proxy resides between a user’s computer and the Internet. It provides security, privacy, and web filtering.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 47,
+        "start": 193,
+        "end": 251,
+        "text": "A proxy resides between a user’s computer and the Internet.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 14,
+        "start": 723,
+        "end": 904,
+        "text": "A third party in a supply chain is an intermediary, subcontracted individual, or company that provides a product or a service in support of the primary objectives of an organization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 55,
+        "start": 76,
+        "end": 201,
+        "text": "An intermediary or subcontractor that provides a product or a service in support of the primary objectives of an organization.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q077": [
+      {
+        "doc": "B5-TEXT",
+        "page": 12,
+        "start": 358,
+        "end": 454,
+        "text": "Vulnerability scanning mimics malicious network activity that hosts could encounter on a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 43,
+        "start": 187,
+        "end": 247,
+        "text": "Mimics malicious network activity that hosts could encounter.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q078": [
+      {
+        "doc": "B5-TEXT",
+        "page": 3,
+        "start": 1387,
+        "end": 1449,
+        "text": "A threat is a possible danger that may exploit a vulnerability.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 5,
+        "start": 45,
+        "end": 108,
+        "text": "A threat is a possible danger which may exploit a vulnerability.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q079": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 2078,
+        "end": 2196,
+        "text": "The intent is to send more requests to a machine than it can handle, disrupting or even totally blocking user services.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 15,
+        "start": 69,
+        "end": 120,
+        "text": "Sends more requests to a machine than it can handle.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q080": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 687,
+        "end": 782,
+        "text": "A botnet is an aggregation of compromised computers, turning them into robots used by attackers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 9,
+        "start": 220,
+        "end": 306,
+        "text": "Aggregation of compromised computers, turning them into robots to be used by attackers.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q083": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 1291,
+        "end": 1463,
+        "text": "User access has selected configuration and operational control over the system in areas such as email, share drives, and files that the administrator allows them to utilize.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 19,
+        "start": 151,
+        "end": 182,
+        "text": "Two main categories of severity.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q084": [
+      {
+        "doc": "B5-TEXT",
+        "page": 8,
+        "start": 1483,
+        "end": 1590,
+        "text": "Malware is software designed to infiltrate or damage a computer system without the owner's informed consent.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 31,
+        "start": 53,
+        "end": 176,
+        "text": "Software designed to infiltrate or damage a computer system without the owner's informed consent through email and Internet.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U1-Q085": [
+      {
+        "doc": "B5-TEXT",
+        "page": 9,
+        "start": 405,
+        "end": 549,
+        "text": "The primary purpose of a virus is to reproduce itself as often as possible and thereby disrupt the operation of the infected computer or program.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 33,
+        "start": 43,
+        "end": 161,
+        "text": "Computer Viruses\n• Written to do harm.\n• Can be classified into many categories based on how they propagate and behave.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Computer Viruses"
+          },
+          {
+            "ul": [
+              {
+                "t": "Written to do harm."
+              },
+              {
+                "t": "Can be classified into many categories based on how they propagate and behave."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-H-U2-Q057": [
+      {
+        "doc": "B5-TEXT",
+        "page": 16,
+        "start": 1004,
+        "end": 1209,
+        "text": "Network Access Control (NAC) is a wired and wireless network security solution that allows control of access based on predefined conditions that systems must meet prior to being granted access to a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 5,
+        "start": 55,
+        "end": 202,
+        "text": "Network security solution that allows control of access based on predefined conditions that systems must meet prior to being granted onto a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-TEXT",
+        "page": 16,
+        "start": 1906,
+        "end": 1995,
+        "text": "Dissolvable agents are installed on the device when it attempts to connect to the network.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q058": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 115,
+        "end": 295,
+        "text": "Secured system access requires individuals to identify themselves and for a system to verify that they are who they say they are. This verification process is called authentication.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 9,
+        "start": 41,
+        "end": 196,
+        "text": "Verification process where secured system access requires individuals to identify themselves and for a system to verify that they are who they say they are.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q060": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 2117,
+        "end": 2270,
+        "text": "With single sign-on, users authenticate once onto a network, and are granted access to multiple systems without needing to provide additional credentials.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 14,
+        "start": 47,
+        "end": 178,
+        "text": "Users authenticate once onto a network and are granted access to multiple systems without needing to provide additional credentials.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q061": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 581,
+        "end": 817,
+        "text": "An Institute of Electrical and Electronics Engineers (IEEE) standard 802.1X-compliant switch can be configured in conjunction with an authentication service to ensure connecting clients are authenticated before permitting network access.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 17,
+        "start": 130,
+        "end": 338,
+        "text": "Popular authentication protocol for hardening a network, a compliant switch can be configured in conjunction with an authentication service to ensure clients are authenticated before permitting network access.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q062": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 1101,
+        "end": 1215,
+        "text": "Systems that provide centralization of authentication, authorization, and accounting are known as “Triple A” (AAA).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 20,
+        "start": 77,
+        "end": 150,
+        "text": "System of centralization of authentication, authorization, and accounting.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q063": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 297,
+        "end": 400,
+        "text": "On a logon screen, in the most common example, a user typing their username is providing identification.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 21,
+        "start": 41,
+        "end": 122,
+        "text": "Presenting information about yourself to a system, like a username or a smartcard.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q065": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 1013,
+        "end": 1072,
+        "text": "Accounting logs user activity on a network and tracks usage.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 25,
+        "start": 37,
+        "end": 110,
+        "text": "Network resources such as access time and bandwidth is logged and tracked.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q066": [
+      {
+        "doc": "B5-TEXT",
+        "page": 20,
+        "start": 322,
+        "end": 547,
+        "text": "4. Testing-The code must be checked for functionality, that the application does what it’s designed to do. Developers should also input random invalid data into input fields to check for crashes, memory leaks, and other bugs.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 28,
+        "start": 317,
+        "end": 404,
+        "text": "4. Testing: Check code for functionality (crashes, memory leaks, or other malfunctions).",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q067": [
+      {
+        "doc": "B5-TEXT",
+        "page": 21,
+        "start": 318,
+        "end": 432,
+        "text": "Web sites store cookies (small text files) client computers that contain user preferences and logon information on.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 35,
+        "start": 72,
+        "end": 196,
+        "text": "Web sites store cookies containing user preferences and logon information on client computers, which could be in a text file.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q068": [
+      {
+        "doc": "B5-TEXT",
+        "page": 21,
+        "start": 582,
+        "end": 723,
+        "text": "Recall from Unit 1, Risks, Threats, and Vulnerabilities, that a script is a list of commands to be performed by a program or scripting engine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 36,
+        "start": 75,
+        "end": 163,
+        "text": "A computer script is a list of commands to be performed by a program or scripting engine.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q071": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1301,
+        "end": 1441,
+        "text": "An intrusion detection system (IDS) detects suspicious activity on a host or a network, logs it, and alerts system or network administrators.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 42,
+        "start": 85,
+        "end": 189,
+        "text": "Detects suspicious activity on a host or a network, logs it, and alerts system or network administrators.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q072": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1638,
+        "end": 1769,
+        "text": "A host-based intrusion detection system displays notifications within the application (or sends them to a designated email address).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 43,
+        "start": 57,
+        "end": 136,
+        "text": "IDSs and IPSs can be either host-based (HIDS/HIPS) or network-based (NIDS/NIPS).",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 24,
+        "start": 158,
+        "end": 263,
+        "text": "A network-based intrusion detection system (NIDS) is required for monitoring activity on multiple systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 54,
+        "start": 104,
+        "end": 167,
+        "text": "Software or hardware that monitors activity on multiple systems.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q075": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1443,
+        "end": 1554,
+        "text": "Intrusion prevention systems (IPS) monitor hosts or networks for suspicious activity and take corrective action.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 42,
+        "start": 230,
+        "end": 309,
+        "text": "Monitors hosts or networks for suspicious activity and takes corrective actions.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U2-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 1654,
+        "end": 1773,
+        "text": "Multifactor authentication uses two or more factors, such as something you have (token) + something you know (password).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 1091,
+        "end": 1211,
+        "text": "Something you are-based on a user’s physical characteristic, such as fingerprints, voice, retina, or facial recognition.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 11,
+        "start": 57,
+        "end": 109,
+        "text": "Something You Are\n• Fingerprints\n• Voice Recognition",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Something You Are"
+          },
+          {
+            "ul": [
+              {
+                "t": "Fingerprints"
+              },
+              {
+                "t": "Voice Recognition"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-H-U3-Q027": [
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 1919,
+        "end": 2080,
+        "text": "Full Control Folder or file permission; gives a user all permissions possible. User will be able to modify the contents of the file and to change its permissions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 19,
+        "start": 889,
+        "end": 966,
+        "text": "Full Control Folder or file permission; gives a user all permissions possible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 1008,
+        "end": 1130,
+        "text": "Once you set NTFS permissions, they will apply when the user accesses the folder either locally or from across the network.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U3-Q029": [
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 892,
+        "end": 966,
+        "text": "To set NTFS permissions, the storage drive must first be formatted as NTFS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 19,
+        "start": 64,
+        "end": 146,
+        "text": "New Technology File System (NTFS) Permissions: Windows OS formatted storage drives.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U3-Q030": [
+      {
+        "doc": "B5-TEXT",
+        "page": 27,
+        "start": 1110,
+        "end": 1252,
+        "text": "…the client sends the request to the proxy server and the proxy retrieves the resource out on the Internet and sends the response to the client.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 14,
+        "start": 143,
+        "end": 280,
+        "text": "Proxies are a type of firewall which controls outbound communication by limiting which web sites an employee can visit. aka Forward Proxy.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U3-Q031": [
+      {
+        "doc": "B5-TEXT",
+        "page": 29,
+        "start": 1301,
+        "end": 1380,
+        "text": "Networking ACLs can be configured to regulate this inbound and outbound traffic.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 22,
+        "start": 57,
+        "end": 136,
+        "text": "Networking.\nCan be configured to regulate inbound/outbound traffic at router.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U3-Q032": [
+      {
+        "doc": "B5-TEXT",
+        "page": 26,
+        "start": 1086,
+        "end": 1201,
+        "text": "Security Settings | Windows Firewall with Advanced Security-This policy configures the firewall built into Windows.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 12,
+        "start": 117,
+        "end": 156,
+        "text": "Configs the firewall built into Windows.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U3-Q033": [
+      {
+        "doc": "B5-TEXT",
+        "page": 26,
+        "start": 558,
+        "end": 652,
+        "text": "Computer settings enforce password policies and restrict software that can be used on a system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 10,
+        "start": 46,
+        "end": 140,
+        "text": "Computer settings enforce password policies and restrict software that can be used on a system.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U3-Q034": [
+      {
+        "doc": "B5-TEXT",
+        "page": 30,
+        "start": 1954,
+        "end": 2034,
+        "text": "The firewall included with Windows operating systems have the following features.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 27,
+        "start": 36,
+        "end": 80,
+        "text": "Software Firewall that comes with Windows OS.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U4-Q012": [
+      {
+        "doc": "B5-TEXT",
+        "page": 33,
+        "start": 429,
+        "end": 553,
+        "text": "Firewalls allow a network administrator to divide a network into different network segments, or zones for overall protection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 5,
+        "start": 142,
+        "end": 212,
+        "text": "Admins can divide networks into segments known as zones for protection.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U5-Q036": [
+      {
+        "doc": "B5-TEXT",
+        "page": 40,
+        "start": 1269,
+        "end": 1367,
+        "text": "Incident analysis is the series of analytical steps taken to find out what occurred in an incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 25,
+        "start": 65,
+        "end": 165,
+        "text": "Series of analytical steps taken to find out what happened in an incident, to include the root cause.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U5-Q041": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 1436,
+        "end": 1635,
+        "text": "Once the incident response team is in place, an incident response plan will be developed. The plan should identify different types of incidents and the job role of each team member during an incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 9,
+        "start": 94,
+        "end": 146,
+        "text": "Document created by every organization which defines.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U5-Q042": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 2002,
+        "end": 2181,
+        "text": "The plan should define each team member’s roles and responsibilities. This includes each member’s job role before a security incident occurs, during, and after a security incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 10,
+        "start": 174,
+        "end": 219,
+        "text": "Define team member roles and responsibilities.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U5-Q043": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 2219,
+        "end": 2314,
+        "text": "The plan should identify when and how users are supposed to report potential security incidents.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 11,
+        "start": 98,
+        "end": 171,
+        "text": "ID how and when users are supposed to report potential security incidents.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U5-Q044": [
+      {
+        "doc": "B5-TEXT",
+        "page": 42,
+        "start": 460,
+        "end": 656,
+        "text": "The results will be provided to the affected MAJCOM/unit so that corrective actions can be taken, which could include revising existing COAs, figuring out why the COAs failed, or creating new COAs.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 30,
+        "start": 337,
+        "end": 411,
+        "text": "…revising existing COAs, figuring out why they failed, or creating new COAs.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U6-Q033": [
+      {
+        "doc": "B5-TEXT",
+        "page": 52,
+        "start": 866,
+        "end": 912,
+        "text": "Daily backups are normally incremental backups.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 43,
+        "start": 266,
+        "end": 304,
+        "text": "Daily backups are normally incremental.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U6-Q034": [
+      {
+        "doc": "B5-TEXT",
+        "page": 51,
+        "start": 2422,
+        "end": 2545,
+        "text": "Full Backup\nThis backup type backs up all files and folders. It does not rely on the archive bit to tell it what to backup…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 41,
+        "start": 21,
+        "end": 94,
+        "text": "• Full or Normal Backup.\n• This backs up all the selected files and folders.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Full or Normal Backup."
+              },
+              {
+                "t": "This backs up all the selected files and folders."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-H-U6-Q035": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 2317,
+        "end": 2415,
+        "text": "…all data that is saved to one drive is reflected on the other giving the system a built in back up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 36,
+        "start": 66,
+        "end": 164,
+        "text": "…all data that is saved to one drive is reflected on the other giving the system a built in back up.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U6-Q036": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 1888,
+        "end": 2009,
+        "text": "…with portions of the data being divided between the two drives. This method is called striping, and it boosts performance…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 35,
+        "start": 21,
+        "end": 103,
+        "text": "RAID Level 0 (RAID 0)\n• This method is called “striping” and it boosts performance.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "RAID Level 0 (RAID 0)"
+          },
+          {
+            "ul": [
+              {
+                "t": "This method is called “striping” and it boosts performance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-H-U6-Q037": [
+      {
+        "doc": "B5-TEXT",
+        "page": 48,
+        "start": 329,
+        "end": 424,
+        "text": "In the event of a disaster, configuration management ensures that assets are easily recoverable.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 25,
+        "start": 52,
+        "end": 180,
+        "text": "Configuration Management ensures that our assets are easily recoverable. The same applies to rollbacks if bad code is pushed out.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U6-Q039": [
+      {
+        "doc": "B5-TEXT",
+        "page": 52,
+        "start": 945,
+        "end": 1053,
+        "text": "All departments should develop an IT disaster recovery plan. It begins by compiling an inventory of hardware…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 45,
+        "start": 41,
+        "end": 100,
+        "text": "All departments should develop an IT disaster recovery plan.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U6-Q040": [
+      {
+        "doc": "B5-TEXT",
+        "page": 44,
+        "start": 1542,
+        "end": 1639,
+        "text": "In such cases, you should create and maintain long and complex passwords to protect your accounts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 10,
+        "start": 193,
+        "end": 244,
+        "text": "Don’t use duplicate passwords for multiple services.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U6-Q041": [
+      {
+        "doc": "B5-TEXT",
+        "page": 47,
+        "start": 111,
+        "end": 238,
+        "text": "Configuration management is the process for maintaining computer systems, servers, and software in a reliable, consistent state.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 21,
+        "start": 21,
+        "end": 145,
+        "text": "Configuration management is a process for maintaining computer systems, servers, and software in a desired, consistent state.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q065": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 363,
+        "end": 502,
+        "text": "You can implement data redundancy solutions to ensure that if one of the hard drives fails, the other drives have a copy of the information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 17,
+        "start": 199,
+        "end": 252,
+        "text": "If one drive fails, other drives provide missing data.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q066": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 839,
+        "end": 974,
+        "text": "Clustering allows you to have multiple servers acting as one unit so that if one server fails, the other server takes over the workload.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 18,
+        "start": 62,
+        "end": 152,
+        "text": "Having multiple servers act as one unit so if one fails, the other takes over the workload.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q067": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 987,
+        "end": 1084,
+        "text": "Keeping a system up to date by applying service packs and security hot fixes is known as patching.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 18,
+        "start": 230,
+        "end": 322,
+        "text": "Keeping a system or service up to date to help reduce vulnerabilities and chances of attacks.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q068": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 2692,
+        "end": 2779,
+        "text": "Steganography is a method of hiding information, such as a text file, in a graphic file.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 10,
+        "start": 188,
+        "end": 225,
+        "text": "Conceals data inside of graphic files.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q070": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 573,
+        "end": 730,
+        "text": "Access Control/Permissions\nMost network administrators secure information on the organization’s network by implementing permissions on the files and folders.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 9,
+        "start": 259,
+        "end": 353,
+        "text": "Data is kept secure by limiting access via file permissions using an Access Control List (ACL).",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q071": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 1068,
+        "end": 1202,
+        "text": "Malicious logic is computer code (program) written with the intention of causing some form of problem for you and your computer system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 23,
+        "start": 65,
+        "end": 118,
+        "text": "Computer code written to intentionally cause problems.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q072": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 1533,
+        "end": 1643,
+        "text": "FW&A results from any intentional deception designed to unlawfully deprive the Air Force of something of value…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 24,
+        "start": 57,
+        "end": 181,
+        "text": "Intentional deception to unlawfully deprive USAF of something of value, or for an individual to secure an unentitled benefit.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q073": [
+      {
+        "doc": "B5-TEXT",
+        "page": 59,
+        "start": 580,
+        "end": 672,
+        "text": "TEMPEST vulnerabilities come from unintentionally emitted signals or compromising emanations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 29,
+        "start": 88,
+        "end": 125,
+        "text": "Also known as Compromising Emanations.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 59,
+        "start": 2694,
+        "end": 2922,
+        "text": "…is a wire line or fiber-optics telecommunication system that includes adequate safeguards and/or countermeasures (e.g., acoustical, electromagnetic, and physical) to permit its use for the transmission of unencrypted information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 30,
+        "start": 90,
+        "end": 252,
+        "text": "Wire line or fiber-optic telecommunication system that includes adequate safeguards and/or countermeasures that permit the transmission of unencrypted information.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 61,
+        "start": 32,
+        "end": 253,
+        "text": "Information Protection (IP) is a subset of the Air Force Security Enterprise. Information Protection consists of a set of three core security disciplines (Personnel Security, Industrial Security, and Information Security)…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 38,
+        "start": 88,
+        "end": 162,
+        "text": "Determines military, civilian, contractor eligibility to access classified.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q077": [
+      {
+        "doc": "B5-TEXT",
+        "page": 54,
+        "start": 1100,
+        "end": 1210,
+        "text": "The focus of this program is on end-point security and ports, protocols, and services management within the AF.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 5,
+        "start": 127,
+        "end": 200,
+        "text": "Focus is end-point security and ports, protocols, and services management.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q081": [
+      {
+        "doc": "B5-TEXT",
+        "page": 64,
+        "start": 794,
+        "end": 921,
+        "text": "The Privacy Act of 1974 prescribes the management, access, handling, and denial of access to records within a system of records.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 44,
+        "start": 130,
+        "end": 212,
+        "text": "…prescribe management of personal information stored within official record systems…",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q082": [
+      {
+        "doc": "B5-TEXT",
+        "page": 69,
+        "start": 17,
+        "end": 147,
+        "text": "The Top-Secret classification is given to national security information or material that requires the highest degree of protection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 48,
+        "start": 59,
+        "end": 213,
+        "text": "Classification levels of information is based upon the amount of damage it could reasonably cause to national security if released to unauthorized persons.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q084": [
+      {
+        "doc": "B5-TEXT",
+        "page": 71,
+        "start": 76,
+        "end": 271,
+        "text": "The purpose of Operations Security (OPSEC) is to reduce the vulnerability of Air Force missions by eliminating or reducing successful adversary collection and exploitation of critical information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 52,
+        "start": 27,
+        "end": 152,
+        "text": "Purpose of OPSEC is to reduce mission vulnerabilities by eliminating or reducing adversary collection of critical information.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q085": [
+      {
+        "doc": "B5-TEXT",
+        "page": 72,
+        "start": 394,
+        "end": 547,
+        "text": "Critical information is a fact about friendly intentions, capabilities, and activities vitally needed by adversaries for them to plan and act effectively…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 56,
+        "start": 51,
+        "end": 192,
+        "text": "Fact about friendly intentions, capabilities, and activities needed by adversaries to plan and act effectively against mission accomplishment.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q086": [
+      {
+        "doc": "B5-TEXT",
+        "page": 73,
+        "start": 2486,
+        "end": 2648,
+        "text": "…measures and controls taken to deny unauthorized persons information derived from information systems of the United States Government related to national security…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 59,
+        "start": 25,
+        "end": 209,
+        "text": "COMSEC is the employment of measures and controls to deny unauthorized persons information derived from information systems of the United States Government related to national security…",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q087": [
+      {
+        "doc": "B5-TEXT",
+        "page": 74,
+        "start": 1085,
+        "end": 1212,
+        "text": "Cryptanalysis is the science of trying to break a coding system so that the information can be revealed to an unauthorized user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 63,
+        "start": 51,
+        "end": 167,
+        "text": "Cryptanalysis: Science of trying to break a coding system so the information can be revealed to an unauthorized user.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q088": [
+      {
+        "doc": "B5-TEXT",
+        "page": 74,
+        "start": 1422,
+        "end": 1512,
+        "text": "Cryptosecurity is the protection that results from the proper use of cryptographic systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 64,
+        "start": 66,
+        "end": 122,
+        "text": "Protection that results from proper use of cryptographic.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q089": [
+      {
+        "doc": "B5-TEXT",
+        "page": 75,
+        "start": 934,
+        "end": 1038,
+        "text": "TRANSEC protects information by making us choose the right (secured) system for our communications needs…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 65,
+        "start": 221,
+        "end": 310,
+        "text": "Vulnerabilities occur when we fail to use the proper system for intentional transmissions.",
+        "cleaned": true
+      }
+    ],
+    "B5-H-U7-Q090": [
+      {
+        "doc": "B5-TEXT",
+        "page": 75,
+        "start": 2006,
+        "end": 2215,
+        "text": "In COMSEC, physical security takes on additional threats that must be addressed. These issues include improper destruction of waste, improper handling, and unauthorized viewing or possession of COMSEC material.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 66,
+        "start": 128,
+        "end": 172,
+        "text": "Unauthorized viewing or possession of COMSEC.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q094": [
+      {
+        "doc": "B5-TEXT",
+        "page": 3,
+        "start": 1387,
+        "end": 1449,
+        "text": "A threat is a possible danger that may exploit a vulnerability.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 5,
+        "start": 45,
+        "end": 108,
+        "text": "A threat is a possible danger which may exploit a vulnerability.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q095": [
+      {
+        "doc": "B5-TEXT",
+        "page": 3,
+        "start": 1452,
+        "end": 1532,
+        "text": "The model Microsoft uses for threat analysis and identification is called STRIDE.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 6,
+        "start": 50,
+        "end": 88,
+        "text": "Microsoft threat analysis and ID model.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q097": [
+      {
+        "doc": "B5-TEXT",
+        "page": 3,
+        "start": 1741,
+        "end": 1810,
+        "text": "Repudiation: Claiming you didn't do something or were not responsible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 6,
+        "start": 201,
+        "end": 294,
+        "text": "Repudiation: Claiming you didn't do something or were not responsible; can be honest or false.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q098": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 2078,
+        "end": 2196,
+        "text": "The intent is to send more requests to a machine than it can handle, disrupting or even totally blocking user services.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 15,
+        "start": 69,
+        "end": 120,
+        "text": "Sends more requests to a machine than it can handle.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q099": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 29,
+        "end": 123,
+        "text": "An inside attack is initiated by an insider, which is an entity inside of a security perimeter.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 8,
+        "start": 76,
+        "end": 125,
+        "text": "Initiated by entity inside the security perimeter.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q100": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 687,
+        "end": 782,
+        "text": "A botnet is an aggregation of compromised computers, turning them into robots used by attackers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 9,
+        "start": 220,
+        "end": 306,
+        "text": "Aggregation of compromised computers, turning them into robots to be used by attackers.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q101": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 923,
+        "end": 1093,
+        "text": "A vulnerability is a flaw or weakness in a system’s design, implementation, or operation and management which could be exploited to violate the system’s security policies.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 10,
+        "start": 59,
+        "end": 205,
+        "text": "Flaw or weakness in a system’s design, implementation, or operation and management that could be exploited to violate the system’s security policy.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q102": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 1349,
+        "end": 1510,
+        "text": "An attack to a network is an intentional act by which an intelligent threat actor attempts to evade security services and violate the security policy of a system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 11,
+        "start": 61,
+        "end": 187,
+        "text": "Intentional act by which an intelligent threat attempts to evade security services and violate the security policy of a system.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q103": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 162,
+        "end": 244,
+        "text": "…involves multiple computers sending requests, and is usually performed by a botnet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 16,
+        "start": 83,
+        "end": 163,
+        "text": "Involves multiple computers sending request and is usually performed by a botnet.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q104": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 619,
+        "end": 715,
+        "text": "The goal of these attacks is to access a resource that a machine should not provide the attacker.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 18,
+        "start": 43,
+        "end": 126,
+        "text": "Unauthorized Access\n• Allows an attacker access to information they should not have.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Unauthorized Access"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows an attacker access to information they should not have."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U1-Q105": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 1291,
+        "end": 1463,
+        "text": "User access has selected configuration and operational control over the system in areas such as email, share drives, and files that the administrator allows them to utilize.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 19,
+        "start": 151,
+        "end": 182,
+        "text": "Two main categories of severity.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q106": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 1626,
+        "end": 1742,
+        "text": "Among destructive types of break-ins and attacks, there are two major categories: data diddling and data destruction.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 20,
+        "start": 83,
+        "end": 117,
+        "text": "Attacker changes entries in record.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q107": [
+      {
+        "doc": "B5-TEXT",
+        "page": 6,
+        "start": 17,
+        "end": 127,
+        "text": "Data diddling occurs when an attacker makes small changes or entries in records to change the original meaning.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 20,
+        "start": 83,
+        "end": 117,
+        "text": "Attacker changes entries in record.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q108": [
+      {
+        "doc": "B5-TEXT",
+        "page": 6,
+        "start": 975,
+        "end": 1154,
+        "text": "The term data destruction can be defined as the process of destroying the data stored on tapes, hard disks, and other forms of electronic media so that it is completely unreadable.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 20,
+        "start": 198,
+        "end": 255,
+        "text": "Attacker Deletes Files\nCan impact computing capability.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q109": [
+      {
+        "doc": "B5-TEXT",
+        "page": 6,
+        "start": 2490,
+        "end": 2562,
+        "text": "Social engineering is a non-technical or low-technology confidence trick…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 22,
+        "start": 64,
+        "end": 148,
+        "text": "A non-technical or low technology confidence trick often involving trickery or fraud.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q110": [
+      {
+        "doc": "B5-TEXT",
+        "page": 7,
+        "start": 434,
+        "end": 621,
+        "text": "Phishing techniques attempt to acquire sensitive data, such as bank account numbers, passwords, email accounts, etc., through fraudulent solicitation via email, text messages, or websites.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 24,
+        "start": 125,
+        "end": 178,
+        "text": "Fraudulent solicitations via email, text, or websites.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q111": [
+      {
+        "doc": "B5-TEXT",
+        "page": 8,
+        "start": 508,
+        "end": 648,
+        "text": "…multifactor authentication can protect your account because the attacker would be less likely to have compromised all factors for an account.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 27,
+        "start": 137,
+        "end": 221,
+        "text": "• Enable multifactor authentication.\n• Regularly update antivirus/antimalware programs.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Enable multifactor authentication."
+              },
+              {
+                "t": "Regularly update antivirus/antimalware programs."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U1-Q112": [
+      {
+        "doc": "B5-TEXT",
+        "page": 13,
+        "start": 754,
+        "end": 934,
+        "text": "Anti-virus programs inspect the contents of each file. They search for a virus signature, that is, specific patterns that match a malicious profile of something known to be harmful.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 49,
+        "start": 190,
+        "end": 229,
+        "text": "The system’s protection against viruses.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q113": [
+      {
+        "doc": "B5-TEXT",
+        "page": 8,
+        "start": 1207,
+        "end": 1341,
+        "text": "Malicious code is software or scripts written to intentionally cause undesired effects such as security breaches or damage to a system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 30,
+        "start": 60,
+        "end": 151,
+        "text": "Malicious software (malware) or website scripts that intentionally causes undesired effects.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q114": [
+      {
+        "doc": "B5-TEXT",
+        "page": 8,
+        "start": 1483,
+        "end": 1590,
+        "text": "Malware is software designed to infiltrate or damage a computer system without the owner's informed consent.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 31,
+        "start": 53,
+        "end": 176,
+        "text": "Software designed to infiltrate or damage a computer system without the owner's informed consent through email and Internet.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q115": [
+      {
+        "doc": "B5-TEXT",
+        "page": 9,
+        "start": 405,
+        "end": 549,
+        "text": "The primary purpose of a virus is to reproduce itself as often as possible and thereby disrupt the operation of the infected computer or program.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 33,
+        "start": 43,
+        "end": 161,
+        "text": "Computer Viruses\n• Written to do harm.\n• Can be classified into many categories based on how they propagate and behave.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Computer Viruses"
+          },
+          {
+            "ul": [
+              {
+                "t": "Written to do harm."
+              },
+              {
+                "t": "Can be classified into many categories based on how they propagate and behave."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U1-Q116": [
+      {
+        "doc": "B5-TEXT",
+        "page": 10,
+        "start": 1639,
+        "end": 1705,
+        "text": "A Trojan horse is a program that a user is tricked into installing.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 38,
+        "start": 96,
+        "end": 169,
+        "text": "User is tricked into installing because it appears to be something useful.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q117": [
+      {
+        "doc": "B5-TEXT",
+        "page": 10,
+        "start": 2134,
+        "end": 2221,
+        "text": "A worm is like a virus except that worms require no user intervention to self-replicate.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 38,
+        "start": 232,
+        "end": 273,
+        "text": "Replicates itself without user activation.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q118": [
+      {
+        "doc": "B5-TEXT",
+        "page": 11,
+        "start": 1661,
+        "end": 1834,
+        "text": "Spyware is hidden software that monitors and collects information about a user and their activities and then sends that information to a remote system for a hacker to review.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 41,
+        "start": 81,
+        "end": 135,
+        "text": "Hidden software that monitors and collects information.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q119": [
+      {
+        "doc": "B5-TEXT",
+        "page": 11,
+        "start": 2054,
+        "end": 2126,
+        "text": "Adware is software that automatically loads advertisements on the screen…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 41,
+        "start": 194,
+        "end": 245,
+        "text": "Software that automatically loads ads on the screen.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q121": [
+      {
+        "doc": "B5-TEXT",
+        "page": 12,
+        "start": 667,
+        "end": 784,
+        "text": "Patching is the process of repairing a vulnerability or a flaw that is identified after the release of an application.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 44,
+        "start": 97,
+        "end": 199,
+        "text": "Repairing a vulnerability or a flaw that is identified after the release of an application or software.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q122": [
+      {
+        "doc": "B5-TEXT",
+        "page": 12,
+        "start": 1439,
+        "end": 1526,
+        "text": "A firewall restricts data communication traffic to and from a network it’s connected to.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 46,
+        "start": 88,
+        "end": 132,
+        "text": "Restricts communications to/from the network.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q123": [
+      {
+        "doc": "B5-TEXT",
+        "page": 12,
+        "start": 2019,
+        "end": 2127,
+        "text": "A proxy resides between a user’s computer and the Internet. It provides security, privacy, and web filtering.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 47,
+        "start": 193,
+        "end": 251,
+        "text": "A proxy resides between a user’s computer and the Internet.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q124": [
+      {
+        "doc": "B5-TEXT",
+        "page": 13,
+        "start": 14,
+        "end": 141,
+        "text": "A mail gateway is a server within an organization’s demilitarized zone (DMZ) that sends and receives email for the organization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 48,
+        "start": 92,
+        "end": 178,
+        "text": "Server within an organization’s demilitarized zone (DMZ) that sends and receives email.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q125": [
+      {
+        "doc": "B5-TEXT",
+        "page": 13,
+        "start": 2095,
+        "end": 2203,
+        "text": "Standard Operating Procedures (SOPs) are standardized technical processes, techniques, checklists, and forms.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 52,
+        "start": 110,
+        "end": 176,
+        "text": "Standardized technical processes, techniques, checklists and forms.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q126": [
+      {
+        "doc": "B5-TEXT",
+        "page": 14,
+        "start": 76,
+        "end": 236,
+        "text": "A supply chain consists of multiple entities, such as governments, corporations, or small businesses, coordinating to get a product or products to a destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 54,
+        "start": 59,
+        "end": 168,
+        "text": "Entities, such as governments, corporations or small businesses coordinating to get products to a destination.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q127": [
+      {
+        "doc": "B5-TEXT",
+        "page": 14,
+        "start": 723,
+        "end": 904,
+        "text": "A third party in a supply chain is an intermediary, subcontracted individual, or company that provides a product or a service in support of the primary objectives of an organization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 55,
+        "start": 76,
+        "end": 201,
+        "text": "An intermediary or subcontractor that provides a product or a service in support of the primary objectives of an organization.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q130": [
+      {
+        "doc": "B5-TEXT",
+        "page": 12,
+        "start": 358,
+        "end": 454,
+        "text": "Vulnerability scanning mimics malicious network activity that hosts could encounter on a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 43,
+        "start": 187,
+        "end": 247,
+        "text": "Mimics malicious network activity that hosts could encounter.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q142": [
+      {
+        "doc": "B5-TEXT",
+        "page": 15,
+        "start": 23,
+        "end": 156,
+        "text": "Supply chain security refers to efforts to enhance the security of the supply chain, the transport and logistics system for the cargo.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 59,
+        "start": 67,
+        "end": 138,
+        "text": "Efforts taken to enhance supply chain, transport and logistics security.",
+        "cleaned": true
+      }
+    ],
+    "B5-U1-Q143": [
+      {
+        "doc": "B5-TEXT",
+        "page": 15,
+        "start": 861,
+        "end": 969,
+        "text": "…cloud computing often relies on a third party to handle your data, which could include sensitive information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 60,
+        "start": 287,
+        "end": 390,
+        "text": "Ensuring the third party is securing data is an important prerequisite when considering cloud computing.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q092": [
+      {
+        "doc": "B5-TEXT",
+        "page": 16,
+        "start": 1004,
+        "end": 1209,
+        "text": "Network Access Control (NAC) is a wired and wireless network security solution that allows control of access based on predefined conditions that systems must meet prior to being granted access to a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 5,
+        "start": 55,
+        "end": 202,
+        "text": "Network security solution that allows control of access based on predefined conditions that systems must meet prior to being granted onto a network.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q093": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 115,
+        "end": 295,
+        "text": "Secured system access requires individuals to identify themselves and for a system to verify that they are who they say they are. This verification process is called authentication.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 9,
+        "start": 41,
+        "end": 196,
+        "text": "Verification process where secured system access requires individuals to identify themselves and for a system to verify that they are who they say they are.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q094": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 1091,
+        "end": 1211,
+        "text": "Something you are-based on a user’s physical characteristic, such as fingerprints, voice, retina, or facial recognition.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 11,
+        "start": 57,
+        "end": 109,
+        "text": "Something You Are\n• Fingerprints\n• Voice Recognition",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Something You Are"
+          },
+          {
+            "ul": [
+              {
+                "t": "Fingerprints"
+              },
+              {
+                "t": "Voice Recognition"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U2-Q095": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 2117,
+        "end": 2270,
+        "text": "With single sign-on, users authenticate once onto a network, and are granted access to multiple systems without needing to provide additional credentials.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 14,
+        "start": 47,
+        "end": 178,
+        "text": "Users authenticate once onto a network and are granted access to multiple systems without needing to provide additional credentials.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q096": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 581,
+        "end": 817,
+        "text": "An Institute of Electrical and Electronics Engineers (IEEE) standard 802.1X-compliant switch can be configured in conjunction with an authentication service to ensure connecting clients are authenticated before permitting network access.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 17,
+        "start": 130,
+        "end": 338,
+        "text": "Popular authentication protocol for hardening a network, a compliant switch can be configured in conjunction with an authentication service to ensure clients are authenticated before permitting network access.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q097": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 1101,
+        "end": 1215,
+        "text": "Systems that provide centralization of authentication, authorization, and accounting are known as “Triple A” (AAA).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 20,
+        "start": 77,
+        "end": 150,
+        "text": "System of centralization of authentication, authorization, and accounting.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q098": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 297,
+        "end": 400,
+        "text": "On a logon screen, in the most common example, a user typing their username is providing identification.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 21,
+        "start": 41,
+        "end": 122,
+        "text": "Presenting information about yourself to a system, like a username or a smartcard.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q099": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 1802,
+        "end": 1958,
+        "text": "After verifying the account information, the user is granted access to the network. The user can then perform tasks that they have been permitted to perform.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 21,
+        "start": 253,
+        "end": 320,
+        "text": "Authorization\n• Verification process granting access to the network.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Authorization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Verification process granting access to the network."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U2-Q102": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 923,
+        "end": 972,
+        "text": "…is the AAA protocol used in modern Cisco networks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 24,
+        "start": 252,
+        "end": 294,
+        "text": "AAA protocol used in modern Cisco networks…",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q103": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 1013,
+        "end": 1072,
+        "text": "Accounting logs user activity on a network and tracks usage.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 25,
+        "start": 37,
+        "end": 110,
+        "text": "Network resources such as access time and bandwidth is logged and tracked.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q104": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 1477,
+        "end": 1535,
+        "text": "Application security is ensuring the integrity of software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 27,
+        "start": 47,
+        "end": 81,
+        "text": "Ensuring the integrity of software.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q105": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 1756,
+        "end": 1884,
+        "text": "The development process of an application is outlined in a software development life cycle(SDLC).\nSDLCs are divided into phases.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 28,
+        "start": 24,
+        "end": 142,
+        "text": "Software Development Life Cycle (SDLC) Phases\n1. Requirements Gathering and Analysis: Before developing an application…",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q108": [
+      {
+        "doc": "B5-TEXT",
+        "page": 21,
+        "start": 318,
+        "end": 432,
+        "text": "Web sites store cookies (small text files) client computers that contain user preferences and logon information on.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 35,
+        "start": 72,
+        "end": 196,
+        "text": "Web sites store cookies containing user preferences and logon information on client computers, which could be in a text file.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q109": [
+      {
+        "doc": "B5-TEXT",
+        "page": 21,
+        "start": 582,
+        "end": 723,
+        "text": "Recall from Unit 1, Risks, Threats, and Vulnerabilities, that a script is a list of commands to be performed by a program or scripting engine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 36,
+        "start": 75,
+        "end": 163,
+        "text": "A computer script is a list of commands to be performed by a program or scripting engine.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q110": [
+      {
+        "doc": "B5-TEXT",
+        "page": 21,
+        "start": 953,
+        "end": 1067,
+        "text": "Cross site scripting (XSS) is a common attack that uses JavaScript to inject malicious code into a web application.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 37,
+        "start": 92,
+        "end": 156,
+        "text": "Cross site scripting (XSS) injects malicious code into a website.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q111": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 224,
+        "end": 329,
+        "text": "…encrypting data puts the information in an unreadable format until an authorized person decrypts the data…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 41,
+        "start": 109,
+        "end": 191,
+        "text": "Converts data to an unreadable format until an authorized person decrypts the data.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q112": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1301,
+        "end": 1441,
+        "text": "An intrusion detection system (IDS) detects suspicious activity on a host or a network, logs it, and alerts system or network administrators.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 42,
+        "start": 85,
+        "end": 189,
+        "text": "Detects suspicious activity on a host or a network, logs it, and alerts system or network administrators.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q113": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1443,
+        "end": 1554,
+        "text": "Intrusion prevention systems (IPS) monitor hosts or networks for suspicious activity and take corrective action.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 42,
+        "start": 230,
+        "end": 309,
+        "text": "Monitors hosts or networks for suspicious activity and takes corrective actions.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q114": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1638,
+        "end": 1769,
+        "text": "A host-based intrusion detection system displays notifications within the application (or sends them to a designated email address).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 43,
+        "start": 57,
+        "end": 136,
+        "text": "IDSs and IPSs can be either host-based (HIDS/HIPS) or network-based (NIDS/NIPS).",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q115": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 2437,
+        "end": 2573,
+        "text": "Within the BIOS, the complementary metal–oxide–semiconductor (CMOS) setup program determines what storage device to boot the system from.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 46,
+        "start": 221,
+        "end": 341,
+        "text": "The CMOS setup program determines what storage device to boot the system from, and the secure boot determines boot files.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q116": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 1657,
+        "end": 1731,
+        "text": "Hardware encryption is done using chips physically installed in the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 51,
+        "start": 95,
+        "end": 164,
+        "text": "Applies very complex encryption more quickly than software encryption.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q117": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 1762,
+        "end": 1862,
+        "text": "An entire hard disk drive can be encrypted using Full Disk Encryption (FDE) in case of theft or loss.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 52,
+        "start": 86,
+        "end": 145,
+        "text": "Encrypts an entire hard disk drive in case of theft or loss.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q118": [
+      {
+        "doc": "B5-TEXT",
+        "page": 24,
+        "start": 158,
+        "end": 263,
+        "text": "A network-based intrusion detection system (NIDS) is required for monitoring activity on multiple systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 54,
+        "start": 104,
+        "end": 167,
+        "text": "Software or hardware that monitors activity on multiple systems.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q125": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 2082,
+        "end": 2154,
+        "text": "When using FDE, a TPM stores cryptographic keys used to encrypt the data.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 52,
+        "start": 150,
+        "end": 234,
+        "text": "Trusted Platform Module (TPM).\nStores cryptographic keys used to encrypt the data.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q128": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 2236,
+        "end": 2362,
+        "text": "Cryptographic processors can also be stored on a separate card that can be installed on a system.\nThe HSM is an add-on device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 53,
+        "start": 102,
+        "end": 201,
+        "text": "Hardware Security Module (HSM)\nStores crypto processors on a separate card installed on a system.",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q130": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 2078,
+        "end": 2163,
+        "text": "Host-based intrusion prevention systems actively protect the host by stopping attacks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 43,
+        "start": 57,
+        "end": 136,
+        "text": "IDSs and IPSs can be either host-based (HIDS/HIPS) or network-based (NIDS/NIPS).",
+        "cleaned": true
+      }
+    ],
+    "B5-U2-Q131": [
+      {
+        "doc": "B5-TEXT",
+        "page": 21,
+        "start": 20,
+        "end": 175,
+        "text": "Web sites and applications using ActiveX controls can manipulate a system, obtaining full system access and potentially exploiting security vulnerabilities.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 34,
+        "start": 82,
+        "end": 182,
+        "text": "Web sites and applications can manipulate a system, taking full access and opening security concerns.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q044": [
+      {
+        "doc": "B5-TEXT",
+        "page": 25,
+        "start": 1720,
+        "end": 1781,
+        "text": "User settings apply to a user no matter which machine is used.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 8,
+        "start": 42,
+        "end": 134,
+        "text": "User settings apply to the user no matter what machine is used and restrict desktop settings.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q045": [
+      {
+        "doc": "B5-TEXT",
+        "page": 29,
+        "start": 952,
+        "end": 1179,
+        "text": "Directory service (not just a directory) that stores information about all network resources such as servers, printers, individual user accounts, groups of user accounts, security policies, and other information across a domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 21,
+        "start": 78,
+        "end": 171,
+        "text": "Directory service (not just a directory) which stores information about all network resources.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q046": [
+      {
+        "doc": "B5-TEXT",
+        "page": 26,
+        "start": 558,
+        "end": 652,
+        "text": "Computer settings enforce password policies and restrict software that can be used on a system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 10,
+        "start": 46,
+        "end": 140,
+        "text": "Computer settings enforce password policies and restrict software that can be used on a system.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q048": [
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 103,
+        "end": 208,
+        "text": "…implementing permissions on the files and folders. This is known as building an access control list (ACL).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 18,
+        "start": 91,
+        "end": 136,
+        "text": "…implementing permissions on files and folders.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q049": [
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 892,
+        "end": 966,
+        "text": "To set NTFS permissions, the storage drive must first be formatted as NTFS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 19,
+        "start": 64,
+        "end": 146,
+        "text": "New Technology File System (NTFS) Permissions: Windows OS formatted storage drives.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q050": [
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 1932,
+        "end": 1996,
+        "text": "Folder or file permission; gives a user all permissions possible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 19,
+        "start": 902,
+        "end": 966,
+        "text": "Folder or file permission; gives a user all permissions possible.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q052": [
+      {
+        "doc": "B5-TEXT",
+        "page": 30,
+        "start": 759,
+        "end": 871,
+        "text": "…a software-based firewall is a piece of software that is installed on a single system to protect that one system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 23,
+        "start": 43,
+        "end": 103,
+        "text": "Piece of software installed on a single system to protect it.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q053": [
+      {
+        "doc": "B5-TEXT",
+        "page": 30,
+        "start": 1954,
+        "end": 2034,
+        "text": "The firewall included with Windows operating systems have the following features.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 27,
+        "start": 36,
+        "end": 80,
+        "text": "Software Firewall that comes with Windows OS.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q054": [
+      {
+        "doc": "B5-TEXT",
+        "page": 27,
+        "start": 1110,
+        "end": 1252,
+        "text": "…the client sends the request to the proxy server and the proxy retrieves the resource out on the Internet and sends the response to the client.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 14,
+        "start": 143,
+        "end": 280,
+        "text": "Proxies are a type of firewall which controls outbound communication by limiting which web sites an employee can visit. aka Forward Proxy.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q056": [
+      {
+        "doc": "B5-TEXT",
+        "page": 29,
+        "start": 1301,
+        "end": 1380,
+        "text": "Networking ACLs can be configured to regulate this inbound and outbound traffic.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 22,
+        "start": 57,
+        "end": 136,
+        "text": "Networking.\nCan be configured to regulate inbound/outbound traffic at router.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q058": [
+      {
+        "doc": "B5-TEXT",
+        "page": 30,
+        "start": 1238,
+        "end": 1423,
+        "text": "Most host-based firewalls can be configured to show a message if someone tries to connect to your system or if a program on your system tries to send data out on the network or Internet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 24,
+        "start": 85,
+        "end": 224,
+        "text": "Shows a message if someone tries to connect to your system or if a program on your system tries to send data out on the network or Internet.",
+        "cleaned": true
+      }
+    ],
+    "B5-U3-Q059": [
+      {
+        "doc": "B5-TEXT",
+        "page": 26,
+        "start": 1086,
+        "end": 1201,
+        "text": "Security Settings | Windows Firewall with Advanced Security-This policy configures the firewall built into Windows.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 12,
+        "start": 117,
+        "end": 156,
+        "text": "Configs the firewall built into Windows.",
+        "cleaned": true
+      }
+    ],
+    "B5-U4-Q020": [
+      {
+        "doc": "B5-TEXT",
+        "page": 33,
+        "start": 1354,
+        "end": 1428,
+        "text": "The public zone is any network not controlled by the network administrator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 8,
+        "start": 59,
+        "end": 98,
+        "text": "Any network not controlled by the admin.",
+        "cleaned": true
+      }
+    ],
+    "B5-U4-Q021": [
+      {
+        "doc": "B5-TEXT",
+        "page": 33,
+        "start": 1014,
+        "end": 1097,
+        "text": "Note that this zone could be called the private zone, private LAN, or intranet zone.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 6,
+        "start": 206,
+        "end": 253,
+        "text": "Aka private zone, private LAN, or intranet zone.",
+        "cleaned": true
+      }
+    ],
+    "B5-U4-Q022": [
+      {
+        "doc": "B5-TEXT",
+        "page": 34,
+        "start": 570,
+        "end": 745,
+        "text": "The wireless network could be placed in a network zone of its own, which gives the firewall administrator the opportunity to control which zones the wireless client can access.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 10,
+        "start": 174,
+        "end": 246,
+        "text": "Gives firewall admin control over which zones wireless client can access.",
+        "cleaned": true
+      }
+    ],
+    "B5-U4-Q025": [
+      {
+        "doc": "B5-TEXT",
+        "page": 33,
+        "start": 429,
+        "end": 553,
+        "text": "Firewalls allow a network administrator to divide a network into different network segments, or zones for overall protection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 5,
+        "start": 142,
+        "end": 212,
+        "text": "Admins can divide networks into segments known as zones for protection.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q053": [
+      {
+        "doc": "B5-TEXT",
+        "page": 35,
+        "start": 1610,
+        "end": 1764,
+        "text": "The first thing to do to prepare for handling security incidents within your organization is to make sure that you have an incident response team in place…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 5,
+        "start": 66,
+        "end": 122,
+        "text": "First thing to prepare for handling of security incident.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q054": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 1436,
+        "end": 1635,
+        "text": "Once the incident response team is in place, an incident response plan will be developed. The plan should identify different types of incidents and the job role of each team member during an incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 9,
+        "start": 94,
+        "end": 146,
+        "text": "Document created by every organization which defines.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q055": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 1735,
+        "end": 1839,
+        "text": "The plan should define the different types of security incidents that can occur within your organization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 10,
+        "start": 77,
+        "end": 140,
+        "text": "Define the different types of security incidents that can occur.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q056": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 2002,
+        "end": 2181,
+        "text": "The plan should define each team member’s roles and responsibilities. This includes each member’s job role before a security incident occurs, during, and after a security incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 10,
+        "start": 174,
+        "end": 219,
+        "text": "Define team member roles and responsibilities.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q057": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 2219,
+        "end": 2314,
+        "text": "The plan should identify when and how users are supposed to report potential security incidents.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 11,
+        "start": 98,
+        "end": 171,
+        "text": "ID how and when users are supposed to report potential security incidents.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q059": [
+      {
+        "doc": "B5-TEXT",
+        "page": 37,
+        "start": 537,
+        "end": 644,
+        "text": "The first responder is the first individual to be notified of the incident and takes charge of the incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 12,
+        "start": 48,
+        "end": 100,
+        "text": "First individual user to ID and react to an incident.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q060": [
+      {
+        "doc": "B5-TEXT",
+        "page": 37,
+        "start": 2287,
+        "end": 2418,
+        "text": "An event is any observable occurrence in a system and/or network. Events sometimes provide indication that an incident is occurring.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 14,
+        "start": 54,
+        "end": 99,
+        "text": "Any observable occurrence in a system/network.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q061": [
+      {
+        "doc": "B5-TEXT",
+        "page": 37,
+        "start": 2431,
+        "end": 2582,
+        "text": "An incident is an assessed occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 14,
+        "start": 176,
+        "end": 309,
+        "text": "Assessed occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q062": [
+      {
+        "doc": "B5-TEXT",
+        "page": 39,
+        "start": 1663,
+        "end": 1699,
+        "text": "1. Detection and Reporting of Events.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 19,
+        "start": 51,
+        "end": 85,
+        "text": "1. Detection & Reporting of Events.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q063": [
+      {
+        "doc": "B5-TEXT",
+        "page": 40,
+        "start": 1269,
+        "end": 1367,
+        "text": "Incident analysis is the series of analytical steps taken to find out what occurred in an incident.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 25,
+        "start": 65,
+        "end": 165,
+        "text": "Series of analytical steps taken to find out what happened in an incident, to include the root cause.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q064": [
+      {
+        "doc": "B5-TEXT",
+        "page": 41,
+        "start": 541,
+        "end": 664,
+        "text": "All involved personnel should identify and collect all relevant information about the incident for use in incident analysis.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 26,
+        "start": 74,
+        "end": 168,
+        "text": "All involved personnel should identify and collect all relevant information about the incident.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q065": [
+      {
+        "doc": "B5-TEXT",
+        "page": 41,
+        "start": 1067,
+        "end": 1330,
+        "text": "Operational impact refers to detrimental impacts on an organization’s ability to perform its mission. This may include direct and/or indirect effects that diminish or incapacitate system or network capabilities, the compromise and/or loss of mission critical data…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 27,
+        "start": 88,
+        "end": 188,
+        "text": "Operational impact refers to detrimental impacts on an organization’s ability to perform its mission.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q066": [
+      {
+        "doc": "B5-TEXT",
+        "page": 41,
+        "start": 1653,
+        "end": 1859,
+        "text": "Coordinate with the victim system’s owning CFP, network operations and security center (NOSC) and mission control center MCCC (as appropriate) to determine the Mission Assurance Category level of the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 27,
+        "start": 364,
+        "end": 491,
+        "text": "Coordinate with the victim system’s owning support agencies (CFP, NOSC, and MCCC) to determine Mission Assurance category level.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q067": [
+      {
+        "doc": "B5-TEXT",
+        "page": 42,
+        "start": 460,
+        "end": 656,
+        "text": "The results will be provided to the affected MAJCOM/unit so that corrective actions can be taken, which could include revising existing COAs, figuring out why the COAs failed, or creating new COAs.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 30,
+        "start": 337,
+        "end": 411,
+        "text": "…revising existing COAs, figuring out why they failed, or creating new COAs.",
+        "cleaned": true
+      }
+    ],
+    "B5-U5-Q070": [
+      {
+        "doc": "B5-TEXT",
+        "page": 39,
+        "start": 2317,
+        "end": 2422,
+        "text": "Analysis and identification is primarily accomplished and categorized from these organizational positions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 20,
+        "start": 83,
+        "end": 219,
+        "text": "Categorize the activity (if upon initial analysis you cannot determine the cause, use Category 8: Investigating, and update as required).",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q063": [
+      {
+        "doc": "B5-TEXT",
+        "page": 43,
+        "start": 895,
+        "end": 998,
+        "text": "Cyber hygiene refers to the practices and steps that maintain system health and improve online security.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 6,
+        "start": 37,
+        "end": 122,
+        "text": "Practices, steps and routines that maintain system health and improve online security.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q064": [
+      {
+        "doc": "B5-TEXT",
+        "page": 44,
+        "start": 287,
+        "end": 417,
+        "text": "For antivirus software to be effective, updated virus definitions should be regularly pushed out to users to protect their systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 8,
+        "start": 85,
+        "end": 177,
+        "text": "Standardized antivirus software should be installed across the network and regularly updated.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q065": [
+      {
+        "doc": "B5-TEXT",
+        "page": 44,
+        "start": 1542,
+        "end": 1639,
+        "text": "In such cases, you should create and maintain long and complex passwords to protect your accounts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 10,
+        "start": 193,
+        "end": 244,
+        "text": "Don’t use duplicate passwords for multiple services.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q066": [
+      {
+        "doc": "B5-TEXT",
+        "page": 46,
+        "start": 84,
+        "end": 168,
+        "text": "The baseline configuration is the starting point for all future baseline assessments.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 15,
+        "start": 125,
+        "end": 200,
+        "text": "The baseline configuration is the starting point for all future assessments.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q067": [
+      {
+        "doc": "B5-TEXT",
+        "page": 47,
+        "start": 111,
+        "end": 238,
+        "text": "Configuration management is the process for maintaining computer systems, servers, and software in a reliable, consistent state.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 21,
+        "start": 21,
+        "end": 145,
+        "text": "Configuration management is a process for maintaining computer systems, servers, and software in a desired, consistent state.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q068": [
+      {
+        "doc": "B5-TEXT",
+        "page": 48,
+        "start": 329,
+        "end": 424,
+        "text": "In the event of a disaster, configuration management ensures that assets are easily recoverable.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 25,
+        "start": 52,
+        "end": 180,
+        "text": "Configuration Management ensures that our assets are easily recoverable. The same applies to rollbacks if bad code is pushed out.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q069": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 1574,
+        "end": 1752,
+        "text": "Redundant Array of Independent Disks (RAID) is a way to manage disk redundancy so that you can create one logical drive from two or more physical drives in a safer and faster way.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 33,
+        "start": 63,
+        "end": 177,
+        "text": "RAID is a way to manage your disk drives so that you can create one logical drive from two or more physical drives.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q071": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 1888,
+        "end": 2009,
+        "text": "…with portions of the data being divided between the two drives. This method is called striping, and it boosts performance…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 35,
+        "start": 21,
+        "end": 103,
+        "text": "RAID Level 0 (RAID 0)\n• This method is called “striping” and it boosts performance.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "RAID Level 0 (RAID 0)"
+          },
+          {
+            "ul": [
+              {
+                "t": "This method is called “striping” and it boosts performance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U6-Q072": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 2317,
+        "end": 2415,
+        "text": "…all data that is saved to one drive is reflected on the other giving the system a built in back up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 36,
+        "start": 66,
+        "end": 164,
+        "text": "…all data that is saved to one drive is reflected on the other giving the system a built in back up.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 51,
+        "start": 2422,
+        "end": 2545,
+        "text": "Full Backup\nThis backup type backs up all files and folders. It does not rely on the archive bit to tell it what to backup…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 41,
+        "start": 21,
+        "end": 94,
+        "text": "• Full or Normal Backup.\n• This backs up all the selected files and folders.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Full or Normal Backup."
+              },
+              {
+                "t": "This backs up all the selected files and folders."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U6-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 52,
+        "start": 866,
+        "end": 912,
+        "text": "Daily backups are normally incremental backups.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 43,
+        "start": 266,
+        "end": 304,
+        "text": "Daily backups are normally incremental.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q077": [
+      {
+        "doc": "B5-TEXT",
+        "page": 52,
+        "start": 945,
+        "end": 1053,
+        "text": "All departments should develop an IT disaster recovery plan. It begins by compiling an inventory of hardware…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 45,
+        "start": 41,
+        "end": 100,
+        "text": "All departments should develop an IT disaster recovery plan.",
+        "cleaned": true
+      }
+    ],
+    "B5-U6-Q078": [
+      {
+        "doc": "B5-TEXT",
+        "page": 44,
+        "start": 2651,
+        "end": 2837,
+        "text": "Again, personal password-management software is useful for handling the legwork of password creation and use. These secure wallets are encrypted and protected by a single master password.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 10,
+        "start": 248,
+        "end": 297,
+        "text": "Usage of password management software is possible.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q085": [
+      {
+        "doc": "B5-TEXT",
+        "page": 54,
+        "start": 1100,
+        "end": 1210,
+        "text": "The focus of this program is on end-point security and ports, protocols, and services management within the AF.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 5,
+        "start": 127,
+        "end": 200,
+        "text": "Focus is end-point security and ports, protocols, and services management.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q087": [
+      {
+        "doc": "B5-TEXT",
+        "page": 76,
+        "start": 0,
+        "end": 120,
+        "text": "Unit CONCLUSION\nThis unit addressed Air Force security programs to include COMPUSEC, TEMPEST, INFOSEC, OPSEC and COMSEC.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 3,
+        "start": 36,
+        "end": 81,
+        "text": "COMPUSEC\n• TEMPEST\n• INFOSEC\n• OPSEC\n• COMSEC",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "COMPUSEC"
+          },
+          {
+            "ul": [
+              {
+                "t": "TEMPEST"
+              },
+              {
+                "t": "INFOSEC"
+              },
+              {
+                "t": "OPSEC"
+              },
+              {
+                "t": "COMSEC"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U7-Q088": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 0,
+        "end": 217,
+        "text": "As an information technology professional, you work to achieve the fundamental goals of information security. Those fundamental goals are confidentiality, integrity, and availability— collectively termed the CIA Triad…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 5,
+        "start": 203,
+        "end": 292,
+        "text": "Employs countermeasures for the “CIA triad”:\nConfidentiality, Integrity, and Availability.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q089": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 295,
+        "end": 466,
+        "text": "One of the goals of information security is to ensure confidentiality such that only authorized persons can gain access to information and are able to read the information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 9,
+        "start": 43,
+        "end": 97,
+        "text": "Ensures only authorized persons can access information.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q090": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 573,
+        "end": 730,
+        "text": "Access Control/Permissions\nMost network administrators secure information on the organization’s network by implementing permissions on the files and folders.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 9,
+        "start": 259,
+        "end": 353,
+        "text": "Data is kept secure by limiting access via file permissions using an Access Control List (ACL).",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q091": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 355,
+        "end": 450,
+        "text": "Secure Area Access Controls is another way to protect computer systems from unauthorized access…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 22,
+        "start": 114,
+        "end": 179,
+        "text": "Locking routers and switches in centralized communication closets.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q092": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 2692,
+        "end": 2779,
+        "text": "Steganography is a method of hiding information, such as a text file, in a graphic file.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 10,
+        "start": 188,
+        "end": 225,
+        "text": "Conceals data inside of graphic files.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q093": [
+      {
+        "doc": "B5-TEXT",
+        "page": 56,
+        "start": 585,
+        "end": 725,
+        "text": "…to ensure that when data is sent from a source to a destination, the information received at the destination has not been altered in transit.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 11,
+        "start": 51,
+        "end": 107,
+        "text": "Ensures transmitted data has not been altered in transit.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q099": [
+      {
+        "doc": "B5-TEXT",
+        "page": 56,
+        "start": 2503,
+        "end": 2669,
+        "text": "Availability, the third fundamental goal of information security in the CIA Triad, is the concept of ensuring that the information is available when the user wants it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 16,
+        "start": 40,
+        "end": 91,
+        "text": "Ensures information is available when user wants it.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q100": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 363,
+        "end": 502,
+        "text": "You can implement data redundancy solutions to ensure that if one of the hard drives fails, the other drives have a copy of the information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 17,
+        "start": 199,
+        "end": 252,
+        "text": "If one drive fails, other drives provide missing data.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q101": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 839,
+        "end": 974,
+        "text": "Clustering allows you to have multiple servers acting as one unit so that if one server fails, the other server takes over the workload.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 18,
+        "start": 62,
+        "end": 152,
+        "text": "Having multiple servers act as one unit so if one fails, the other takes over the workload.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q102": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 987,
+        "end": 1084,
+        "text": "Keeping a system up to date by applying service packs and security hot fixes is known as patching.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 18,
+        "start": 230,
+        "end": 322,
+        "text": "Keeping a system or service up to date to help reduce vulnerabilities and chances of attacks.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q105": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 1068,
+        "end": 1202,
+        "text": "Malicious logic is computer code (program) written with the intention of causing some form of problem for you and your computer system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 23,
+        "start": 65,
+        "end": 118,
+        "text": "Computer code written to intentionally cause problems.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q106": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 1533,
+        "end": 1643,
+        "text": "FW&A results from any intentional deception designed to unlawfully deprive the Air Force of something of value…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 24,
+        "start": 57,
+        "end": 181,
+        "text": "Intentional deception to unlawfully deprive USAF of something of value, or for an individual to secure an unentitled benefit.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q108": [
+      {
+        "doc": "B5-TEXT",
+        "page": 59,
+        "start": 158,
+        "end": 316,
+        "text": "…formerly called Emissions Security or EMSEC, is a program employed to identify vulnerabilities in information systems processing national security information…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 28,
+        "start": 105,
+        "end": 148,
+        "text": "Formerly known as Emission Security (EMSEC).",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q109": [
+      {
+        "doc": "B5-TEXT",
+        "page": 59,
+        "start": 580,
+        "end": 672,
+        "text": "TEMPEST vulnerabilities come from unintentionally emitted signals or compromising emanations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 29,
+        "start": 88,
+        "end": 125,
+        "text": "Also known as Compromising Emanations.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q110": [
+      {
+        "doc": "B5-TEXT",
+        "page": 59,
+        "start": 2694,
+        "end": 2922,
+        "text": "…is a wire line or fiber-optics telecommunication system that includes adequate safeguards and/or countermeasures (e.g., acoustical, electromagnetic, and physical) to permit its use for the transmission of unencrypted information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 30,
+        "start": 90,
+        "end": 252,
+        "text": "Wire line or fiber-optic telecommunication system that includes adequate safeguards and/or countermeasures that permit the transmission of unencrypted information.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q111": [
+      {
+        "doc": "B5-TEXT",
+        "page": 60,
+        "start": 452,
+        "end": 577,
+        "text": "The telecommunications line is installed in a hardened conduit material, an alarmed carrier, or a continuously viewed carrier.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 31,
+        "start": 138,
+        "end": 230,
+        "text": "Hardened conduit material (typically metal), alarmed carrier, or continuously viewed carrier.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q112": [
+      {
+        "doc": "B5-TEXT",
+        "page": 60,
+        "start": 1224,
+        "end": 1463,
+        "text": "…represents the meticulous separation and partitioning in cryptographic systems of signals that contain sensitive or classified plain-text information (red signals) from those that carry encrypted information, or cipher-text (black signals).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 33,
+        "start": 76,
+        "end": 247,
+        "text": "Copper cabling engineering principle for meticulously separating cryptographic system signals containing sensitive/classified plain-text information from encrypted signals.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q113": [
+      {
+        "doc": "B5-TEXT",
+        "page": 61,
+        "start": 32,
+        "end": 253,
+        "text": "Information Protection (IP) is a subset of the Air Force Security Enterprise. Information Protection consists of a set of three core security disciplines (Personnel Security, Industrial Security, and Information Security)…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 38,
+        "start": 88,
+        "end": 162,
+        "text": "Determines military, civilian, contractor eligibility to access classified.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q115": [
+      {
+        "doc": "B5-TEXT",
+        "page": 61,
+        "start": 815,
+        "end": 975,
+        "text": "Information Security (INFOSEC) is a core security discipline within IP that is designed to identify and protect classified national security information and CUI…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 36,
+        "start": 35,
+        "end": 165,
+        "text": "Core security discipline within information protection that is designed to ID and protect classified national security information…",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q116": [
+      {
+        "doc": "B5-TEXT",
+        "page": 61,
+        "start": 1123,
+        "end": 1259,
+        "text": "Since 1967, the Freedom of Information Act (FOIA) has provided the public the right to request access to records from any federal agency.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 39,
+        "start": 25,
+        "end": 128,
+        "text": "• Freedom of Information Act (FOIA).\n• Provides public the right to request records from federal agencies.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Freedom of Information Act (FOIA)."
+              },
+              {
+                "t": "Provides public the right to request records from federal agencies."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-U7-Q117": [
+      {
+        "doc": "B5-TEXT",
+        "page": 63,
+        "start": 1549,
+        "end": 1661,
+        "text": "For Official Use Only (FOUO) is a legacy marking used to indicate sensitivity based on agency policy or practice.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 42,
+        "start": 158,
+        "end": 352,
+        "text": "FOUO is exempt from mandatory release under the Freedom of Information Act, because it falls under one or more of the FOIA exemption categories for privacy, national security, or law enforcement.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q118": [
+      {
+        "doc": "B5-TEXT",
+        "page": 62,
+        "start": 2478,
+        "end": 2652,
+        "text": "CUI is government created or owned information that requires safeguarding or dissemination controls consistent with applicable laws, regulations, and government wide policies.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 40,
+        "start": 63,
+        "end": 187,
+        "text": "Certain types of unclassified information require access and distribution controls and protective measures to keep it secure.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q119": [
+      {
+        "doc": "B5-TEXT",
+        "page": 64,
+        "start": 794,
+        "end": 921,
+        "text": "The Privacy Act of 1974 prescribes the management, access, handling, and denial of access to records within a system of records.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 44,
+        "start": 130,
+        "end": 212,
+        "text": "…prescribe management of personal information stored within official record systems…",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q120": [
+      {
+        "doc": "B5-TEXT",
+        "page": 64,
+        "start": 2573,
+        "end": 2725,
+        "text": "Classified information is information that has been determined to require protection against unauthorized disclosure in the interest of national defense.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 47,
+        "start": 51,
+        "end": 183,
+        "text": "Classified Information has been determined to require protection against unauthorized disclosure in the interest of national defense.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q121": [
+      {
+        "doc": "B5-TEXT",
+        "page": 69,
+        "start": 17,
+        "end": 147,
+        "text": "The Top-Secret classification is given to national security information or material that requires the highest degree of protection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 48,
+        "start": 59,
+        "end": 213,
+        "text": "Classification levels of information is based upon the amount of damage it could reasonably cause to national security if released to unauthorized persons.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q122": [
+      {
+        "doc": "B5-TEXT",
+        "page": 69,
+        "start": 260,
+        "end": 412,
+        "text": "Information labeled Secret requires a substantial degree of protection. Disclosure of Secret information could cause serious damage to national security.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 48,
+        "start": 59,
+        "end": 213,
+        "text": "Classification levels of information is based upon the amount of damage it could reasonably cause to national security if released to unauthorized persons.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q123": [
+      {
+        "doc": "B5-TEXT",
+        "page": 69,
+        "start": 433,
+        "end": 622,
+        "text": "Confidential classification is given to information that requires less protection than Secret or Top Secret.\nDisclosure of this information could cause some damage to our national security.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 48,
+        "start": 59,
+        "end": 213,
+        "text": "Classification levels of information is based upon the amount of damage it could reasonably cause to national security if released to unauthorized persons.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q124": [
+      {
+        "doc": "B5-TEXT",
+        "page": 69,
+        "start": 911,
+        "end": 1027,
+        "text": "The General Services Administration (GSA) establishes and publishes standards and specifications for storage devices.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 67,
+        "start": 124,
+        "end": 193,
+        "text": "Storing COMSEC in General Services Administration (GSA) approved safe.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q125": [
+      {
+        "doc": "B5-TEXT",
+        "page": 71,
+        "start": 76,
+        "end": 271,
+        "text": "The purpose of Operations Security (OPSEC) is to reduce the vulnerability of Air Force missions by eliminating or reducing successful adversary collection and exploitation of critical information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 52,
+        "start": 27,
+        "end": 152,
+        "text": "Purpose of OPSEC is to reduce mission vulnerabilities by eliminating or reducing adversary collection of critical information.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q126": [
+      {
+        "doc": "B5-TEXT",
+        "page": 72,
+        "start": 394,
+        "end": 547,
+        "text": "Critical information is a fact about friendly intentions, capabilities, and activities vitally needed by adversaries for them to plan and act effectively…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 56,
+        "start": 51,
+        "end": 192,
+        "text": "Fact about friendly intentions, capabilities, and activities needed by adversaries to plan and act effectively against mission accomplishment.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q127": [
+      {
+        "doc": "B5-TEXT",
+        "page": 72,
+        "start": 1236,
+        "end": 1398,
+        "text": "An indicator is a friendly detectable action and open-source information that can be interpreted or pieced together by an adversary to derive critical information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 56,
+        "start": 209,
+        "end": 307,
+        "text": "Open-source information that can be pieced together by an adversary to derive critical information.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q128": [
+      {
+        "doc": "B5-TEXT",
+        "page": 72,
+        "start": 2156,
+        "end": 2271,
+        "text": "One of the easiest ways for our adversaries to gather information about military operations is through social media.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 57,
+        "start": 43,
+        "end": 158,
+        "text": "One of the easiest ways for our adversaries to gather information about military operations is through social media.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q129": [
+      {
+        "doc": "B5-TEXT",
+        "page": 73,
+        "start": 2486,
+        "end": 2648,
+        "text": "…measures and controls taken to deny unauthorized persons information derived from information systems of the United States Government related to national security…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 59,
+        "start": 25,
+        "end": 209,
+        "text": "COMSEC is the employment of measures and controls to deny unauthorized persons information derived from information systems of the United States Government related to national security…",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q131": [
+      {
+        "doc": "B5-TEXT",
+        "page": 74,
+        "start": 895,
+        "end": 999,
+        "text": "Decryption is the restoration of encrypted data to its original plain text or other readily usable state.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 62,
+        "start": 51,
+        "end": 123,
+        "text": "Decryption: Restoration of encrypted data to its original readable state.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q132": [
+      {
+        "doc": "B5-TEXT",
+        "page": 74,
+        "start": 1085,
+        "end": 1212,
+        "text": "Cryptanalysis is the science of trying to break a coding system so that the information can be revealed to an unauthorized user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 63,
+        "start": 51,
+        "end": 167,
+        "text": "Cryptanalysis: Science of trying to break a coding system so the information can be revealed to an unauthorized user.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q133": [
+      {
+        "doc": "B5-TEXT",
+        "page": 74,
+        "start": 1422,
+        "end": 1512,
+        "text": "Cryptosecurity is the protection that results from the proper use of cryptographic systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 64,
+        "start": 66,
+        "end": 122,
+        "text": "Protection that results from proper use of cryptographic.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q134": [
+      {
+        "doc": "B5-TEXT",
+        "page": 75,
+        "start": 934,
+        "end": 1038,
+        "text": "TRANSEC protects information by making us choose the right (secured) system for our communications needs…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 65,
+        "start": 221,
+        "end": 310,
+        "text": "Vulnerabilities occur when we fail to use the proper system for intentional transmissions.",
+        "cleaned": true
+      }
+    ],
+    "B5-U7-Q135": [
+      {
+        "doc": "B5-TEXT",
+        "page": 75,
+        "start": 2006,
+        "end": 2215,
+        "text": "In COMSEC, physical security takes on additional threats that must be addressed. These issues include improper destruction of waste, improper handling, and unauthorized viewing or possession of COMSEC material.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 66,
+        "start": 128,
+        "end": 172,
+        "text": "Unauthorized viewing or possession of COMSEC.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 3,
+        "start": 1815,
+        "end": 1897,
+        "text": "Information Disclosure: Providing information to someone not authorized to have it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 6,
+        "start": 295,
+        "end": 379,
+        "text": "Information Disclosure: Providing information to someone not authorized to access it.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q075": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 923,
+        "end": 1093,
+        "text": "A vulnerability is a flaw or weakness in a system’s design, implementation, or operation and management which could be exploited to violate the system’s security policies.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 10,
+        "start": 59,
+        "end": 205,
+        "text": "Flaw or weakness in a system’s design, implementation, or operation and management that could be exploited to violate the system’s security policy.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 1349,
+        "end": 1510,
+        "text": "An attack to a network is an intentional act by which an intelligent threat actor attempts to evade security services and violate the security policy of a system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 11,
+        "start": 61,
+        "end": 187,
+        "text": "Intentional act by which an intelligent threat attempts to evade security services and violate the security policy of a system.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q077": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 1626,
+        "end": 1742,
+        "text": "Among destructive types of break-ins and attacks, there are two major categories: data diddling and data destruction.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 20,
+        "start": 83,
+        "end": 117,
+        "text": "Attacker changes entries in record.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q078": [
+      {
+        "doc": "B5-TEXT",
+        "page": 6,
+        "start": 2490,
+        "end": 2562,
+        "text": "Social engineering is a non-technical or low-technology confidence trick…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 22,
+        "start": 64,
+        "end": 148,
+        "text": "A non-technical or low technology confidence trick often involving trickery or fraud.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q080": [
+      {
+        "doc": "B5-TEXT",
+        "page": 11,
+        "start": 2054,
+        "end": 2126,
+        "text": "Adware is software that automatically loads advertisements on the screen…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 41,
+        "start": 194,
+        "end": 245,
+        "text": "Software that automatically loads ads on the screen.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q082": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 29,
+        "end": 123,
+        "text": "An inside attack is initiated by an insider, which is an entity inside of a security perimeter.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 8,
+        "start": 76,
+        "end": 125,
+        "text": "Initiated by entity inside the security perimeter.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q083": [
+      {
+        "doc": "B5-TEXT",
+        "page": 14,
+        "start": 76,
+        "end": 236,
+        "text": "A supply chain consists of multiple entities, such as governments, corporations, or small businesses, coordinating to get a product or products to a destination.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 54,
+        "start": 59,
+        "end": 168,
+        "text": "Entities, such as governments, corporations or small businesses coordinating to get products to a destination.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q084": [
+      {
+        "doc": "B5-TEXT",
+        "page": 15,
+        "start": 23,
+        "end": 156,
+        "text": "Supply chain security refers to efforts to enhance the security of the supply chain, the transport and logistics system for the cargo.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 59,
+        "start": 67,
+        "end": 138,
+        "text": "Efforts taken to enhance supply chain, transport and logistics security.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q085": [
+      {
+        "doc": "B5-TEXT",
+        "page": 15,
+        "start": 861,
+        "end": 969,
+        "text": "…cloud computing often relies on a third party to handle your data, which could include sensitive information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 60,
+        "start": 287,
+        "end": 390,
+        "text": "Ensuring the third party is securing data is an important prerequisite when considering cloud computing.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q086": [
+      {
+        "doc": "B5-TEXT",
+        "page": 7,
+        "start": 434,
+        "end": 621,
+        "text": "Phishing techniques attempt to acquire sensitive data, such as bank account numbers, passwords, email accounts, etc., through fraudulent solicitation via email, text messages, or websites.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 24,
+        "start": 125,
+        "end": 178,
+        "text": "Fraudulent solicitations via email, text, or websites.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q087": [
+      {
+        "doc": "B5-TEXT",
+        "page": 9,
+        "start": 405,
+        "end": 549,
+        "text": "The primary purpose of a virus is to reproduce itself as often as possible and thereby disrupt the operation of the infected computer or program.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 33,
+        "start": 43,
+        "end": 161,
+        "text": "Computer Viruses\n• Written to do harm.\n• Can be classified into many categories based on how they propagate and behave.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Computer Viruses"
+          },
+          {
+            "ul": [
+              {
+                "t": "Written to do harm."
+              },
+              {
+                "t": "Can be classified into many categories based on how they propagate and behave."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-X-U1-Q088": [
+      {
+        "doc": "B5-TEXT",
+        "page": 5,
+        "start": 1465,
+        "end": 1601,
+        "text": "With administrator rights, a person has full access to all the hardware, software, and firmware operations that control cyber operations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 19,
+        "start": 151,
+        "end": 230,
+        "text": "Two main categories of severity.\nNormal user access.\nAdministrator access.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U1-Q089": [
+      {
+        "doc": "B5-TEXT",
+        "page": 4,
+        "start": 2078,
+        "end": 2196,
+        "text": "The intent is to send more requests to a machine than it can handle, disrupting or even totally blocking user services.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L1",
+        "page": 15,
+        "start": 69,
+        "end": 120,
+        "text": "Sends more requests to a machine than it can handle.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q068": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 1802,
+        "end": 1958,
+        "text": "After verifying the account information, the user is granted access to the network. The user can then perform tasks that they have been permitted to perform.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 21,
+        "start": 253,
+        "end": 320,
+        "text": "Authorization\n• Verification process granting access to the network.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Authorization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Verification process granting access to the network."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-X-U2-Q069": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 1477,
+        "end": 1535,
+        "text": "Application security is ensuring the integrity of software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 27,
+        "start": 47,
+        "end": 81,
+        "text": "Ensuring the integrity of software.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q070": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 1443,
+        "end": 1554,
+        "text": "Intrusion prevention systems (IPS) monitor hosts or networks for suspicious activity and take corrective action.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 42,
+        "start": 230,
+        "end": 309,
+        "text": "Monitors hosts or networks for suspicious activity and takes corrective actions.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q071": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 1657,
+        "end": 1731,
+        "text": "Hardware encryption is done using chips physically installed in the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 51,
+        "start": 95,
+        "end": 164,
+        "text": "Applies very complex encryption more quickly than software encryption.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q072": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 2051,
+        "end": 2201,
+        "text": "Trusted Platform Module (TPM)\nWhen using FDE, a TPM stores cryptographic keys used to encrypt the data. On Windows-based OS’s, BitLocker utilizes TPM.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 52,
+        "start": 150,
+        "end": 248,
+        "text": "Trusted Platform Module (TPM).\nStores cryptographic keys used to encrypt the data.\nBitLocker.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q073": [
+      {
+        "doc": "B5-TEXT",
+        "page": 23,
+        "start": 2236,
+        "end": 2362,
+        "text": "Cryptographic processors can also be stored on a separate card that can be installed on a system.\nThe HSM is an add-on device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 53,
+        "start": 102,
+        "end": 201,
+        "text": "Hardware Security Module (HSM)\nStores crypto processors on a separate card installed on a system.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 22,
+        "start": 2078,
+        "end": 2163,
+        "text": "Host-based intrusion prevention systems actively protect the host by stopping attacks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 43,
+        "start": 57,
+        "end": 136,
+        "text": "IDSs and IPSs can be either host-based (HIDS/HIPS) or network-based (NIDS/NIPS).",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 16,
+        "start": 1787,
+        "end": 1904,
+        "text": "NAC agents can be permanent, thereby continuously monitoring the system it’s installed on, or they can be dissolvable.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 8,
+        "start": 72,
+        "end": 156,
+        "text": "Permanent Agents.\nPermanent, continuously monitoring the system it’s installed on.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q077": [
+      {
+        "doc": "B5-TEXT",
+        "page": 17,
+        "start": 1091,
+        "end": 1211,
+        "text": "Something you are-based on a user’s physical characteristic, such as fingerprints, voice, retina, or facial recognition.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 11,
+        "start": 57,
+        "end": 109,
+        "text": "Something You Are\n• Fingerprints\n• Voice Recognition",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Something You Are"
+          },
+          {
+            "ul": [
+              {
+                "t": "Fingerprints"
+              },
+              {
+                "t": "Voice Recognition"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-X-U2-Q078": [
+      {
+        "doc": "B5-TEXT",
+        "page": 19,
+        "start": 1756,
+        "end": 1884,
+        "text": "The development process of an application is outlined in a software development life cycle(SDLC).\nSDLCs are divided into phases.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 28,
+        "start": 24,
+        "end": 142,
+        "text": "Software Development Life Cycle (SDLC) Phases\n1. Requirements Gathering and Analysis: Before developing an application…",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q079": [
+      {
+        "doc": "B5-TEXT",
+        "page": 24,
+        "start": 158,
+        "end": 263,
+        "text": "A network-based intrusion detection system (NIDS) is required for monitoring activity on multiple systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 54,
+        "start": 104,
+        "end": 167,
+        "text": "Software or hardware that monitors activity on multiple systems.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U2-Q080": [
+      {
+        "doc": "B5-TEXT",
+        "page": 18,
+        "start": 1101,
+        "end": 1215,
+        "text": "Systems that provide centralization of authentication, authorization, and accounting are known as “Triple A” (AAA).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 20,
+        "start": 77,
+        "end": 150,
+        "text": "System of centralization of authentication, authorization, and accounting.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L2",
+        "page": 23,
+        "start": 207,
+        "end": 341,
+        "text": "Diameter\nNewer AAA protocol that gives a more reliable and secure communication service through Transmission Control Protocol (TCP).",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U3-Q024": [
+      {
+        "doc": "B5-TEXT",
+        "page": 29,
+        "start": 952,
+        "end": 1179,
+        "text": "Directory service (not just a directory) that stores information about all network resources such as servers, printers, individual user accounts, groups of user accounts, security policies, and other information across a domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 21,
+        "start": 78,
+        "end": 171,
+        "text": "Directory service (not just a directory) which stores information about all network resources.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U3-Q025": [
+      {
+        "doc": "B5-TEXT",
+        "page": 28,
+        "start": 103,
+        "end": 208,
+        "text": "…implementing permissions on the files and folders. This is known as building an access control list (ACL).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 18,
+        "start": 91,
+        "end": 136,
+        "text": "…implementing permissions on files and folders.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U3-Q026": [
+      {
+        "doc": "B5-TEXT",
+        "page": 30,
+        "start": 759,
+        "end": 871,
+        "text": "…a software-based firewall is a piece of software that is installed on a single system to protect that one system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 23,
+        "start": 43,
+        "end": 103,
+        "text": "Piece of software installed on a single system to protect it.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U3-Q027": [
+      {
+        "doc": "B5-TEXT",
+        "page": 30,
+        "start": 1238,
+        "end": 1423,
+        "text": "Most host-based firewalls can be configured to show a message if someone tries to connect to your system or if a program on your system tries to send data out on the network or Internet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L3",
+        "page": 24,
+        "start": 85,
+        "end": 224,
+        "text": "Shows a message if someone tries to connect to your system or if a program on your system tries to send data out on the network or Internet.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U4-Q015": [
+      {
+        "doc": "B5-TEXT",
+        "page": 33,
+        "start": 429,
+        "end": 553,
+        "text": "Firewalls allow a network administrator to divide a network into different network segments, or zones for overall protection.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 5,
+        "start": 142,
+        "end": 212,
+        "text": "Admins can divide networks into segments known as zones for protection.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U4-Q016": [
+      {
+        "doc": "B5-TEXT",
+        "page": 33,
+        "start": 1354,
+        "end": 1428,
+        "text": "The public zone is any network not controlled by the network administrator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L4",
+        "page": 8,
+        "start": 59,
+        "end": 98,
+        "text": "Any network not controlled by the admin.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U5-Q042": [
+      {
+        "doc": "B5-TEXT",
+        "page": 41,
+        "start": 1653,
+        "end": 1859,
+        "text": "Coordinate with the victim system’s owning CFP, network operations and security center (NOSC) and mission control center MCCC (as appropriate) to determine the Mission Assurance Category level of the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 27,
+        "start": 364,
+        "end": 491,
+        "text": "Coordinate with the victim system’s owning support agencies (CFP, NOSC, and MCCC) to determine Mission Assurance category level.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U5-Q043": [
+      {
+        "doc": "B5-TEXT",
+        "page": 37,
+        "start": 2287,
+        "end": 2418,
+        "text": "An event is any observable occurrence in a system and/or network. Events sometimes provide indication that an incident is occurring.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 14,
+        "start": 54,
+        "end": 99,
+        "text": "Any observable occurrence in a system/network.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U5-Q044": [
+      {
+        "doc": "B5-TEXT",
+        "page": 37,
+        "start": 2431,
+        "end": 2582,
+        "text": "An incident is an assessed occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 14,
+        "start": 176,
+        "end": 309,
+        "text": "Assessed occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U5-Q045": [
+      {
+        "doc": "B5-TEXT",
+        "page": 39,
+        "start": 1663,
+        "end": 1699,
+        "text": "1. Detection and Reporting of Events.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 19,
+        "start": 51,
+        "end": 85,
+        "text": "1. Detection & Reporting of Events.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U5-Q046": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 1735,
+        "end": 1839,
+        "text": "The plan should define the different types of security incidents that can occur within your organization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 10,
+        "start": 77,
+        "end": 140,
+        "text": "Define the different types of security incidents that can occur.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U5-Q048": [
+      {
+        "doc": "B5-TEXT",
+        "page": 36,
+        "start": 2219,
+        "end": 2314,
+        "text": "The plan should identify when and how users are supposed to report potential security incidents.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L5",
+        "page": 11,
+        "start": 98,
+        "end": 171,
+        "text": "ID how and when users are supposed to report potential security incidents.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U6-Q044": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 1574,
+        "end": 1752,
+        "text": "Redundant Array of Independent Disks (RAID) is a way to manage disk redundancy so that you can create one logical drive from two or more physical drives in a safer and faster way.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 33,
+        "start": 63,
+        "end": 177,
+        "text": "RAID is a way to manage your disk drives so that you can create one logical drive from two or more physical drives.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U6-Q045": [
+      {
+        "doc": "B5-TEXT",
+        "page": 43,
+        "start": 895,
+        "end": 998,
+        "text": "Cyber hygiene refers to the practices and steps that maintain system health and improve online security.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 6,
+        "start": 37,
+        "end": 122,
+        "text": "Practices, steps and routines that maintain system health and improve online security.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U6-Q046": [
+      {
+        "doc": "B5-TEXT",
+        "page": 44,
+        "start": 2651,
+        "end": 2837,
+        "text": "Again, personal password-management software is useful for handling the legwork of password creation and use. These secure wallets are encrypted and protected by a single master password.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 10,
+        "start": 248,
+        "end": 297,
+        "text": "Usage of password management software is possible.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U6-Q047": [
+      {
+        "doc": "B5-TEXT",
+        "page": 52,
+        "start": 866,
+        "end": 912,
+        "text": "Daily backups are normally incremental backups.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 43,
+        "start": 266,
+        "end": 304,
+        "text": "Daily backups are normally incremental.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U6-Q048": [
+      {
+        "doc": "B5-TEXT",
+        "page": 50,
+        "start": 2317,
+        "end": 2415,
+        "text": "…all data that is saved to one drive is reflected on the other giving the system a built in back up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 36,
+        "start": 66,
+        "end": 164,
+        "text": "…all data that is saved to one drive is reflected on the other giving the system a built in back up.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U6-Q049": [
+      {
+        "doc": "B5-TEXT",
+        "page": 44,
+        "start": 287,
+        "end": 417,
+        "text": "For antivirus software to be effective, updated virus definitions should be regularly pushed out to users to protect their systems.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L6",
+        "page": 8,
+        "start": 85,
+        "end": 177,
+        "text": "Standardized antivirus software should be installed across the network and regularly updated.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q074": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 2692,
+        "end": 2779,
+        "text": "Steganography is a method of hiding information, such as a text file, in a graphic file.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 10,
+        "start": 188,
+        "end": 225,
+        "text": "Conceals data inside of graphic files.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q075": [
+      {
+        "doc": "B5-TEXT",
+        "page": 56,
+        "start": 585,
+        "end": 725,
+        "text": "…to ensure that when data is sent from a source to a destination, the information received at the destination has not been altered in transit.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 11,
+        "start": 51,
+        "end": 107,
+        "text": "Ensures transmitted data has not been altered in transit.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q076": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 839,
+        "end": 974,
+        "text": "Clustering allows you to have multiple servers acting as one unit so that if one server fails, the other server takes over the workload.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 18,
+        "start": 62,
+        "end": 152,
+        "text": "Having multiple servers act as one unit so if one fails, the other takes over the workload.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q077": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 363,
+        "end": 502,
+        "text": "You can implement data redundancy solutions to ensure that if one of the hard drives fails, the other drives have a copy of the information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 17,
+        "start": 199,
+        "end": 252,
+        "text": "If one drive fails, other drives provide missing data.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q078": [
+      {
+        "doc": "B5-TEXT",
+        "page": 57,
+        "start": 987,
+        "end": 1084,
+        "text": "Keeping a system up to date by applying service packs and security hot fixes is known as patching.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 18,
+        "start": 230,
+        "end": 322,
+        "text": "Keeping a system or service up to date to help reduce vulnerabilities and chances of attacks.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q079": [
+      {
+        "doc": "B5-TEXT",
+        "page": 55,
+        "start": 573,
+        "end": 730,
+        "text": "Access Control/Permissions\nMost network administrators secure information on the organization’s network by implementing permissions on the files and folders.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 9,
+        "start": 259,
+        "end": 353,
+        "text": "Data is kept secure by limiting access via file permissions using an Access Control List (ACL).",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q080": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 355,
+        "end": 450,
+        "text": "Secure Area Access Controls is another way to protect computer systems from unauthorized access…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 22,
+        "start": 114,
+        "end": 179,
+        "text": "Locking routers and switches in centralized communication closets.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q081": [
+      {
+        "doc": "B5-TEXT",
+        "page": 58,
+        "start": 1533,
+        "end": 1643,
+        "text": "FW&A results from any intentional deception designed to unlawfully deprive the Air Force of something of value…",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 24,
+        "start": 57,
+        "end": 181,
+        "text": "Intentional deception to unlawfully deprive USAF of something of value, or for an individual to secure an unentitled benefit.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q082": [
+      {
+        "doc": "B5-TEXT",
+        "page": 59,
+        "start": 2694,
+        "end": 2922,
+        "text": "…is a wire line or fiber-optics telecommunication system that includes adequate safeguards and/or countermeasures (e.g., acoustical, electromagnetic, and physical) to permit its use for the transmission of unencrypted information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 30,
+        "start": 90,
+        "end": 252,
+        "text": "Wire line or fiber-optic telecommunication system that includes adequate safeguards and/or countermeasures that permit the transmission of unencrypted information.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q083": [
+      {
+        "doc": "B5-TEXT",
+        "page": 60,
+        "start": 1224,
+        "end": 1463,
+        "text": "…represents the meticulous separation and partitioning in cryptographic systems of signals that contain sensitive or classified plain-text information (red signals) from those that carry encrypted information, or cipher-text (black signals).",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 33,
+        "start": 76,
+        "end": 247,
+        "text": "Copper cabling engineering principle for meticulously separating cryptographic system signals containing sensitive/classified plain-text information from encrypted signals.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q084": [
+      {
+        "doc": "B5-TEXT",
+        "page": 75,
+        "start": 2006,
+        "end": 2215,
+        "text": "In COMSEC, physical security takes on additional threats that must be addressed. These issues include improper destruction of waste, improper handling, and unauthorized viewing or possession of COMSEC material.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 66,
+        "start": 128,
+        "end": 172,
+        "text": "Unauthorized viewing or possession of COMSEC.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q085": [
+      {
+        "doc": "B5-TEXT",
+        "page": 61,
+        "start": 1123,
+        "end": 1259,
+        "text": "Since 1967, the Freedom of Information Act (FOIA) has provided the public the right to request access to records from any federal agency.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 39,
+        "start": 25,
+        "end": 128,
+        "text": "• Freedom of Information Act (FOIA).\n• Provides public the right to request records from federal agencies.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Freedom of Information Act (FOIA)."
+              },
+              {
+                "t": "Provides public the right to request records from federal agencies."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B5-X-U7-Q086": [
+      {
+        "doc": "B5-TEXT",
+        "page": 62,
+        "start": 2478,
+        "end": 2652,
+        "text": "CUI is government created or owned information that requires safeguarding or dissemination controls consistent with applicable laws, regulations, and government wide policies.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 40,
+        "start": 63,
+        "end": 187,
+        "text": "Certain types of unclassified information require access and distribution controls and protective measures to keep it secure.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q087": [
+      {
+        "doc": "B5-TEXT",
+        "page": 64,
+        "start": 794,
+        "end": 921,
+        "text": "The Privacy Act of 1974 prescribes the management, access, handling, and denial of access to records within a system of records.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 44,
+        "start": 130,
+        "end": 212,
+        "text": "…prescribe management of personal information stored within official record systems…",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q088": [
+      {
+        "doc": "B5-TEXT",
+        "page": 69,
+        "start": 260,
+        "end": 412,
+        "text": "Information labeled Secret requires a substantial degree of protection. Disclosure of Secret information could cause serious damage to national security.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 48,
+        "start": 59,
+        "end": 213,
+        "text": "Classification levels of information is based upon the amount of damage it could reasonably cause to national security if released to unauthorized persons.",
+        "cleaned": true
+      }
+    ],
+    "B5-X-U7-Q091": [
+      {
+        "doc": "B5-TEXT",
+        "page": 74,
+        "start": 1085,
+        "end": 1212,
+        "text": "Cryptanalysis is the science of trying to break a coding system so that the information can be revealed to an unauthorized user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B5-L7",
+        "page": 63,
+        "start": 51,
+        "end": 167,
+        "text": "Cryptanalysis: Science of trying to break a coding system so the information can be revealed to an unauthorized user.",
+        "cleaned": true
+      }
+    ]
+  }
+}

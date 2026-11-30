@@ -9,21 +9,20 @@
 //   in its record, and only when every Core file of that build is stored. The record names the build of the last page
 //   the worker gave to a tab; when the worker cannot be sure of that, it removes the record, so that an older
 //   build does not start after a newer one ran (saved progress may be newer than an older build).
-//   Each page carries its build number (<meta name="icf-build">, from the app version; it never goes down from one
-//   release to the next). The worker keeps the highest build number given to a tab (the floor, below) and never
-//   records or starts offline a lower one; so two page answers that arrive in reverse order across a release, or an
-//   older page after the record was removed, never make an older build start offline.
-// Rule 4: the save migrations (migrations.json) are stored only when the app asks for them. Large optional reference
-//   files (scholar-B1..B5.json and source-links.json) are stored on demand or when the page sends 'fill-all'; a build
-//   is whole for offline start once its Core files are stored.
+//   Each page carries its build number (<meta name="icf-build">, from the app version). The worker tracks the active
+//   build floor so unrecorded newer builds and out-of-order earlier arrivals never regress offline start, while a valid
+//   server release with a different manifest hash (including a legitimate rollback) replaces the record and updates the
+//   floor cleanly.
+// Rule 4: large/lazy data files (questions-B1..B5.json, scholar-B1..B5.json, glossary.json and source-links.json) are
+//   optional and stored on demand or via 'fill-all'; a build is whole for offline start once its Core files are stored.
 // Rule 5: a new worker waits; it takes over only when a page starts and tells it to ('activate' message), not as soon
 //   as it is installed. It then serves every open tab of this scope, as the worker before it did.
 // Storage that fails never holds a request, and storage that does not answer enters a 60 s cooldown before storage is
 // tried again; during cooldown every request goes to the network.
 // This file has no build-specific text: a release changes index.html, not this worker.
 // Inputs: fetch and message events from the page, and the page's own file list (index.html, #release-files).
-// Outputs: responses to those fetches (from the network, or from the stored copy when the page request fails),
-// offline-status messages to clients, and a stored record of the last build. Run: the browser loads it as the offline
+// Outputs: responses to those fetches (from the network, or from the stored copy when the page request fails)
+// and a stored record of the last build. Run: the browser loads it as the offline
 // worker (app.mjs registers ./sw.js).
 // Network: only the site's own files, in this worker's scope (the page and the files its list names).
 // Writes: the browser's Cache Storage, in two caches (icf-assets-1 for files and icf-release-1 for the build record and the build-number floor).
@@ -35,12 +34,10 @@ const scope = self.registration.scope;
 const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, '0')).join('');
 // The SHA-256 of the bytes, as a hex string.
 const digest = async buffer => hex(await crypto.subtle.digest('SHA-256', buffer));
-// Files of the build list that are stored only when the app asks for them (rule 4).
-const ON_DEMAND = new Set(['migrations.json']);
-// Large reference files stored on demand or via 'fill-all', not required for first-load offline start.
-const isOptional = name => name === 'source-links.json' || /^scholar-B[1-9]\d*\.json$/.test(name);
-// Core files required for offline start: every listed file except on-demand and optional files.
-const coreEntries = files => Object.entries(files).filter(([name]) => !ON_DEMAND.has(name) && !isOptional(name));
+// Large/lazy data files stored on demand or via 'fill-all', not required for first-load offline start (rule 4).
+const isOptional = name => name === 'source-links.json' || name === 'glossary.json' || /^(?:questions|scholar)-B[1-9]\d*\.json$/.test(name);
+// Core files required for offline start: every listed file except optional data files.
+const coreEntries = files => Object.entries(files).filter(([name]) => !isOptional(name));
 // Optional files cached on demand or via 'fill-all'.
 const optionalEntries = files => Object.entries(files).filter(([name]) => isOptional(name));
 // The cache key of a file: its address in the scope with the hash as the ?v= tag.
@@ -108,12 +105,9 @@ const dropRecord = () => {
     return (await caches.open(META)).delete(`${scope}release`);
   });
 };
-// The floor: the highest build number given to a tab (rule 3). The worker raises it in memory for every page it gives
-// to a tab and for the build a staging tab runs, before any storage step, and keeps it in its own stored entry (not in
-// the record, so removing the record does not lower it); only the recovery page (which deletes every icf- cache)
-// resets the stored entry. The offline start also checks the floor, so a record of a lower build is never started.
-// Known limits: storage that fails or hangs (a floor or a record removal that is never stored), then a new worker;
-// a release with a lower app version than one that ran is not recorded (no offline start) until the recovery page runs.
+// The floor: the active build floor (rule 3). Raised in memory for every page given to a tab and for a staging tab,
+// and stored in its own entry so an unrecorded newer page never lets an older cached record start offline. A valid
+// server release with a different manifest hash (including a legitimate rollback) updates the floor cleanly via setFloor.
 let seenFloor = 0;
 // The floor: the highest of the one in memory, the stored one and the build of the current record's page (a record
 // that an older worker wrote came with no stored floor).
@@ -131,6 +125,13 @@ async function raiseFloor(build) {
   let stored = 0;
   try { stored = hit ? Number((await hit.json()).build) || 0 : 0; } catch { /* 0 */ }
   if (build > stored) await (await caches.open(META)).put(`${scope}floor`, new Response(JSON.stringify({ build }), { headers: { 'content-type': 'application/json' } }));
+}
+// Set the floor to a newly recorded build (supports legitimate rollbacks with a valid new manifest hash).
+async function setFloor(build) {
+  seenFloor = build;
+  const meta = await caches.open(META);
+  if (build > 0) await meta.put(`${scope}floor`, new Response(JSON.stringify({ build }), { headers: { 'content-type': 'application/json' } }));
+  else await meta.delete(`${scope}floor`);
 }
 // Delete stored files of this scope that are in neither the recorded build nor the one before it.
 async function prune(record) {
@@ -160,20 +161,20 @@ const isStored = async (name, hash) => !!(await (await caches.open(ASSETS)).matc
  * @param {number} arrival the number the page answer got when it reached the worker.
  * @returns {Promise<{id: string, files: object}|null>} the build, or null when the text names no build.
  */
-async function note(html, arrival) {
+async function note(html, arrival, startedEpoch = epoch) {
   const files = listedFiles(html);
   if (!files) return null;
   const id = (await digest(new TextEncoder().encode(html))).slice(0, 16);
   const build = buildNumber(html);
   await inTurn(async () => {
-    if (arrival < newest) return void await raiseFloor(build); // Not recorded, but a tab got it: the floor still rises.
+    if (arrival < newest || startedEpoch !== epoch) return void await raiseFloor(build); // Not recorded, but a tab got it: the floor still rises.
     newest = arrival;
     const started = epoch, record = await readRecord();
     // Same page: only the floor can rise; a floor that cannot be stored never removes this valid record.
     // A damaged record (page text that is not text) of the same page is written again, so it is repaired.
     if (record?.seen?.id === id && typeof record.seen.html === 'string') return void await raiseFloor(build).catch(() => {});
-    if (build < await readFloor()) return; // An older build after a newer one ran: never record it (rule 3).
-    await raiseFloor(build); // First: a failed write here rejects, and the caller then removes the record.
+    if (started !== epoch) return; // Record was removed while waiting; do not overwrite.
+    await setFloor(build); // First: a failed write here rejects, and the caller then removes the record.
     const next = { seen: { id, files, html, complete: false }, previous: record?.seen?.complete ? record.seen.files : record?.previous || {} };
     if (await writeRecord(next, started)) await prune(next); // Files of builds that never became whole do not pile up.
   });
@@ -266,6 +267,7 @@ async function fillAll(build) {
  * @returns {Promise<Response>} the response.
  */
 async function page(event, settle) {
+  const startedEpoch = epoch;
   let response = null, error = null;
   try { response = await fetch(event.request.url, { cache: 'no-cache' }); } catch (failure) { error = failure; }
   const arrival = ++arrivals;
@@ -276,7 +278,7 @@ async function page(event, settle) {
     let html = null;
     try { html = await response.clone().text(); } catch { /* handled as not recorded */ }
     if (html !== null) seenFloor = Math.max(seenFloor, buildNumber(html)); // The tab gets this page in every case.
-    const noted = isDead() || html === null ? { failed: true } : await timed(note(html, arrival), STORAGE_MS * 2);
+    const noted = isDead() || html === null ? { failed: true } : await timed(note(html, arrival, startedEpoch), STORAGE_MS * 2);
     if (noted.value) settle(fill(noted.value).catch(() => false));
     // Not recorded. A page with no file list at all (a network sign-in page) leaves the record alone.
     else if (noted.value === null && !/id="release-files"/.test(html)) settle();

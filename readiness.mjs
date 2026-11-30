@@ -25,34 +25,39 @@ export const FALLBACK_UNITS = 2;
 const share = (correct, asked) => asked ? correct / asked : null;
 
 /**
- * The facts of one block for one player. Every number is about the block's Standard questions: Hard and Exam
- * questions have their own screens, and a question that left the bank is not counted.
+ * The facts of one block for one player. Seen/total count the block's Standard questions; first-try accuracy and
+ * weak-unit classification include Practice Exam attempts and Exam-tier questions for the block's units, while Hard
+ * questions and withdrawn questions stay out.
  * @param {object} input The saved stats ({questions}), the bank ({questions, blocks}), examHistory (oldest first) and block (the block's id).
- * @returns {object} block, seen and total (Standard questions answered at least once, and all of them), correct and asked (first answers in study, exam answers left out), units (each with seen, total, correct, asked and state 'new' | 'weak' | 'ok'), targets (the units to study: weakest first, then new ones), fallback (true when no unit is weak or new and the lowest stand in), exam (the newest one: correct, size, pass; or null), history (false when the player has no Standard answer and no exam in this block) and started (true when the player answered any question of the block, Hard included).
+ * @returns {object} block, seen and total (Standard questions answered at least once, and all of them), correct and asked (first answers across Standard and Exam questions), units (each with seen, total, correct, asked and state 'new' | 'weak' | 'ok'), targets (the units to study: weakest first, then new ones), fallback (true when no unit is weak or new and the lowest stand in), exam (the newest one: correct, size, pass; or null), history (false when the player has no Standard/Exam answer and no exam in this block) and started (true when the player answered any question of the block, Hard included).
  */
 export function readiness({stats, bank, examHistory, block}) {
-  const info = bank.blocks.find(b => b.id === block), standard = questionsForMode(bank.questions, 'Unassisted').filter(q => q.block === block);
-  // tally: of these questions, how many were answered, and the first answers in study (right, and all).
+  const info = bank.blocks.find(b => b.id === block);
+  const standard = questionsForMode(bank.questions, 'Unassisted').filter(q => q.block === block);
+  const examItems = bank.questions.filter(q => q.block === block && q.studyMode === 'Exam');
+  // tally: of these questions, how many were answered, and all first answers (study + Practice Exam).
   const tally = questions => questions.reduce((sum, q) => {
     const record = stats.questions[q.id];
     if (!record?.asked) return sum;
-    return {seen: sum.seen + 1, correct: sum.correct + record.correct - (record.examCorrect || 0), asked: sum.asked + record.asked - (record.examAsked || 0)};
+    return {seen: sum.seen + 1, correct: sum.correct + record.correct, asked: sum.asked + record.asked};
   }, {seen: 0, correct: 0, asked: 0});
   const units = info.units.map(unit => {
-    const mine = standard.filter(q => q.units.includes(unit.id)), {seen, correct, asked} = tally(mine);
-    const state = !seen ? 'new' : asked >= MIN_ASKED && correct / asked < EXAM.passRatio ? 'weak' : 'ok';
-    return {id: unit.id, title: unit.title, seen, total: mine.length, correct, asked, state};
+    const mine = standard.filter(q => q.units.includes(unit.id)), mineExam = examItems.filter(q => q.units.includes(unit.id));
+    const std = tally(mine), ex = tally(mineExam), correct = std.correct + ex.correct, asked = std.asked + ex.asked;
+    const state = !asked ? 'new' : (asked >= MIN_ASKED && correct / asked < EXAM.passRatio) || (asked > 0 && correct === 0) ? 'weak' : 'ok';
+    return {id: unit.id, title: unit.title, seen: std.seen, total: mine.length, correct, asked, state};
   });
   // byAccuracy: lowest first-try accuracy first, then by unit number.
   const byAccuracy = (a, b) => share(a.correct, a.asked) - share(b.correct, b.asked) || a.id - b.id;
   const weak = units.filter(u => u.state === 'weak').sort(byAccuracy), fresh = units.filter(u => u.state === 'new' && u.total);
   const fallback = !weak.length && !fresh.length;
   const targets = fallback ? units.filter(u => u.asked).sort(byAccuracy).slice(0, FALLBACK_UNITS) : [...weak, ...fresh];
-  const exams = examHistory.filter(h => h.block === block), last = exams.at(-1), all = tally(standard);
+  const exams = examHistory.filter(h => h.block === block), last = exams.at(-1), stdAll = tally(standard), exAll = tally(examItems);
+  const all = {seen: stdAll.seen, correct: stdAll.correct + exAll.correct, asked: stdAll.asked + exAll.asked};
   // started: any question of the block answered, Hard included (a Hard-only player has taken a quiz, but has no Standard facts).
   const started = bank.questions.some(q => q.block === block && stats.questions[q.id]?.asked);
   return {block, ...all, total: standard.length, units, targets, fallback,
-    exam: last ? {correct: last.correct, size: last.size, pass: last.pass} : null, history: all.seen > 0 || exams.length > 0, started};
+    exam: last ? {correct: last.correct, size: last.size, pass: last.pass} : null, history: all.seen > 0 || all.asked > 0 || exams.length > 0, started};
 }
 
 // The tone of a figure for each score class of scoreTone (the tones the app's cards and tags use).

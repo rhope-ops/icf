@@ -153,6 +153,8 @@ function sampleByCells(pool, random = Math.random, size = EXAM.size) {
 // forms. Every exam has a random question order and random answer order. Exams without a form (the Standard draw, and
 // every exam made before forms existed) do not count toward the cycle.
 export const formsFor = (bank, block) => bank?.examForms?.[String(block)] || null;
+// Form order for a block: from loaded examForms, else the compact catalog's examFormOrder.
+const formOrderFor = (bank, block) => formsFor(bank, block)?.order || bank?.blocks?.find(b => b.id === Number(block))?.examFormOrder || null;
 // Cycle state (icf:examCycle, schema 1): per block { cycle, taken: [form names this cycle], counted: [exam ids] }.
 // counted keeps a submitted exam from counting twice (results are finalized again on every load).
 export const CYCLE_SCHEMA = 1;
@@ -187,18 +189,20 @@ export function countExam(cycles, exam, forms) {
  * unreadable state is rebuilt from exam history, which records each form exam, so no taken form is lost.
  * @param {*} raw the saved record.
  * @param {object[]} history the exam history rows.
- * @param {object} bank the question bank with its exam forms.
+ * @param {object} bank the question bank with its exam forms or catalog examFormOrder.
  * @returns {object} a valid cycle record.
  */
 export function restoreCycles(raw, history, bank) {
   const valid = raw && raw.schema === CYCLE_SCHEMA && raw.blocks && typeof raw.blocks === 'object' && !Array.isArray(raw.blocks) &&
-    Object.entries(raw.blocks).every(([key, st]) => { const f = formsFor(bank, key);
-      return f && st && Number.isInteger(st.cycle) && st.cycle >= 1 && Array.isArray(st.taken) && new Set(st.taken).size === st.taken.length &&
-        st.taken.length < f.order.length && st.taken.every(n => f.order.includes(n)) && Array.isArray(st.counted) && st.counted.length <= COUNTED_MAX &&
+    Object.entries(raw.blocks).every(([key, st]) => { const order = formOrderFor(bank, key);
+      return order && st && Number.isInteger(st.cycle) && st.cycle >= 1 && Array.isArray(st.taken) && new Set(st.taken).size === st.taken.length &&
+        st.taken.length < order.length && st.taken.every(n => order.includes(n)) && Array.isArray(st.counted) && st.counted.length <= COUNTED_MAX &&
         st.counted.every(id => typeof id === 'string'); });
   if (valid) return { schema: CYCLE_SCHEMA, blocks: structuredClone(raw.blocks) };
   let cycles = { schema: CYCLE_SCHEMA, blocks: {} };
-  for (const h of [...history].filter(h => h.form).sort((a, b) => a.at - b.at))
-    cycles = countExam(cycles, { id: h.id, block: h.block, form: h.form, submitted: true }, formsFor(bank, h.block));
+  for (const h of [...history].filter(h => h.form).sort((a, b) => a.at - b.at)) {
+    const order = formOrderFor(bank, h.block);
+    cycles = countExam(cycles, { id: h.id, block: h.block, form: h.form, submitted: true }, order ? { order } : null);
+  }
   return cycles;
 }
