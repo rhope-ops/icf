@@ -40,7 +40,7 @@ export const poolSeg=(name,current,n=Infinity,empty='')=>{
 // Study hub: three tiles (Questions, Flash cards, Glossary; on phones Glossary takes the full second row), then the
 // Scholar entry and the Exam entry, each after an "Or" divider. Scholar is term study. scholar: the
 // block has Scholar content (a block without it shows no Scholar entry).
-const TILES=[['questions','Questions','Answer, score and retry.'],['cards','Flash cards','Terms and definitions.'],['glossary','Glossary','Course terms with their sources.']];
+const TILES=[['questions','Quiz','Answer, score and retry.'],['cards','Flash cards','Terms and definitions.'],['glossary','Glossary','Course terms with their sources.']];
 // The Mode screen. scholar: the block has Scholar.
 export function studyHubHtml({block, scholar = false}) {
   // One study-type tile (a button with its title and one line of help).
@@ -58,7 +58,7 @@ export const REPLACING_NOTE = '<p class="muted replacing-note">Starting replaces
 // Questions setup: help level, units, question pool (Random / Smart and size), Dynamic Flash Cards.
 // counts: {all: 'label', units: {unitId: n}}; pool: {kind, size, n, empty}.
 export function questionsSetupHtml({block, mode, units, counts, pool, dynamic, replacing = false}) {
-  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · Questions</p><h1>Questions</h1></div>
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · Quiz</p><h1>Quiz</h1></div>
     <fieldset class="modes mode-options"><legend class="sr-only">Help level</legend>${modeCards('mode',mode)}</fieldset>
     <section class="panel unit-panel"><div class="step-head"><span class="num">${LABEL.Group} ${block.id}</span><h2>${escape(block.title)}</h2></div><fieldset><legend class="sr-only">${LABEL.Sections}</legend>${unitChoices(block,units,'unit',counts)}</fieldset></section>
     <section class="panel pool-panel" aria-labelledby="pool-title"><div class="step-head"><span class="num">Pool</span><h2 id="pool-title">Questions</h2></div>${poolKindControl({kind:pool.kind})}<fieldset id="pool-size" class="pool-size"><legend class="sr-only">Number of questions</legend>${poolSeg('pool-size',pool.size,pool.n,pool.empty||'')}</fieldset></section>
