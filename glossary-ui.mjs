@@ -12,7 +12,7 @@ import { questionsForMode, shuffle } from './engine.mjs';
 import { examLive } from './exam.mjs';
 import { flagCard } from './flags.mjs';
 import { cardForQuestion, cardKey, manualHas } from './flashcards.mjs';
-import { keyTerms, popover, searchEntries } from './glossary.mjs';
+import { keyTerms, partLinks, popover, searchEntries } from './glossary.mjs';
 import { focusHeading, keepScroll, navigate, phoneBars, render } from './nav.mjs';
 import { flagButton, saveButton } from './presentation.mjs';
 import { openScholar } from './scholar-ui.mjs';
@@ -74,9 +74,7 @@ export function renderGlossary() {
 // Reviews (Quiz review, Exam review): every part is resolved, so stems, answers and rationales link in full.
 export function reviewGloss(){
   if(!shared.glossary)return null;
-  // The link spans in one part of a question (stem, an answer or a rationale), or none.
-  const spans=(q,part,id)=>{const L=shared.glossary.questionLinks[q.id];if(!L)return [];return part==='stem'?L.stem:part==='answer'?L.answers[id]||[]:L.rationales[id]||[];};
-  return {text:(q,part,id,text)=>screens.linkedText(text,spans(q,part,id)),terms:q=>screens.keyTermsHtml(keyTerms(shared.glossary,q).map(x=>shared.glossary.byId.get(x)).filter(Boolean))};
+  return {text:(q,_part,_id,text)=>screens.linkedText(text,partLinks(shared.glossary,q,text)),terms:q=>screens.keyTermsHtml(keyTerms(shared.glossary,q).map(x=>shared.glossary.byId.get(x)).filter(Boolean))};
 }
 // Term popover (desktop) / bottom sheet (phone, 640px or less).
 // A re-render (e.g. the 200 ms tick when an Assisted stage advances) replaces the link that opened the popover:

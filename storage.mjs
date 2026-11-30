@@ -1,14 +1,19 @@
-// Saved data: the app's browser-storage keys, the bank check, and restoring and migrating saved sessions, review lists
-// and card sets. A restore takes only an exact known version and rejects corrupt or unknown data (null or a throw).
-// Inputs: a storage object (localStorage in the app), the parsed bank and saved values.
-// Outputs: checked, restored or migrated values and error messages. Run: imported by the app and the tests.
-// Network: none (the migrations file is fetched by the caller and passed in as a loader function).
+// Saved data: the app's browser-storage keys, the bank and per-block checks, and restoring saved sessions and review
+// flags on the clean handover schema (schema 2). Restores take only exact known versions and reject older, corrupt, or
+// unknown saves (null or a throw).
+// Inputs: a storage object (localStorage in the app), the parsed bank/block files and saved values.
+// Outputs: checked or restored values and error messages. Run: imported by the app and the tests.
+// Network: none.
 // Writes: persistence() writes and removes keys in the storage object it is given, under the app's key prefix.
 // Credentials: none.
 import { APP, LABEL } from './settings.mjs';
 import { questionsForMode, STUDY_MODES } from './engine.mjs';
 import { sessionMissedIds } from './learning.mjs';
-export { servedIn, migrateSession, migrateLearning, migrateReview, MISSED_SET, MANUAL_SET, migrateCardSets } from './storage-migrate.mjs';
+
+export const BANK_SCHEMA = 2;
+export const SESSION_SCHEMA = 2;
+export const MISSED_SET = Object.freeze({ id: 'missed', name: 'Missed Questions' });
+export const MANUAL_SET = Object.freeze({ id: 'manual', name: 'Manual' });
 /**
  * A small reader and writer over a storage object (the browser's localStorage). Keys get the app's prefix and values
  * are stored as JSON. Failures return a message instead of throwing.
@@ -36,158 +41,113 @@ export function sessionSnapshot(session) {
   const { questions, ...snapshot } = session;
   return { ...snapshot, contentRef: session.version };
 }
-/**
- * Expand a bank that stores its repeated text in a shared dictionary: each {$text: n} becomes the nth string. A bank
- * without a dictionary is returned as it is. Throws on a bad dictionary or reference.
- * @param {object} bank the parsed questions.json.
- * @returns {object} the bank with its text filled in.
- */
-export function expandBank(bank) {
-  if(!bank.textDictionary)return bank;
-  const strings=bank.textDictionary;
-  if(!Array.isArray(strings)||strings.some(s=>typeof s!=='string'))throw Error('Invalid content dictionary');
-  /**
-   * Copy a value, replacing each {$text: n} reference with its dictionary string and dropping the dictionary itself.
-   * @param {*} v the value (a list, an object or a plain value).
-   * @returns {*} the copy.
-   */
-  const decode=v=>{
-    if(Array.isArray(v))return v.map(decode);
-    if(v&&typeof v==='object'){
-      if(Object.keys(v).length===1&&Object.hasOwn(v,'$text')){
-        if(!Number.isInteger(v.$text)||typeof strings[v.$text]!=='string')throw Error('Invalid content reference');
-        return strings[v.$text];
-      }
-      return Object.fromEntries(Object.entries(v).filter(([k])=>k!=='textDictionary').map(([k,x])=>[k,decode(x)]));
-    }
-    return v;
-  };
-  return decode(bank);
-}
-/**
- * Check the whole question bank (schema, version, blocks, units, questions, answers and the save migration list) and
- * return it expanded. Throws an error when anything is not as expected.
- * @param {object} bank the parsed questions.json.
- * @returns {object} the expanded bank.
- */
-export function validateBank(bank) {
-  bank=expandBank(bank);
-  if (bank.schema !== 1 || typeof bank.version !== 'string' || !Array.isArray(bank.questions)) throw Error('Invalid study content');
-  const ids = new Set();
+// Build a map of block id -> Set of unit ids while checking the block/unit catalog shape.
+function blockCatalogMap(rawBlocks) {
   const blocks = new Map();
-  if (!Array.isArray(bank.blocks) || !bank.blocks.length) throw Error(`Missing ${LABEL.group} catalog`);
-  for (const block of bank.blocks) {
+  if (!Array.isArray(rawBlocks) || !rawBlocks.length) throw Error(`Missing ${LABEL.group} catalog`);
+  for (const block of rawBlocks) {
     if (!Number.isInteger(block.id) || block.id < 1 || blocks.has(block.id) || typeof block.title !== 'string' || !block.title.trim() ||
         !Array.isArray(block.units) || !block.units.length || new Set(block.units.map(u => u.id)).size !== block.units.length ||
         block.units.some(u => !Number.isInteger(u.id) || u.id < 1 || typeof u.title !== 'string' || !u.title.trim())) throw Error(`Invalid ${LABEL.group} catalog`);
     blocks.set(block.id, new Set(block.units.map(u => u.id)));
   }
-  for (const q of bank.questions) {
-    if (!q.id || ids.has(q.id) || !blocks.has(q.block) || !q.stem || !Array.isArray(q.units) || !q.units.length || q.units.some(u => !blocks.get(q.block).has(u)) ||
-      // an Exam-tier item (studyMode and difficulty 'Exam') is exam-only; see engine.questionsForMode.
-      ![undefined,'Hard','Exam'].includes(q.studyMode) || q.studyMode === 'Hard' && q.difficulty !== 'Hard' || (q.studyMode === 'Exam') !== (q.difficulty === 'Exam') ||
-      !['slides','text'].includes(q.sourceGroup) || !['Easy','Medium','Hard','Exam'].includes(q.difficulty) || !Array.isArray(q.answers) || q.answers.length !== 4 ||
-      new Set(q.answers.map(a => a.id)).size !== 4 || new Set(q.answers.map(a => a.text.trim().toLowerCase())).size !== 4 || q.answers.some(a => !a.id || !a.text || !a.rationale) || !q.answers.some(a => a.id === q.correctAnswerId) ||
-      !['pending_player_testing','pending_owner_approval'].includes(q.testing?.status) || !['no_concern_identified','needs_testing'].includes(q.testing?.quality_assessment?.status) ||
-      !['low','medium','high','very_high'].includes(q.testing?.distinctness_assessment?.overlap_confidence) ||
-      !Array.isArray(q.testing?.quality_assessment?.concerns) || q.testing.quality_assessment.concerns.some(c => c.material_defect)) throw Error('Invalid question content');
-    if (q.spec !== undefined && q.spec !== 3) throw Error('Invalid question content'); // marker of the current question bank
-    if (!Array.isArray(q.keywords) || !q.keywords.length) throw Error('Missing key terms');
-    if (q.reviewCue !== undefined && (typeof q.reviewCue !== 'string' || !q.reviewCue.trim() || q.reviewCue.split(/\s+/).length > 25)) throw Error('Invalid review cue');
-    const spans = [];
-    for (const k of q.keywords) {
-      if (!Number.isInteger(k.start) || !Number.isInteger(k.end) || k.start < 0 || k.end <= k.start || k.end > q.stem.length ||
-          q.stem.slice(k.start,k.end) !== k.text || spans.some(s => k.start < s.end && k.end > s.start)) throw Error('Invalid key terms');
-      spans.push(k);
-    }
-    ids.add(q.id);
+  return blocks;
+}
+/**
+ * Validate one question record against the block catalog and seen-id set.
+ * @param {object} q the question record.
+ * @param {Set<string>} ids already-seen question ids (updated in place).
+ * @param {Map<number, Set<number>>} blocks map of block id to unit id set.
+ */
+function validateQuestion(q, ids, blocks) {
+  if (!q.id || ids.has(q.id) || !blocks.has(q.block) || !q.stem || !Array.isArray(q.units) || !q.units.length || q.units.some(u => !blocks.get(q.block).has(u)) ||
+    // an Exam-tier item (studyMode and difficulty 'Exam') is exam-only; see engine.questionsForMode.
+    ![undefined,'Hard','Exam'].includes(q.studyMode) || q.studyMode === 'Hard' && q.difficulty !== 'Hard' || (q.studyMode === 'Exam') !== (q.difficulty === 'Exam') ||
+    !['slides','text'].includes(q.sourceGroup) || !['Easy','Medium','Hard','Exam'].includes(q.difficulty) || !Array.isArray(q.answers) || q.answers.length !== 4 ||
+    new Set(q.answers.map(a => a.id)).size !== 4 || new Set(q.answers.map(a => a.text.trim().toLowerCase())).size !== 4 || q.answers.some(a => !a.id || !a.text || !a.rationale) || !q.answers.some(a => a.id === q.correctAnswerId) ||
+    !['pending_player_testing','pending_owner_approval'].includes(q.testing?.status) || !['no_concern_identified','needs_testing'].includes(q.testing?.quality_assessment?.status) ||
+    !['low','medium','high','very_high'].includes(q.testing?.distinctness_assessment?.overlap_confidence) ||
+    !Array.isArray(q.testing?.quality_assessment?.concerns) || q.testing.quality_assessment.concerns.some(c => c.material_defect)) throw Error('Invalid question content');
+  if (q.spec !== undefined && q.spec !== 3) throw Error('Invalid question content');
+  if (!Array.isArray(q.keywords) || !q.keywords.length) throw Error('Missing key terms');
+  if (q.reviewCue !== undefined && (typeof q.reviewCue !== 'string' || !q.reviewCue.trim() || q.reviewCue.split(/\s+/).length > 25)) throw Error('Invalid review cue');
+  const spans = [];
+  for (const k of q.keywords) {
+    if (!Number.isInteger(k.start) || !Number.isInteger(k.end) || k.start < 0 || k.end <= k.start || k.end > q.stem.length ||
+        q.stem.slice(k.start, k.end) !== k.text || spans.some(s => k.start < s.end && k.end > s.start)) throw Error('Invalid key terms');
+    spans.push(k);
   }
-  // Exam forms, optional: per block an order of form names and their question IDs. Every ID is an
-  // Exam-tier item of that block, no ID repeats across forms, and every form has the same length.
+  ids.add(q.id);
+}
+/**
+ * Validate a block's examForms record against its loaded Exam questions.
+ * @param {number} block block id.
+ * @param {object} f the examForms entry ({order, forms, rules}).
+ * @param {Map<string, object>} byId loaded questions keyed by id.
+ */
+function validateBlockForms(block, f, byId) {
+  const used = new Set();
+  if (!f || !Array.isArray(f.order) || !f.order.length || new Set(f.order).size !== f.order.length ||
+    f.order.some(n => typeof n !== 'string' || !/^[A-Z]$/.test(n)) || !f.forms || Object.keys(f.forms).length !== f.order.length ||
+    f.order.some(n => !Array.isArray(f.forms[n]) || !f.forms[n].length || f.forms[n].length !== f.forms[f.order[0]].length ||
+      f.forms[n].some(id => used.has(id) || !used.add(id) || byId.get(id)?.studyMode !== 'Exam' || byId.get(id).block !== block)) ||
+    f.rules !== undefined && (!Array.isArray(f.rules) || f.rules.some(r => typeof r !== 'string'))) throw Error('Invalid exam forms');
+}
+/**
+ * Check the question bank (schema 2, version, blocks, any loaded questions and examForms).
+ * Rejects legacy schema 1, textDictionary, or corrupt content.
+ * @param {object} bank the parsed questions.json (catalog or full bank).
+ * @returns {object} the validated bank.
+ */
+export function validateBank(bank) {
+  if (!bank || typeof bank !== 'object' || bank.schema !== BANK_SCHEMA || typeof bank.version !== 'string' || !Array.isArray(bank.questions)) throw Error('Invalid study content');
+  if (bank.textDictionary !== undefined) throw Error('Invalid study content');
+  const blocks = blockCatalogMap(bank.blocks), ids = new Set();
+  for (const q of bank.questions) validateQuestion(q, ids, blocks);
   if (bank.examForms !== undefined) {
     if (!bank.examForms || typeof bank.examForms !== 'object' || Array.isArray(bank.examForms)) throw Error('Invalid exam forms');
     const byId = new Map(bank.questions.map(q => [q.id, q]));
     for (const [key, f] of Object.entries(bank.examForms)) {
-      const block = Number(key), used = new Set();
-      if (!blocks.has(block) || String(block) !== key || !f || !Array.isArray(f.order) || !f.order.length || new Set(f.order).size !== f.order.length ||
-        f.order.some(n => typeof n !== 'string' || !/^[A-Z]$/.test(n)) || !f.forms || Object.keys(f.forms).length !== f.order.length ||
-        f.order.some(n => !Array.isArray(f.forms[n]) || !f.forms[n].length || f.forms[n].length !== f.forms[f.order[0]].length ||
-          f.forms[n].some(id => used.has(id) || !used.add(id) || byId.get(id)?.studyMode !== 'Exam' || byId.get(id).block !== block)) ||
-        f.rules !== undefined && (!Array.isArray(f.rules) || f.rules.some(r => typeof r !== 'string'))) throw Error('Invalid exam forms');
+      const block = Number(key);
+      if (!blocks.has(block) || String(block) !== key) throw Error('Invalid exam forms');
+      validateBlockForms(block, f, byId);
     }
   }
-  // Save migration versions, optional: in order, unique, never this bank's own version. The migrations themselves are in
-  // migrations.json (attachMigrations), fetched only for an old saved session or exam.
-  const versions = bank.migrationVersions;
-  if (versions !== undefined && (!Array.isArray(versions) || new Set(versions).size !== versions.length ||
-    versions.some(v => typeof v !== 'string' || !v || v === bank.version))) throw Error('Invalid save migration list');
   return bank;
 }
-// A pinned question hash: sha256 hex of the question record (servedRecord).
-const HASH = /^[0-9a-f]{64}$/;
-// isMap: a plain object whose every entry passes ok(key, value).
-const isMap = (v, ok) => Boolean(v) && typeof v === 'object' && !Array.isArray(v) && Object.entries(v).every(([k, x]) => ok(k, x));
-// pinsHash: one pin entry, a question ID to its hash.
-const pinsHash = (id, h) => Boolean(id) && typeof h === 'string' && HASH.test(h);
 /**
- * Whether one migrations.json entry has the shape that migrateSession, servedIn and the exam form follow read.
- * @param {object} m The entry.
- * @param {string} version The version that migrationVersions names at the same place.
- * @returns {boolean} True for a full entry (questionHashes) or a short one (changed and absent), with optional
- *   preserveTiming (boolean) and examFormChanges (block, form, old ID to new ID).
+ * Validate a per-block question file (questions-B<n>.json) against the validated bank catalog.
+ * @param {object} raw the parsed questions-B<n>.json.
+ * @param {object} bank the validated bank catalog.
+ * @returns {object} the validated block payload.
  */
-function validMigration(m, version) {
-  if (!m || typeof m !== 'object' || Array.isArray(m) || m.version !== version) return false;
-  const full = m.questionHashes !== undefined;
-  const keys = ['version', 'preserveTiming', 'examFormChanges', ...(full ? ['questionHashes'] : ['changed', 'absent'])];
-  if (Object.keys(m).some(k => !keys.includes(k))) return false;
-  if (full ? !isMap(m.questionHashes, pinsHash) || !Object.keys(m.questionHashes).length
-    : !isMap(m.changed, pinsHash) || !Array.isArray(m.absent) || new Set(m.absent).size !== m.absent.length ||
-      m.absent.some(id => typeof id !== 'string' || !id || Object.hasOwn(m.changed, id))) return false;
-  if (m.preserveTiming !== undefined && typeof m.preserveTiming !== 'boolean') return false;
-  return m.examFormChanges === undefined || isMap(m.examFormChanges, (block, forms) => /^[1-9]\d*$/.test(block) &&
-    isMap(forms, (form, moves) => /^[A-Z]$/.test(form) && isMap(moves, (from, to) => Boolean(from) && typeof to === 'string' && Boolean(to))));
+export function validateBlockQuestions(raw, bank) {
+  if (!raw || typeof raw !== 'object' || raw.schema !== BANK_SCHEMA || raw.bankVersion !== bank.version ||
+    !Number.isInteger(raw.block) || !Array.isArray(raw.questions) || !raw.questions.length) throw Error('Invalid block study content');
+  const blocks = blockCatalogMap(bank.blocks), ids = new Set();
+  if (!blocks.has(raw.block)) throw Error('Invalid block study content');
+  for (const q of raw.questions) {
+    if (q.block !== raw.block) throw Error('Invalid block study content');
+    validateQuestion(q, ids, blocks);
+  }
+  if (raw.examForms !== undefined) validateBlockForms(raw.block, raw.examForms, new Map(raw.questions.map(q => [q.id, q])));
+  return raw;
 }
 /**
- * The bank with its save migrations from migrations.json.
- * @param {object} bank The validated bank (validateBank).
- * @param {object} raw The parsed migrations.json.
- * @returns {object} A copy of the bank with migrations, in migrationVersions order.
- * @throws {Error} When the file belongs to another bank version, names other versions or another order, or holds an
- *   entry of the wrong shape or a bad text reference.
+ * Validate and merge one per-block question file into the in-memory bank (replacing any prior questions of that block).
+ * @param {object} bank the validated bank catalog (updated in place and returned).
+ * @param {object} raw the parsed questions-B<n>.json.
+ * @returns {object} the updated bank.
  */
-export function attachMigrations(bank, raw) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('Invalid save migrations');
-  const file = expandBank(raw), versions = bank.migrationVersions ?? [];
-  if (Object.keys(file).some(k => !['bankVersion', 'migrations'].includes(k)) || file.bankVersion !== bank.version ||
-    !Array.isArray(file.migrations) || file.migrations.length !== versions.length ||
-    file.migrations.some((m, i) => !validMigration(m, versions[i]))) throw Error('Invalid save migrations');
-  return { ...bank, migrations: file.migrations };
-}
-/**
- * Whether any of the saves (a saved session or exam) was made on a version that needs the migrations file.
- * @param {object} bank The validated bank.
- * @param {...any} saves The raw saved values; null, a current save or an unknown version needs nothing.
- * @returns {boolean} True when a save's version is in migrationVersions.
- */
-export const needsMigrations = (bank, ...saves) =>
-  saves.some(s => Boolean(s) && typeof s === 'object' && (bank.migrationVersions ?? []).includes(s.version));
-/**
- * The bank for restoring the saves: with the migrations attached when a save needs them.
- * @param {object} bank The validated bank.
- * @param {Array} saves The raw saved session and exam.
- * @param {Function} load Returns (a promise of) the parsed migrations.json.
- * @returns {Promise<{bank: object, held: boolean}>} held is true when the file was needed but could not be loaded or
- *   was invalid: the caller then restores nothing and keeps the saves for the next start.
- */
-export async function withMigrations(bank, saves, load) {
-  if (!needsMigrations(bank, ...saves)) return { bank, held: false };
-  try { return { bank: attachMigrations(bank, await load()), held: false }; }
-  catch { return { bank, held: true }; }
+export function mergeBlockQuestions(bank, raw) {
+  const part = validateBlockQuestions(raw, bank);
+  bank.questions = [...bank.questions.filter(q => q.block !== part.block), ...part.questions];
+  if (part.examForms) bank.examForms = { ...(bank.examForms || {}), [String(part.block)]: part.examForms };
+  return bank;
 }
 /**
  * Restore a saved study session against the current bank. A compact save (contentRef) is expanded to full questions.
- * Every field is checked; any mismatch gives null, so a damaged save is never resumed.
+ * Only exact schema 2 saves for the current bank version are accepted; older, unknown, or corrupt saves return null.
  * @param {object} saved the parsed saved session.
  * @param {object} bank the current question bank.
  * @returns {object|null} the restored session, or null.
@@ -201,7 +161,7 @@ export function restoreSession(saved, bank) {
     }
     const kind = saved?.kind ?? 'study';
     if (!['study','not_understood'].includes(kind)) return null;
-    if (!saved || saved.schema !== 1 || saved.version !== bank.version || !Array.isArray(saved.pool) || !saved.pool.length || saved.pool.length > bank.questions.length ||
+    if (!saved || saved.schema !== SESSION_SCHEMA || saved.version !== bank.version || !Array.isArray(saved.pool) || !saved.pool.length || saved.pool.length > bank.questions.length ||
       new Set(saved.pool).size !== saved.pool.length || !Array.isArray(saved.questions) ||
       JSON.stringify(saved.questions) !== JSON.stringify(saved.pool.map(id => bank.questions.find(q => q.id === id))) ||
       !Array.isArray(saved.queue) || saved.queue.some(id => !saved.pool.includes(id)) || new Set(saved.queue).size !== saved.queue.length ||

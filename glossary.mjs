@@ -21,7 +21,7 @@ const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
  * @returns {object|null} the glossary with `byId` added, or null when the file is not the expected shape.
  */
 export function restoreGlossary(raw) {
-  const ok = raw && raw.schema === 1 && Array.isArray(raw.entries) && isObj(raw.acronyms) && raw.questionLinks && raw.answerTerms && raw.docs &&
+  const ok = raw && raw.schema === 1 && Array.isArray(raw.entries) && isObj(raw.acronyms) && raw.docs &&
     raw.entries.every(e => typeof e.id === 'string' && typeof e.term === 'string' && typeof e.short === 'string' && Array.isArray(e.excerpts) && Array.isArray(e.questionIds) &&
       Array.isArray(e.aliases) && e.aliases.every(a => typeof a === 'string') && Array.isArray(e.related) && e.related.every(r => typeof r === 'string') && Number.isInteger(e.unit) && Number.isInteger(e.block));
   if (!ok) return null;
@@ -29,14 +29,14 @@ export function restoreGlossary(raw) {
   // An acronym's entry and See entries exist and belong to the block they are listed under.
   const own = (id, b) => byId.get(id)?.block === Number(b);
   const acrOk = Object.values(raw.acronyms).every(a => isObj(a) && typeof a.expansion === 'string' && isObj(a.blocks) &&
-    Object.entries(a.blocks).every(([b, v]) => /^[1-9]\d*$/.test(b) && isObj(v) && (v.entry === null || own(v.entry, b)) && Array.isArray(v.see) && v.see.every(id => own(id, b))));
+    Object.entries(a.blocks).every(([b, v]) => /^[1-9]\d*$/.test(b) && isObj(v) && (v.expansion === undefined || typeof v.expansion === 'string') && (v.entry === null || own(v.entry, b)) && Array.isArray(v.see) && v.see.every(id => own(id, b))));
   if (!acrOk) return null;
   return { ...raw, byId };
 }
 // One block's view of an acronym: {expansion, entry, see} or null when the block's questions do not use it.
 export const acronymOf = (g, acr, block) => {
   const a = Object.hasOwn(g.acronyms, acr) ? g.acronyms[acr] : null, b = a && Object.hasOwn(a.blocks, String(block)) ? a.blocks[block] : null;
-  return b ? { expansion: a.expansion, entry: b.entry, see: b.see } : null;
+  return b ? { expansion: b.expansion || a.expansion, entry: b.entry, see: b.see } : null;
 };
 // Find a glossary entry by id; null when there is none.
 export const entryOf = (g, id) => g.byId.get(id) || null;
@@ -45,6 +45,99 @@ export const entryForCard = (g, card) => card && card.kind !== 'highlight' ? g.e
 // Resolve a link reference to an entry id: an `acr:` reference goes through the acronym's entry for the block.
 const refEntry = (g, ref, block) => ref.startsWith('acr:') ? acronymOf(g, ref.slice(4), block)?.entry || null : ref;
 
+// ---- Runtime block-scoped term & acronym matcher ----
+const PAREN_ACR = /\s*\(([A-Z][A-Za-z0-9]+)\)/g;
+const rxEscape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Singular form of a plural term ("Directory Partitions" -> "Directory Partition"), or null.
+function singularForm(form) {
+  const i = form.lastIndexOf(' '), head = i >= 0 ? form.slice(0, i) : '', last = i >= 0 ? form.slice(i + 1) : form;
+  if (last.length < 4 || /(?:ss|us|is)$/i.test(last) || !last.toLowerCase().endsWith('s') || last === last.toUpperCase() || /[A-Z]/.test(last.slice(1))) return null;
+  const stem = /(?:sses|ches|shes|xes)$/i.test(last) ? last.slice(0, -2) : last.slice(0, -1);
+  return `${head} ${stem}`.trim();
+}
+// -ies plural of a consonant+y term ("Recursive Query" -> "Recursive Queries"), or null.
+const pluralIes = form => /[^aeiouy\s-]y$/i.test(form) && form.split(' ').at(-1) !== form.split(' ').at(-1).toUpperCase() ? `${form.slice(0, -1)}ies` : null;
+// Build one pattern regex from a surface form (spaces match space or hyphen).
+const formRegex = form => new RegExp(`(?<![\\w.-])${form.split(/\s+/).map(w => w.split('-').map(rxEscape).join('[\\s-]')).join('[\\s-]+')}(?:s|es)?(?![\\w-])`, 'gi');
+/**
+ * Build and cache the per-block runtime matcher (patterns + answer-term lookup) from glossary entries and acronyms.
+ * @param {object} g the glossary.
+ * @param {number} block the block id.
+ * @returns {{patterns: Array<{rx: RegExp, ref: string, needle: string}>, termMap: Map<string, string>, acrList: Array<{acr: string, exp: string, entry: string|null, see: string[]}>}}
+ */
+function blockMatcher(g, block) {
+  g._matchers ??= new Map();
+  if (g._matchers.has(block)) return g._matchers.get(block);
+  const patterns = [], termMap = new Map(), acrList = [], bKey = String(block);
+  for (const e of g.entries) {
+    if (e.block !== block) continue;
+    const stripped = e.term.replace(PAREN_ACR, '').trim();
+    for (const f of [e.term, stripped]) if (f) termMap.set(f.toLowerCase(), termMap.get(f.toLowerCase()) || e.id);
+    const forms = new Set([e.term, stripped].filter(Boolean));
+    for (const f of [...forms]) { const s = singularForm(f); if (s) forms.add(s); const p = pluralIes(f); if (p) forms.add(p); }
+    for (const f of forms) {
+      const words = f.split(/[\s-]+/).filter(Boolean), needle = words.reduce((a, b) => b.length > a.length ? b : a, '').toLowerCase();
+      patterns.push({ rx: formRegex(f), ref: e.id, needle });
+    }
+  }
+  for (const [acr, data] of Object.entries(g.acronyms)) {
+    if (!Object.hasOwn(data.blocks, bKey)) continue;
+    const v = data.blocks[bKey], exp = v.expansion || data.expansion;
+    acrList.push({ acr, exp: exp.toLowerCase(), entry: v.entry, see: v.see || [] });
+    patterns.push({ rx: new RegExp(`(?<![\\w-])${rxEscape(acr)}(?:s|es)?(?![\\w-])`, 'g'), ref: `acr:${acr}`, needle: acr.toLowerCase() });
+    if (v.entry === null && exp.includes(' ')) {
+      const words = exp.split(/[\s-]+/).filter(Boolean), needle = words.reduce((a, b) => b.length > a.length ? b : a, '').toLowerCase();
+      patterns.push({ rx: formRegex(exp), ref: '#block', needle });
+    }
+  }
+  const built = { patterns, termMap, acrList };
+  g._matchers.set(block, built);
+  return built;
+}
+/**
+ * Find non-overlapping glossary/acronym link spans in text for one block, longest match first, first occurrence per ref.
+ * @param {object} g the glossary.
+ * @param {string} text the text to scan.
+ * @param {object} options block (number) and optional skip (entry id to omit).
+ * @returns {Array<[number, number, string]>} sorted [start, end, ref] spans.
+ */
+export function findLinks(g, text, { block, skip = null } = {}) {
+  if (!g || !text || !Number.isInteger(block)) return [];
+  const { patterns } = blockMatcher(g, block), low = text.toLowerCase(), found = [], generic = g.generic || [];
+  for (const p of patterns) {
+    if (p.needle && !low.includes(p.needle)) continue;
+    p.rx.lastIndex = 0;
+    for (let m; (m = p.rx.exec(text)) !== null;) found.push([m.index, m.index + m[0].length, p.ref]);
+  }
+  found.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]) || a[0] - b[0]);
+  const chosen = [];
+  for (const c of found) if (chosen.every(o => c[1] <= o[0] || c[0] >= o[1])) chosen.push(c);
+  chosen.sort((a, b) => a[0] - b[0]);
+  const out = [], seen = new Set();
+  for (const [s, e, ref] of chosen) {
+    if (ref === '#block' || ref === skip || generic.includes(ref) || seen.has(ref)) continue;
+    seen.add(ref); out.push([s, e, ref]);
+  }
+  return out;
+}
+// Link spans for any text part of a question (stem, answer or rationale) in its block.
+export const partLinks = (g, q, text) => findLinks(g, text, { block: q.block });
+// Link spans inside a glossary entry's short definition, skipping the entry itself.
+export const defLinks = (g, entry) => entry ? findLinks(g, entry.short, { block: entry.block, skip: entry.id }) : [];
+// Entry id that a whole answer choice names in its block, or null.
+export function answerTerm(g, text, block) {
+  if (!g || !text || !Number.isInteger(block)) return null;
+  const { termMap, acrList } = blockMatcher(g, block), t = text.trim().toLowerCase();
+  if (termMap.has(t)) return termMap.get(t);
+  for (const a of acrList) {
+    if (t === a.exp || t === `${a.exp} (${a.acr.toLowerCase()})` || t === a.acr.toLowerCase()) {
+      if (a.entry) return a.entry;
+      return a.see.length === 1 && t !== a.exp ? a.see[0] : null;
+    }
+  }
+  return null;
+}
+
 // Exposure rule: no stem term is underlined or linked before a correct answer.
 // phase: 'live' (not resolved yet) | 'missed' (resolved by a miss, live) | 'resolved' (the correct answer is known: a correct
 // selection or a reveal) | 'review' (an earlier appearance or a review screen) | 'exam' (exam not submitted).
@@ -52,9 +145,9 @@ const refEntry = (g, ref, block) => ref.startsWith('acr:') ? acronymOf(g, ref.sl
 // - Resolved / review: every stem link, full entries.
 // Returns stem spans [{start, end, ref}] for the question.
 export function stemLinks(g, q, { phase }) {
-  // Links appear with the Key terms button, after any answer (right, wrong or revealed); never before.
-  if (phase !== 'resolved' && phase !== 'review' && phase !== 'missed') return [];
-  return (g.questionLinks[q.id]?.stem || []).map(([start, end, ref]) => ({ start, end, ref }));
+  // Links appear with the Key terms button only once the correct answer is known (resolved or review); never on live, missed or live exam.
+  if (phase !== 'resolved' && phase !== 'review') return [];
+  return findLinks(g, q.stem, { block: q.block }).map(([start, end, ref]) => ({ start, end, ref }));
 }
 
 // Popover content for one link. block: the block of the question (or card or entry) the link is in; an acronym opens
@@ -78,18 +171,22 @@ export function popover(g, ref, { block } = {}) {
  * @returns {string[]} entry ids.
  */
 export function keyTerms(g, q, max = 6) {
-  const L = g.questionLinks[q.id]; if (!L) return [];
-  const ids = [];
+  if (!g || !q) return [];
+  const ids = [], generic = g.generic || [];
   // Add the entry ids that a list of links names to `ids`, skipping repeats.
   const add = list => { for (const [, , ref] of list) { const id = refEntry(g, ref, q.block); if (id && !ids.includes(id)) ids.push(id); } };
-  add(L.stem); for (const a of q.answers) add(L.answers[a.id] || []);
-  for (const id of Object.values(g.answerTerms[q.id] || {})) if (!ids.includes(id) && !g.generic.includes(id)) ids.push(id);
+  add(findLinks(g, q.stem, { block: q.block }));
+  for (const a of q.answers) add(findLinks(g, a.text, { block: q.block }));
+  const ansTerms = {};
+  for (const a of q.answers) {
+    const id = answerTerm(g, a.text, q.block);
+    if (id) { ansTerms[a.id] = id; if (!ids.includes(id) && !generic.includes(id)) ids.push(id); }
+  }
   // The question's own card entry (every question but an Exam item has one).
   const own = g.questionEntry?.[q.id]; if (own && !ids.includes(own)) ids.unshift(own);
-  for (const a of q.answers) add(L.rationales[a.id] || []);
-  // the limit never cuts the own card entry or the key's own term (an entry already named past the limit was
-  // cut, e.g. the MX Record card on its own Hard question); it moves to the front in place of the last other term.
-  const out = ids.slice(0, max), key = (g.answerTerms[q.id] || {})[q.correctAnswerId];
+  for (const a of q.answers) add(findLinks(g, a.rationale || '', { block: q.block }));
+  // the limit never cuts the own card entry or the key's own term; it moves to the front in place of the last other term.
+  const out = ids.slice(0, max), key = ansTerms[q.correctAnswerId];
   for (const id of [key, own]) if (id && !out.includes(id)) {
     if (out.length >= max) out.splice(out.findLastIndex(x => x !== own && x !== key), 1);
     out.unshift(id);

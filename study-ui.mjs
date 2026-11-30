@@ -34,9 +34,9 @@ function countdown() { return assistanceTimer(shared.session?.current,shared.ses
 // Glossary context for the question on screen (exposure rule in glossary.stemLinks).
 function studyGloss(c,q,reviewing){
   if(!shared.glossary)return null;
-  const phase=reviewing?'review':sourceVisible(c)?'resolved':c.resolved?'missed':'live';
+  const phase=reviewing?(sourceVisible(c)?'review':'missed'):sourceVisible(c)?'resolved':c.resolved?'missed':'live';
   const links=stemLinks(shared.glossary,q,{phase});
-  if(phase==='live')return {phase,links};
+  if(phase==='live'||phase==='missed')return {phase,links};
   const terms=keyTerms(shared.glossary,q).map(id=>shared.glossary.byId.get(id)).filter(Boolean);
   return {phase,links,keyTerms:terms};
 }

@@ -1,0 +1,5801 @@
+{
+  "block": 4,
+  "documents": {
+    "B4-TEXT": "Block Text",
+    "B4-L1": "Unit 1 Slides",
+    "B4-L2AB": "Unit 2a–b Slides",
+    "B4-L2CE": "Unit 2c–e Slides",
+    "B4-L3": "Unit 3 Slides",
+    "B4-L4": "Unit 4 Slides",
+    "B4-L5": "Unit 5 Slides",
+    "B4-L6": "Unit 6 Slides",
+    "B4-L7": "Unit 7 Slides",
+    "B4-L8": "Unit 8 Slides",
+    "B4-R1": "Unit 1 Review",
+    "B4-R2": "Unit 2 Review",
+    "B4-R3": "Unit 3 Review",
+    "B4-R4": "Unit 4 Review",
+    "B4-R5": "Unit 5 Review",
+    "B4-R6": "Unit 6 Review",
+    "B4-R7": "Unit 7 Review",
+    "B4-R8": "Unit 8 Review"
+  },
+  "links": {
+    "B4-H-U1-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 632,
+        "end": 766,
+        "text": "The term thin client refers to either a software program or actual computer relying heavily on another computer to do most of its work.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 16,
+        "start": 149,
+        "end": 201,
+        "text": "Two types of clients:\n• 1. Thin client.\n• 2. Thick client.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Two types of clients:"
+          },
+          {
+            "ul": [
+              {
+                "t": "1. Thin client."
+              },
+              {
+                "t": "2. Thick client."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U1-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 9,
+        "start": 953,
+        "end": 1027,
+        "text": "DNS provides a translation, or resolution, of domain names to IP addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 25,
+        "start": 171,
+        "end": 293,
+        "text": "Domain Name System (DNS) Server\n• Provides a translation or resolution of domain names to Internet Protocol (IP) addresses.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Domain Name System (DNS) Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Provides a translation or resolution of domain names to Internet Protocol (IP) addresses."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U1-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 9,
+        "start": 657,
+        "end": 812,
+        "text": "DHCP is designed to reduce configuration time by automatically assigning each computer an Internet Protocol (IP) address from a list of available addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 25,
+        "start": 13,
+        "end": 169,
+        "text": "Dynamic Host Configuration Protocol (DHCP) Server\n• Automatically assigns each computer an Internet Protocol (IP) address from a list of available addresses.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Dynamic Host Configuration Protocol (DHCP) Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Automatically assigns each computer an Internet Protocol (IP) address from a list of available addresses."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U1-Q031": [
+      {
+        "doc": "B4-TEXT",
+        "page": 10,
+        "start": 720,
+        "end": 786,
+        "text": "A virtual server re-creates the functionality of a physical server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 29,
+        "start": 13,
+        "end": 91,
+        "text": "Virtual Server\n• Converts physical server into multiple Virtual Machines (VMs).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Virtual Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Converts physical server into multiple Virtual Machines (VMs)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U1-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 10,
+        "start": 1373,
+        "end": 1493,
+        "text": "The main purpose of a web server is to store, process and transfer web site data upon the request of a visitor’s browser.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 30,
+        "start": 13,
+        "end": 71,
+        "text": "Web Server\n• Stores, processes, and transfers website data.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Web Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Stores, processes, and transfers website data."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U1-Q034": [
+      {
+        "doc": "B4-TEXT",
+        "page": 3,
+        "start": 1247,
+        "end": 1344,
+        "text": "A multipurpose server can be, for example, both a file server and a print server at the same time.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 7,
+        "start": 194,
+        "end": 242,
+        "text": "Multipurpose = Flexible. Performs multiple tasks.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U1-Q035": [
+      {
+        "doc": "B4-TEXT",
+        "page": 4,
+        "start": 17,
+        "end": 125,
+        "text": "A dedicated server is assigned to provide specific applications or services for the network and nothing else.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 13,
+        "start": 15,
+        "end": 73,
+        "text": "Client Server Architecture\n• Also called a Dedicated model.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Client Server Architecture"
+          },
+          {
+            "ul": [
+              {
+                "t": "Also called a Dedicated model."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U1-Q038": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 388,
+        "end": 471,
+        "text": "By default, no computer on a peer-to-peer network has more authority than any other.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 12,
+        "start": 212,
+        "end": 255,
+        "text": "No computer has more authority than another.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U1-Q039": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 1087,
+        "end": 1191,
+        "text": "Client-server architecture is a network where each computer is configured either as a client or a server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 13,
+        "start": 153,
+        "end": 212,
+        "text": "Clients use the servers as intermediaries for communication.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U1-Q040": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 1729,
+        "end": 1789,
+        "text": "Most clients on a military network are workstation computers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 18,
+        "start": 162,
+        "end": 222,
+        "text": "Most clients on a military network are workstation computers.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U2-Q042": [
+      {
+        "doc": "B4-TEXT",
+        "page": 27,
+        "start": 0,
+        "end": 76,
+        "text": "A hosted hypervisor (type 2 hypervisor) requires an OS to first be installed.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 24,
+        "start": 29,
+        "end": 81,
+        "text": "Type 2 Hypervisor\n• Requires a host OS on the server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Type 2 Hypervisor"
+          },
+          {
+            "ul": [
+              {
+                "t": "Requires a host OS on the server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q043": [
+      {
+        "doc": "B4-TEXT",
+        "page": 27,
+        "start": 1084,
+        "end": 1206,
+        "text": "In many cases, a Type 1 hypervisor, also known as a bare-metal hypervisor, is installed directly onto a server's hardware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 25,
+        "start": 29,
+        "end": 157,
+        "text": "Type 1 Hypervisor\n• Software that manages resources and events for virtual environments.\n• Installed directly on server hardware.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Type 1 Hypervisor"
+          },
+          {
+            "ul": [
+              {
+                "t": "Software that manages resources and events for virtual environments."
+              },
+              {
+                "t": "Installed directly on server hardware."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q044": [
+      {
+        "doc": "B4-TEXT",
+        "page": 25,
+        "start": 1320,
+        "end": 1414,
+        "text": "Containers are essentially logical partitions used to separate applications on the same server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 21,
+        "start": 29,
+        "end": 105,
+        "text": "Containers\n• Logical partitions used to separate applications on same server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Containers"
+          },
+          {
+            "ul": [
+              {
+                "t": "Logical partitions used to separate applications on same server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q045": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 637,
+        "end": 762,
+        "text": "Load balancing involves running two or more VMs on separate pieces of hardware and dividing the regular workload between them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 32,
+        "start": 24,
+        "end": 140,
+        "text": "Load Balancing\n• Running two or more VMs on separate pieces of hardware and dividing the regular workload among them.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Load Balancing"
+          },
+          {
+            "ul": [
+              {
+                "t": "Running two or more VMs on separate pieces of hardware and dividing the regular workload among them."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q050": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 1235,
+        "end": 1368,
+        "text": "An example is emulating another network device like a switch or router on a server, instead of actually purchasing and installing one.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 22,
+        "start": 59,
+        "end": 184,
+        "text": "Hardware Emulation\n• Host or hypervisor will emulate a certain piece of hardware that it presents to the guest virtual server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Hardware Emulation"
+          },
+          {
+            "ul": [
+              {
+                "t": "Host or hypervisor will emulate a certain piece of hardware that it presents to the guest virtual server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q051": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 1472,
+        "end": 1573,
+        "text": "Para-virtualization\nA virtualization technique that allows the guest OS running in a virtual machine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 23,
+        "start": 59,
+        "end": 319,
+        "text": "Para-virtualization\n• Allows the guest OS/applications to have some access and control to the underlying server hardware.\n• Guest OS is not fully isolated by the VM. Guest OS kernel is modified to makes “hyper calls” directly to host through the hypervisor/VMM.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Para-virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows the guest OS/applications to have some access and control to the underlying server hardware."
+              },
+              {
+                "t": "Guest OS is not fully isolated by the VM. Guest OS kernel is modified to makes “hyper calls” directly to host through the hypervisor/VMM."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q052": [
+      {
+        "doc": "B4-TEXT",
+        "page": 16,
+        "start": 754,
+        "end": 878,
+        "text": "…application virtualization allows multiple users to simultaneously access the same application installed on a central server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 25,
+        "start": 21,
+        "end": 279,
+        "text": "Application Virtualization\n• Running specific software applications on central servers while separating these applications from underlying hardware end users are accessing.\n• Allows multiple users to simultaneously access same application on a central server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Application Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Running specific software applications on central servers while separating these applications from underlying hardware end users are accessing."
+              },
+              {
+                "t": "Allows multiple users to simultaneously access same application on a central server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q053": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 192,
+        "end": 392,
+        "text": "Server consolidation is perhaps the easiest, most obvious application of virtualization. It addresses the financial problems many organizations face by increasing the utilization of existing resources.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 31,
+        "start": 24,
+        "end": 89,
+        "text": "Server Consolidation\n• Most obvious application of virtualization.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Consolidation"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most obvious application of virtualization."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q054": [
+      {
+        "doc": "B4-TEXT",
+        "page": 23,
+        "start": 2345,
+        "end": 2511,
+        "text": "Patch Management\nA common problem with many organizations, even before the introduction of virtualization, is patching efforts focusing only on perceived big targets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 13,
+        "start": 24,
+        "end": 180,
+        "text": "Patch Management\n• Most organizations focus on patching big targets.\n• Third-party components, open-source libraries, and VM software is commonly overlooked.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Patch Management"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most organizations focus on patching big targets."
+              },
+              {
+                "t": "Third-party components, open-source libraries, and VM software is commonly overlooked."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q055": [
+      {
+        "doc": "B4-TEXT",
+        "page": 25,
+        "start": 161,
+        "end": 250,
+        "text": "A host operating system is the primary operating system on a computer system's hard drive.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 20,
+        "start": 15,
+        "end": 104,
+        "text": "A host operating system is the primary operating system on a computer system's hard drive.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U2-Q057": [
+      {
+        "doc": "B4-TEXT",
+        "page": 11,
+        "start": 1363,
+        "end": 1579,
+        "text": "A virtual machine (VM) is not a real machine just as virtual reality is not reality. Rather it is a combination of software applications and an operating system tricked into thinking it has its own dedicated hardware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 6,
+        "start": 84,
+        "end": 211,
+        "text": "A Virtual Machine (VM): Combination of software applications and an OS tricked into thinking it has its own dedicated hardware.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U2-Q058": [
+      {
+        "doc": "B4-TEXT",
+        "page": 13,
+        "start": 46,
+        "end": 168,
+        "text": "Desktop virtualization is a method of simulating a user workstation so it can be accessed from a remotely connected device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 14,
+        "start": 21,
+        "end": 130,
+        "text": "Desktop Virtualization\n• Used to separate desktop computer environment from physical device used to access it.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Desktop Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used to separate desktop computer environment from physical device used to access it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q060": [
+      {
+        "doc": "B4-TEXT",
+        "page": 11,
+        "start": 1307,
+        "end": 1361,
+        "text": "Virtualization simply separates hardware from software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 6,
+        "start": 26,
+        "end": 80,
+        "text": "Virtualization simply separates hardware from software.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U2-Q061": [
+      {
+        "doc": "B4-TEXT",
+        "page": 12,
+        "start": 384,
+        "end": 600,
+        "text": "The host server is the computer on which the virtualized environment resides. It is the hardware infrastructure providing computing resources such as processing power, memory, disk, and the network Input/Output (I/O).",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 33,
+        "start": 23,
+        "end": 101,
+        "text": "Host Server Hardware are the computer components running all server operations.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U2-Q062": [
+      {
+        "doc": "B4-TEXT",
+        "page": 14,
+        "start": 1169,
+        "end": 1306,
+        "text": "Server virtualization is the most common type of virtualization. It is the partitioning of a physical server into smaller virtual servers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 147,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U2-Q063": [
+      {
+        "doc": "B4-TEXT",
+        "page": 22,
+        "start": 710,
+        "end": 813,
+        "text": "Availability: Ensuring that all data will be readily available to those with appropriate authorization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 9,
+        "start": 238,
+        "end": 295,
+        "text": "Availability: Data readily available to authorized users.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 34,
+        "start": 15,
+        "end": 147,
+        "text": "The configuration partition contains replication topology and other configuration data that must be replicated throughout the forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 141,
+        "end": 207,
+        "text": "Configuration: Stores configuration objects for the entire forest.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1473,
+        "end": 1611,
+        "text": "Schema-Contains the schema container, which stores class and attribute definitions for all existing and possible Active Directory objects.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 211,
+        "end": 273,
+        "text": "Schema: Stores class and attribute definitions for AD objects.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 37,
+        "start": 1866,
+        "end": 2062,
+        "text": "An object is the basic element of Active Directory in Microsoft Windows that represents something on the network, such as a user, a group, a computer, an application, a printer, or a shared folder.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 108,
+        "end": 141,
+        "text": "Basic element of Active Directory.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 39,
+        "start": 695,
+        "end": 754,
+        "text": "Active Directory sites are defined as a range of IP subnets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 20,
+        "start": 171,
+        "end": 209,
+        "text": "A range of IP subnets defines the site.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 2228,
+        "end": 2376,
+        "text": "Member servers are usually used for dedicated network purposes such as file and print servers, application servers, database servers, or web servers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 24,
+        "start": 215,
+        "end": 364,
+        "text": "Member Servers\n• Usually used for dedicated network purposes such as:\n• File and print servers.\n• Database servers.\n• Application servers.\n• Web servers.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Member Servers"
+          },
+          {
+            "ul": [
+              {
+                "t": "Usually used for dedicated network purposes such as:"
+              },
+              {
+                "t": "File and print servers."
+              },
+              {
+                "t": "Database servers."
+              },
+              {
+                "t": "Application servers."
+              },
+              {
+                "t": "Web servers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U3-Q034": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 113,
+        "end": 257,
+        "text": "Users and computers that need to obtain access to network resources within the domain must be authenticated by a domain controller in the domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 23,
+        "start": 68,
+        "end": 102,
+        "text": "Manages the domain security policy.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q035": [
+      {
+        "doc": "B4-TEXT",
+        "page": 35,
+        "start": 86,
+        "end": 216,
+        "text": "A Domain is also a group of users, servers, and other resources sharing a centralized database of account and security information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 15,
+        "start": 56,
+        "end": 169,
+        "text": "A group of users, servers, and other resources sharing a centralized database of account and security information.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q036": [
+      {
+        "doc": "B4-TEXT",
+        "page": 36,
+        "start": 236,
+        "end": 294,
+        "text": "At the top of the Active Directory structure is the Forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 195,
+        "end": 233,
+        "text": "Collection of one or more domain trees.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q037": [
+      {
+        "doc": "B4-TEXT",
+        "page": 34,
+        "start": 820,
+        "end": 886,
+        "text": "Attributes define the types of information that an object can hold.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 212,
+        "end": 265,
+        "text": "Objects have attributes that define and describe them.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q038": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1027,
+        "end": 1128,
+        "text": "Grouping resources logically enables finding a resource by its name rather than its physical location.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 9,
+        "start": 116,
+        "end": 217,
+        "text": "Grouping resources logically enables finding a resource by its name rather than its physical location.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U3-Q041": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1142,
+        "end": 1242,
+        "text": "In simple words a directory partition is where the AD information is segregated and logically stored.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 59,
+        "end": 118,
+        "text": "Where the AD information is segregated and logically stored.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1634,
+        "end": 1823,
+        "text": "In a recursive query a client provides a hostname, and the DNS resolver must provide an answer — it responds with either a relevant resource record, or an error message if it can't be found.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 33,
+        "start": 30,
+        "end": 138,
+        "text": "A client provides a hostname, and the DNS resolver must provide an answer – either a record or error message.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q033": [
+      {
+        "doc": "B4-TEXT",
+        "page": 55,
+        "start": 1592,
+        "end": 1696,
+        "text": "In an iterative query, a DNS client provides a hostname, and the DNS resolver returns the best answer it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 35,
+        "start": 30,
+        "end": 112,
+        "text": "A client provides a hostname, and the DNS resolver provides the best answer it can.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q035": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 512,
+        "end": 659,
+        "text": "Secondary Name Server: Obtains its zone files using a zone transfer from the primary (master) name server. Contains zone copies that are read only.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 226,
+        "end": 299,
+        "text": "Secondary Name Server\n• Obtains its zone files from a primary name server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Secondary Name Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Obtains its zone files from a primary name server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U4-Q036": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 1405,
+        "end": 1537,
+        "text": "A name server is said to be authoritative when it can answer queries based on the resource records stored in the zones they maintain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 172,
+        "end": 223,
+        "text": "Authoritative – Can answer DNS queries for its zone.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q037": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1049,
+        "end": 1171,
+        "text": "The goal of DNS is to resolve a fully qualified domain name (FQDN) to an IP address using a process called name resolution.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 5,
+        "start": 135,
+        "end": 234,
+        "text": "Active Directory uses DNS to locate networked computers by resolving computer names to IP addresses.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q038": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 1673,
+        "end": 1803,
+        "text": "Top-Level Domains: this layer is made up of many more DNS name servers providing name resolutions for .com, .edu, .gov, .net, etc.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 24,
+        "start": 33,
+        "end": 85,
+        "text": "Name servers forming the layer under the Root Domain.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q040": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 2213,
+        "end": 2288,
+        "text": "In large organizations third level domains provide division for departments…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 26,
+        "start": 117,
+        "end": 205,
+        "text": "In large organizations third-level domains provide division for departments or functions.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q041": [
+      {
+        "doc": "B4-TEXT",
+        "page": 47,
+        "start": 900,
+        "end": 1046,
+        "text": "…a resolver is software running on a TCP/IP host that enables the host to query a name server to resolve a host name into its associated IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 7,
+        "start": 23,
+        "end": 156,
+        "text": "Software running on a TCP/IP host that enables the host to query a name server and resolve a host name into its associated IP address.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q042": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 18,
+        "end": 132,
+        "text": "A resource record is an individual entry in a DNS database that contains information about domain names in the DNS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 9,
+        "start": 30,
+        "end": 105,
+        "text": "Entry in a DNS database that contains information about domain names in DNS.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q043": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 149,
+        "end": 268,
+        "text": "Servers contain databases of associated names and IP addresses and provide this information to the resolvers on request.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 11,
+        "start": 239,
+        "end": 336,
+        "text": "Name servers are distributed all over the Internet and within organizations to answer DNS queries.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q044": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 1055,
+        "end": 1130,
+        "text": "A zone is a part of the DNS namespace for which a DNS server is responsible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 15,
+        "start": 313,
+        "end": 367,
+        "text": "DNS servers are responsible for their respective zones.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q045": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 926,
+        "end": 1029,
+        "text": "The process of moving information from the primary zone to the secondary zone is called a zone transfer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 20,
+        "start": 155,
+        "end": 248,
+        "text": "Essential that servers automatically synchronize information among themselves – Zone Transfer.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q046": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 985,
+        "end": 1066,
+        "text": "NS (name server) Indicates a DNS name server that is authoritative for the domain…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 172,
+        "end": 223,
+        "text": "Authoritative – Can answer DNS queries for its zone.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U4-Q047": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 945,
+        "end": 1017,
+        "text": "The DNS hierarchical inverted tree structure is called the DNS namespace.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 22,
+        "start": 16,
+        "end": 83,
+        "text": "The DNS namespace is hierarchical in structure divided into domains.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U5-Q020": [
+      {
+        "doc": "B4-TEXT",
+        "page": 63,
+        "start": 309,
+        "end": 396,
+        "text": "Exclusions are addresses or a range of addresses that are not distributed by the server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 15,
+        "start": 89,
+        "end": 174,
+        "text": "Exclusions are addresses or a range of address that are not distributed by the server.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U5-Q021": [
+      {
+        "doc": "B4-TEXT",
+        "page": 61,
+        "start": 1662,
+        "end": 1745,
+        "text": "A scope is a range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 6,
+        "start": 13,
+        "end": 85,
+        "text": "A range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U5-Q022": [
+      {
+        "doc": "B4-TEXT",
+        "page": 64,
+        "start": 504,
+        "end": 593,
+        "text": "A DHCP lease is the duration for which a DHCP server loans an IP address to a DHCP client.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 18,
+        "start": 51,
+        "end": 120,
+        "text": "Duration for which a DHCP server loans an IP address to a DHCP client.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U5-Q024": [
+      {
+        "doc": "B4-TEXT",
+        "page": 65,
+        "start": 43,
+        "end": 189,
+        "text": "DHCP clients obtain a DHCP lease for an IP address, a subnet mask, and various DHCP options from DHCP servers in a four-step process called (DORA).",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 21,
+        "start": 0,
+        "end": 47,
+        "text": "Client Leasing IP Address\n• DHCP Process (DORA)",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Client Leasing IP Address"
+          },
+          {
+            "ul": [
+              {
+                "t": "DHCP Process (DORA)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U5-Q025": [
+      {
+        "doc": "B4-TEXT",
+        "page": 65,
+        "start": 43,
+        "end": 152,
+        "text": "DHCP clients obtain a DHCP lease for an IP address, a subnet mask, and various DHCP options from DHCP servers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 8,
+        "start": 121,
+        "end": 180,
+        "text": "Assign DHCP options to the DHCP server if clients need them.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U6-Q019": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 913,
+        "end": 978,
+        "text": "Rights enable a user account or group to perform predefined tasks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 16,
+        "start": 9,
+        "end": 51,
+        "text": "Rights are given to user or group accounts.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U6-Q020": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 587,
+        "end": 682,
+        "text": "File systems give us the ability to have new files inherit their parent directory’s permissions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-TEXT",
+        "page": 70,
+        "start": 2351,
+        "end": 2495,
+        "text": "Permissions are implemented in Microsoft systems using discretionary access control lists (DACLs), which are attached to the object they control.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 14,
+        "start": 0,
+        "end": 74,
+        "text": "Permissions\n• Implemented using Discretionary access control lists (DACLs).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Permissions"
+          },
+          {
+            "ul": [
+              {
+                "t": "Implemented using Discretionary access control lists (DACLs)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U6-Q021": [
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 2434,
+        "end": 2534,
+        "text": "Users who have a local user account can log on only to the computer on which the account was created.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 12,
+        "start": 185,
+        "end": 247,
+        "text": "Usually implemented on a PC used for training or in kiosk mode.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U6-Q022": [
+      {
+        "doc": "B4-TEXT",
+        "page": 72,
+        "start": 121,
+        "end": 278,
+        "text": "The Microsoft Management Console (MMC) allows users to create GPOs that define registry-based policies, security options, software installation and much more.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 2341,
+        "end": 2504,
+        "text": "Group Policy Objects (GPOs) are a collection of Group Policy settings that defines what a system will look like and how it will behave for a defined group of users.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 18,
+        "start": 268,
+        "end": 374,
+        "text": "A collection of Group Policy settings that defines how a system will function for a defined group of users.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U6-Q023": [
+      {
+        "doc": "B4-TEXT",
+        "page": 76,
+        "start": 974,
+        "end": 1073,
+        "text": "There are scanning tools that will identify if the network components are in STIG compliance or not.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-TEXT",
+        "page": 76,
+        "start": 540,
+        "end": 653,
+        "text": "…a STIG is a DISA generated configuration standard consisting of cybersecurity requirements for a specific product.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 30,
+        "start": 22,
+        "end": 109,
+        "text": "Configuration standards consisting of cybersecurity requirements for a specific product.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U6-Q024": [
+      {
+        "doc": "B4-TEXT",
+        "page": 70,
+        "start": 1654,
+        "end": 1748,
+        "text": "A domain user account is valid on any computer in the domain for which the account was created.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-TEXT",
+        "page": 70,
+        "start": 1935,
+        "end": 2028,
+        "text": "All domain accounts are stored in a central database on the domain controller for that domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 13,
+        "start": 178,
+        "end": 276,
+        "text": "• Users are given rights to groups and resources.\n• Gives admins central point of control over users.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Users are given rights to groups and resources."
+              },
+              {
+                "t": "Gives admins central point of control over users."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U6-Q025": [
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 1684,
+        "end": 1796,
+        "text": "Each user account must be given a unique name and is identified internally by a unique Security Identifier (SID).",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 1429,
+        "end": 1523,
+        "text": "Each user account represents a unique user. The user account stores information about the user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 11,
+        "start": 8,
+        "end": 84,
+        "text": "User Account\n• Represents a unique user.\n• Stores information about the user.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "User Account"
+          },
+          {
+            "ul": [
+              {
+                "t": "Represents a unique user."
+              },
+              {
+                "t": "Stores information about the user."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U7-Q016": [
+      {
+        "doc": "B4-TEXT",
+        "page": 80,
+        "start": 1676,
+        "end": 1801,
+        "text": "The Windows Task Manager (Figure 7-1) is a handy utility that gives you a bird's-eye view of what's going on with your system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 10,
+        "start": 15,
+        "end": 91,
+        "text": "Utility that gives you a bird's-eye view of what's going on with your system.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U7-Q017": [
+      {
+        "doc": "B4-TEXT",
+        "page": 80,
+        "start": 1441,
+        "end": 1645,
+        "text": "Windows administrators can manage services via the Windows Task Manager, Services Snap-in built upon the Microsoft Management Console (MMC), command line tool (sc.exe) in Windows NT, or Windows PowerShell…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 15,
+        "end": 131,
+        "text": "Services can be observed under Services Tab of Windows Task Manager or Microsoft Management Console Services Snap-in.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U7-Q018": [
+      {
+        "doc": "B4-TEXT",
+        "page": 81,
+        "start": 27,
+        "end": 122,
+        "text": "The Services tab, as shown in Figure 7-2, shows you all the current Windows 10 services running.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 15,
+        "end": 131,
+        "text": "Services can be observed under Services Tab of Windows Task Manager or Microsoft Management Console Services Snap-in.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U7-Q019": [
+      {
+        "doc": "B4-TEXT",
+        "page": 79,
+        "start": 1023,
+        "end": 1109,
+        "text": "Active Directory oversees centralized domain management and identity-related functions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 167,
+        "end": 263,
+        "text": "Active Directory Service\n• Oversees centralized domain management and identity-related functions.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Active Directory Service"
+          },
+          {
+            "ul": [
+              {
+                "t": "Oversees centralized domain management and identity-related functions."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U8-Q013": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1318,
+        "end": 1468,
+        "text": "You can run both Windows Commands and PowerShell cmdlets in PowerShell, but the Command shell can only run Windows Commands and not PowerShell cmdlets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 8,
+        "start": 323,
+        "end": 413,
+        "text": "2. PowerShell\n• Extends capabilities of Command Shell.\n• More extensible scripting language.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "2. PowerShell"
+          },
+          {
+            "ul": [
+              {
+                "t": "Extends capabilities of Command Shell."
+              },
+              {
+                "t": "More extensible scripting language."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U8-Q016": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 694,
+        "end": 850,
+        "text": "The Command shell was the first shell built into Windows to automate routine tasks, like user account management or nightly backups, with batch (.bat) files.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 8,
+        "start": 120,
+        "end": 215,
+        "text": "Command Shell (Command Prompt)\n• First shell created to automate tasks using batch (.bat) files.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Command Shell (Command Prompt)"
+          },
+          {
+            "ul": [
+              {
+                "t": "First shell created to automate tasks using batch (.bat) files."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U8-Q018": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1689,
+        "end": 1815,
+        "text": "Work processes do the actual server work. They activate, generate, and execute tasks, and monitor them until they are finished.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 11,
+        "start": 19,
+        "end": 122,
+        "text": "Work\n• Does the actual \"server work“.\n• Activate, generate and execute tasks, and monitor until finished.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Work"
+          },
+          {
+            "ul": [
+              {
+                "t": "Does the actual \"server work“."
+              },
+              {
+                "t": "Activate, generate and execute tasks, and monitor until finished."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-H-U8-Q019": [
+      {
+        "doc": "B4-TEXT",
+        "page": 84,
+        "start": 917,
+        "end": 1015,
+        "text": "For example, when you click on the application Yahoo, the process is Yahoo.exe, the executing file.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 5,
+        "start": 76,
+        "end": 135,
+        "text": "Actions happening when something is happening or being done.",
+        "cleaned": true
+      }
+    ],
+    "B4-H-U8-Q020": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1471,
+        "end": 1554,
+        "text": "There are two types of server processes: work processes and communication processes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 10,
+        "start": 19,
+        "end": 108,
+        "text": "Specific operations and processes can be divided into two types:\n1. Work 2. Communication.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q061": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 2137,
+        "end": 2239,
+        "text": "Server\nA computer or device on the network managing shared resources for other systems on the network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 5,
+        "start": 15,
+        "end": 92,
+        "text": "A server is a computer or device that is dedicated to managing network assets.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q062": [
+      {
+        "doc": "B4-TEXT",
+        "page": 3,
+        "start": 1247,
+        "end": 1344,
+        "text": "A multipurpose server can be, for example, both a file server and a print server at the same time.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 7,
+        "start": 194,
+        "end": 242,
+        "text": "Multipurpose = Flexible. Performs multiple tasks.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q063": [
+      {
+        "doc": "B4-TEXT",
+        "page": 4,
+        "start": 17,
+        "end": 125,
+        "text": "A dedicated server is assigned to provide specific applications or services for the network and nothing else.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 13,
+        "start": 15,
+        "end": 73,
+        "text": "Client Server Architecture\n• Also called a Dedicated model.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Client Server Architecture"
+          },
+          {
+            "ul": [
+              {
+                "t": "Also called a Dedicated model."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q064": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 388,
+        "end": 471,
+        "text": "By default, no computer on a peer-to-peer network has more authority than any other.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 12,
+        "start": 212,
+        "end": 255,
+        "text": "No computer has more authority than another.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q065": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 1087,
+        "end": 1191,
+        "text": "Client-server architecture is a network where each computer is configured either as a client or a server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 13,
+        "start": 153,
+        "end": 212,
+        "text": "Clients use the servers as intermediaries for communication.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q066": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 8,
+        "end": 111,
+        "text": "A client is a computing device that initiates contact with a server to make use of a shareable resource.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 16,
+        "start": 66,
+        "end": 145,
+        "text": "Device that initiates contact with a server to make use of a shareable resource.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q067": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 632,
+        "end": 766,
+        "text": "The term thin client refers to either a software program or actual computer relying heavily on another computer to do most of its work.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 16,
+        "start": 149,
+        "end": 201,
+        "text": "Two types of clients:\n• 1. Thin client.\n• 2. Thick client.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Two types of clients:"
+          },
+          {
+            "ul": [
+              {
+                "t": "1. Thin client."
+              },
+              {
+                "t": "2. Thick client."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q068": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 1182,
+        "end": 1241,
+        "text": "Thick clients are also known as fat clients or rich clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 16,
+        "start": 149,
+        "end": 201,
+        "text": "Two types of clients:\n• 1. Thin client.\n• 2. Thick client.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Two types of clients:"
+          },
+          {
+            "ul": [
+              {
+                "t": "1. Thin client."
+              },
+              {
+                "t": "2. Thick client."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q069": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 1729,
+        "end": 1789,
+        "text": "Most clients on a military network are workstation computers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 18,
+        "start": 162,
+        "end": 222,
+        "text": "Most clients on a military network are workstation computers.",
+        "cleaned": true
+      }
+    ],
+    "B4-U1-Q070": [
+      {
+        "doc": "B4-TEXT",
+        "page": 8,
+        "start": 1440,
+        "end": 1654,
+        "text": "Also known as a domain controller, this server’s role in Active Directory allows administrators to manage and store information about resources from a network, as well as application data, in a distributed database.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 23,
+        "start": 13,
+        "end": 72,
+        "text": "Active Directory Server\n• Also known as a domain controller.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Active Directory Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Also known as a domain controller."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q071": [
+      {
+        "doc": "B4-TEXT",
+        "page": 8,
+        "start": 1724,
+        "end": 1795,
+        "text": "Sometimes the application server is referred to as a type of middleware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 23,
+        "start": 132,
+        "end": 188,
+        "text": "Application Server\n• Referred to as a type of middleware.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Application Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Referred to as a type of middleware."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q072": [
+      {
+        "doc": "B4-TEXT",
+        "page": 9,
+        "start": 657,
+        "end": 812,
+        "text": "DHCP is designed to reduce configuration time by automatically assigning each computer an Internet Protocol (IP) address from a list of available addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 25,
+        "start": 13,
+        "end": 169,
+        "text": "Dynamic Host Configuration Protocol (DHCP) Server\n• Automatically assigns each computer an Internet Protocol (IP) address from a list of available addresses.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Dynamic Host Configuration Protocol (DHCP) Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Automatically assigns each computer an Internet Protocol (IP) address from a list of available addresses."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q073": [
+      {
+        "doc": "B4-TEXT",
+        "page": 9,
+        "start": 953,
+        "end": 1027,
+        "text": "DNS provides a translation, or resolution, of domain names to IP addresses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 25,
+        "start": 171,
+        "end": 293,
+        "text": "Domain Name System (DNS) Server\n• Provides a translation or resolution of domain names to Internet Protocol (IP) addresses.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Domain Name System (DNS) Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Provides a translation or resolution of domain names to Internet Protocol (IP) addresses."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q074": [
+      {
+        "doc": "B4-TEXT",
+        "page": 9,
+        "start": 2144,
+        "end": 2295,
+        "text": "Telnet is a protocol that allows users to connect to a remote computer over the Internet and use programs and data as if they were on the local machine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 27,
+        "start": 232,
+        "end": 332,
+        "text": "Telnet Server\n• Allows users to connect to a remote computer over the Internet using telnet protocol.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Telnet Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows users to connect to a remote computer over the Internet using telnet protocol."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q075": [
+      {
+        "doc": "B4-TEXT",
+        "page": 10,
+        "start": 720,
+        "end": 786,
+        "text": "A virtual server re-creates the functionality of a physical server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 29,
+        "start": 13,
+        "end": 91,
+        "text": "Virtual Server\n• Converts physical server into multiple Virtual Machines (VMs).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Virtual Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Converts physical server into multiple Virtual Machines (VMs)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U1-Q076": [
+      {
+        "doc": "B4-TEXT",
+        "page": 10,
+        "start": 1373,
+        "end": 1493,
+        "text": "The main purpose of a web server is to store, process and transfer web site data upon the request of a visitor’s browser.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 30,
+        "start": 13,
+        "end": 71,
+        "text": "Web Server\n• Stores, processes, and transfers website data.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Web Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Stores, processes, and transfers website data."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q099": [
+      {
+        "doc": "B4-TEXT",
+        "page": 11,
+        "start": 1307,
+        "end": 1361,
+        "text": "Virtualization simply separates hardware from software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 6,
+        "start": 26,
+        "end": 80,
+        "text": "Virtualization simply separates hardware from software.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q100": [
+      {
+        "doc": "B4-TEXT",
+        "page": 11,
+        "start": 1363,
+        "end": 1579,
+        "text": "A virtual machine (VM) is not a real machine just as virtual reality is not reality. Rather it is a combination of software applications and an operating system tricked into thinking it has its own dedicated hardware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 6,
+        "start": 84,
+        "end": 211,
+        "text": "A Virtual Machine (VM): Combination of software applications and an OS tricked into thinking it has its own dedicated hardware.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q101": [
+      {
+        "doc": "B4-TEXT",
+        "page": 12,
+        "start": 384,
+        "end": 600,
+        "text": "The host server is the computer on which the virtualized environment resides. It is the hardware infrastructure providing computing resources such as processing power, memory, disk, and the network Input/Output (I/O).",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 33,
+        "start": 23,
+        "end": 101,
+        "text": "Host Server Hardware are the computer components running all server operations.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q102": [
+      {
+        "doc": "B4-TEXT",
+        "page": 12,
+        "start": 846,
+        "end": 989,
+        "text": "The hypervisor or Virtual Machine Monitor (VMM) is the link managing the communications between the host server and the virtualized environment.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 10,
+        "start": 84,
+        "end": 160,
+        "text": "Link managing communications between host server and virtualized environment.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q103": [
+      {
+        "doc": "B4-TEXT",
+        "page": 12,
+        "start": 1209,
+        "end": 1361,
+        "text": "A guest OS is installed on virtual computer architecture and allows for end-user interaction that is indistinguishable from a standard physical computer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 11,
+        "start": 26,
+        "end": 158,
+        "text": "Guest OS\n• Installed on a VM that allows for end-user interaction that is indistinguishable from a standard physical computer/server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Guest OS"
+          },
+          {
+            "ul": [
+              {
+                "t": "Installed on a VM that allows for end-user interaction that is indistinguishable from a standard physical computer/server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q104": [
+      {
+        "doc": "B4-TEXT",
+        "page": 13,
+        "start": 46,
+        "end": 168,
+        "text": "Desktop virtualization is a method of simulating a user workstation so it can be accessed from a remotely connected device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 14,
+        "start": 21,
+        "end": 130,
+        "text": "Desktop Virtualization\n• Used to separate desktop computer environment from physical device used to access it.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Desktop Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used to separate desktop computer environment from physical device used to access it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q105": [
+      {
+        "doc": "B4-TEXT",
+        "page": 13,
+        "start": 1723,
+        "end": 1939,
+        "text": "Since each client is totally separate from one another on the server, this option allows for flexibility, management, and security (Figure 2-2). In simplest terms, a VDI can be a simulated or virtual desktop computer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 15,
+        "start": 259,
+        "end": 414,
+        "text": "Virtual Desktop Infrastructure (VDI): Creates simulated desktops for clients on a 1:1 relationship (1 VM for 1 client).\nUsers do not share the environment.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q106": [
+      {
+        "doc": "B4-TEXT",
+        "page": 14,
+        "start": 1169,
+        "end": 1306,
+        "text": "Server virtualization is the most common type of virtualization. It is the partitioning of a physical server into smaller virtual servers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 147,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q107": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 43,
+        "end": 137,
+        "text": "Server virtualization is accomplished using software like VMware (the current industry leader)…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 220,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.\n• Accomplished using software like VMware (the current industry leader)…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              },
+              {
+                "t": "Accomplished using software like VMware (the current industry leader)…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q108": [
+      {
+        "doc": "B4-TEXT",
+        "page": 28,
+        "start": 123,
+        "end": 164,
+        "text": "Examples: VMWare ESXi & Microsoft Hyper-V.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 261,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.\n• Accomplished using software like VMware (the current industry leader), Citrix XenServer, or Microsoft® Hyper-V.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              },
+              {
+                "t": "Accomplished using software like VMware (the current industry leader), Citrix XenServer, or Microsoft® Hyper-V."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q109": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 1003,
+        "end": 1047,
+        "text": "…the container OS must match the host servers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 21,
+        "start": 99,
+        "end": 335,
+        "text": "• Method where the kernel of the host OS allows for multiple isolated user-space instances.\n◦ Creates containers instead of virtual machines (VMs).\n◦ Greater efficiency than VMs.\n◦ Less Flexibility: container OS must match host server OS.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Method where the kernel of the host OS allows for multiple isolated user-space instances.",
+                "sub": [
+                  "Creates containers instead of virtual machines (VMs).",
+                  "Greater efficiency than VMs.",
+                  "Less Flexibility: container OS must match host server OS."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q110": [
+      {
+        "doc": "B4-TEXT",
+        "page": 25,
+        "start": 1320,
+        "end": 1414,
+        "text": "Containers are essentially logical partitions used to separate applications on the same server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 21,
+        "start": 29,
+        "end": 105,
+        "text": "Containers\n• Logical partitions used to separate applications on same server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Containers"
+          },
+          {
+            "ul": [
+              {
+                "t": "Logical partitions used to separate applications on same server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q111": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 1235,
+        "end": 1368,
+        "text": "An example is emulating another network device like a switch or router on a server, instead of actually purchasing and installing one.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 22,
+        "start": 59,
+        "end": 184,
+        "text": "Hardware Emulation\n• Host or hypervisor will emulate a certain piece of hardware that it presents to the guest virtual server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Hardware Emulation"
+          },
+          {
+            "ul": [
+              {
+                "t": "Host or hypervisor will emulate a certain piece of hardware that it presents to the guest virtual server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q112": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 1472,
+        "end": 1573,
+        "text": "Para-virtualization\nA virtualization technique that allows the guest OS running in a virtual machine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 23,
+        "start": 59,
+        "end": 179,
+        "text": "Para-virtualization\n• Allows the guest OS/applications to have some access and control to the underlying server hardware.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Para-virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows the guest OS/applications to have some access and control to the underlying server hardware."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q113": [
+      {
+        "doc": "B4-TEXT",
+        "page": 16,
+        "start": 754,
+        "end": 878,
+        "text": "…application virtualization allows multiple users to simultaneously access the same application installed on a central server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 25,
+        "start": 21,
+        "end": 279,
+        "text": "Application Virtualization\n• Running specific software applications on central servers while separating these applications from underlying hardware end users are accessing.\n• Allows multiple users to simultaneously access same application on a central server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Application Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Running specific software applications on central servers while separating these applications from underlying hardware end users are accessing."
+              },
+              {
+                "t": "Allows multiple users to simultaneously access same application on a central server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q114": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 192,
+        "end": 392,
+        "text": "Server consolidation is perhaps the easiest, most obvious application of virtualization. It addresses the financial problems many organizations face by increasing the utilization of existing resources.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 31,
+        "start": 24,
+        "end": 89,
+        "text": "Server Consolidation\n• Most obvious application of virtualization.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Consolidation"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most obvious application of virtualization."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q115": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 637,
+        "end": 762,
+        "text": "Load balancing involves running two or more VMs on separate pieces of hardware and dividing the regular workload between them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 32,
+        "start": 24,
+        "end": 140,
+        "text": "Load Balancing\n• Running two or more VMs on separate pieces of hardware and dividing the regular workload among them.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Load Balancing"
+          },
+          {
+            "ul": [
+              {
+                "t": "Running two or more VMs on separate pieces of hardware and dividing the regular workload among them."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q116": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 1380,
+        "end": 1714,
+        "text": "Server pooling utilizes virtualization software to manage a group, or pool, of virtualized servers.\nInstead of installing a virtual machine on a particular server, administrators merely point the virtualization software at the virtual machine image and the software figures out which physical server is best suited to run the machine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 34,
+        "start": 153,
+        "end": 253,
+        "text": "Virtualization software automatically selects the best physical server to run virtual machines (VMs).",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q117": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 1809,
+        "end": 2012,
+        "text": "Disaster Recovery (DR) refers to products and processes helping organizations respond to catastrophic situations; incidents far worse than a single virtual machine crashing or a piece of hardware failing.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 35,
+        "start": 24,
+        "end": 112,
+        "text": "Disaster Recovery\n• Processes and products helping organizations respond to catastrophes.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Disaster Recovery"
+          },
+          {
+            "ul": [
+              {
+                "t": "Processes and products helping organizations respond to catastrophes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q118": [
+      {
+        "doc": "B4-TEXT",
+        "page": 22,
+        "start": 710,
+        "end": 813,
+        "text": "Availability: Ensuring that all data will be readily available to those with appropriate authorization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 9,
+        "start": 238,
+        "end": 295,
+        "text": "Availability: Data readily available to authorized users.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q119": [
+      {
+        "doc": "B4-TEXT",
+        "page": 23,
+        "start": 2345,
+        "end": 2511,
+        "text": "Patch Management\nA common problem with many organizations, even before the introduction of virtualization, is patching efforts focusing only on perceived big targets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 13,
+        "start": 24,
+        "end": 180,
+        "text": "Patch Management\n• Most organizations focus on patching big targets.\n• Third-party components, open-source libraries, and VM software is commonly overlooked.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Patch Management"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most organizations focus on patching big targets."
+              },
+              {
+                "t": "Third-party components, open-source libraries, and VM software is commonly overlooked."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q120": [
+      {
+        "doc": "B4-TEXT",
+        "page": 25,
+        "start": 161,
+        "end": 250,
+        "text": "A host operating system is the primary operating system on a computer system's hard drive.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 20,
+        "start": 15,
+        "end": 104,
+        "text": "A host operating system is the primary operating system on a computer system's hard drive.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q121": [
+      {
+        "doc": "B4-TEXT",
+        "page": 27,
+        "start": 0,
+        "end": 76,
+        "text": "A hosted hypervisor (type 2 hypervisor) requires an OS to first be installed.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 24,
+        "start": 29,
+        "end": 81,
+        "text": "Type 2 Hypervisor\n• Requires a host OS on the server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Type 2 Hypervisor"
+          },
+          {
+            "ul": [
+              {
+                "t": "Requires a host OS on the server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q122": [
+      {
+        "doc": "B4-TEXT",
+        "page": 27,
+        "start": 1084,
+        "end": 1206,
+        "text": "In many cases, a Type 1 hypervisor, also known as a bare-metal hypervisor, is installed directly onto a server's hardware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 25,
+        "start": 29,
+        "end": 157,
+        "text": "Type 1 Hypervisor\n• Software that manages resources and events for virtual environments.\n• Installed directly on server hardware.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Type 1 Hypervisor"
+          },
+          {
+            "ul": [
+              {
+                "t": "Software that manages resources and events for virtual environments."
+              },
+              {
+                "t": "Installed directly on server hardware."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U2-Q123": [
+      {
+        "doc": "B4-TEXT",
+        "page": 29,
+        "start": 379,
+        "end": 480,
+        "text": "…the recommended amount is no less than four NICs for optimal network bandwidth, redundancy, and speed…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 39,
+        "start": 312,
+        "end": 352,
+        "text": "For optimal bandwidth and speed = 4 NICs.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q124": [
+      {
+        "doc": "B4-TEXT",
+        "page": 29,
+        "start": 536,
+        "end": 724,
+        "text": "Input/Output (I/O) Device Support\nJust like with any traditional server or computer, the host server will need a means to interact with the user to make software and system configurations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 40,
+        "start": 50,
+        "end": 147,
+        "text": "Users require a means to interact with the host server to make software and system configurations.",
+        "cleaned": true
+      }
+    ],
+    "B4-U2-Q125": [
+      {
+        "doc": "B4-TEXT",
+        "page": 29,
+        "start": 836,
+        "end": 960,
+        "text": "Most traditional host servers will be equipped with an on-board graphics processing unit (GPU) for a monitor to be connected.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 41,
+        "start": 124,
+        "end": 207,
+        "text": "Servers lacking integrated graphics will need a GPU installed or utilize an adapter.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q052": [
+      {
+        "doc": "B4-TEXT",
+        "page": 31,
+        "start": 803,
+        "end": 897,
+        "text": "Windows® Server is the version of Microsoft’s Operating System currently used by the Air Force.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 5,
+        "start": 199,
+        "end": 251,
+        "text": "Active Directory is proprietary to Windows Server OS.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q053": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 113,
+        "end": 257,
+        "text": "Users and computers that need to obtain access to network resources within the domain must be authenticated by a domain controller in the domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 23,
+        "start": 68,
+        "end": 102,
+        "text": "Manages the domain security policy.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q054": [
+      {
+        "doc": "B4-TEXT",
+        "page": 32,
+        "start": 905,
+        "end": 1029,
+        "text": "A file system directory organizes files and their associated characteristics such as file size, owner, type, and permissions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 6,
+        "start": 216,
+        "end": 257,
+        "text": "A list of resources and associate details.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q055": [
+      {
+        "doc": "B4-TEXT",
+        "page": 32,
+        "start": 1050,
+        "end": 1207,
+        "text": "Active Directory (AD) is a directory service (not just a directory) utilizing the same concepts stated above to store information about all network resources…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 5,
+        "start": 199,
+        "end": 251,
+        "text": "Active Directory is proprietary to Windows Server OS.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q056": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1027,
+        "end": 1128,
+        "text": "Grouping resources logically enables finding a resource by its name rather than its physical location.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 9,
+        "start": 116,
+        "end": 217,
+        "text": "Grouping resources logically enables finding a resource by its name rather than its physical location.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q057": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1142,
+        "end": 1242,
+        "text": "In simple words a directory partition is where the AD information is segregated and logically stored.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 59,
+        "end": 118,
+        "text": "Where the AD information is segregated and logically stored.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q058": [
+      {
+        "doc": "B4-TEXT",
+        "page": 34,
+        "start": 15,
+        "end": 147,
+        "text": "The configuration partition contains replication topology and other configuration data that must be replicated throughout the forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 141,
+        "end": 207,
+        "text": "Configuration: Stores configuration objects for the entire forest.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q059": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1473,
+        "end": 1611,
+        "text": "Schema-Contains the schema container, which stores class and attribute definitions for all existing and possible Active Directory objects.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 211,
+        "end": 273,
+        "text": "Schema: Stores class and attribute definitions for AD objects.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q060": [
+      {
+        "doc": "B4-TEXT",
+        "page": 34,
+        "start": 820,
+        "end": 886,
+        "text": "Attributes define the types of information that an object can hold.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 212,
+        "end": 265,
+        "text": "Objects have attributes that define and describe them.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q061": [
+      {
+        "doc": "B4-TEXT",
+        "page": 35,
+        "start": 86,
+        "end": 216,
+        "text": "A Domain is also a group of users, servers, and other resources sharing a centralized database of account and security information.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 15,
+        "start": 56,
+        "end": 169,
+        "text": "A group of users, servers, and other resources sharing a centralized database of account and security information.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q062": [
+      {
+        "doc": "B4-TEXT",
+        "page": 35,
+        "start": 1209,
+        "end": 1298,
+        "text": "A domain tree is simply a collection of one or more domains that share a common namespace.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 61,
+        "end": 126,
+        "text": "A collection of one or more domains that share a common namespace.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q063": [
+      {
+        "doc": "B4-TEXT",
+        "page": 36,
+        "start": 236,
+        "end": 294,
+        "text": "At the top of the Active Directory structure is the Forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 195,
+        "end": 233,
+        "text": "Collection of one or more domain trees.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q064": [
+      {
+        "doc": "B4-TEXT",
+        "page": 36,
+        "start": 782,
+        "end": 877,
+        "text": "The first domain created in the AD forest is automatically designated as the forest root domain…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 61,
+        "end": 95,
+        "text": "First domain created in the forest.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q065": [
+      {
+        "doc": "B4-TEXT",
+        "page": 37,
+        "start": 1866,
+        "end": 2062,
+        "text": "An object is the basic element of Active Directory in Microsoft Windows that represents something on the network, such as a user, a group, a computer, an application, a printer, or a shared folder.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 108,
+        "end": 141,
+        "text": "Basic element of Active Directory.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q066": [
+      {
+        "doc": "B4-TEXT",
+        "page": 38,
+        "start": 1155,
+        "end": 1215,
+        "text": "A leaf describes an endpoint of a branch in Active Directory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 275,
+        "end": 315,
+        "text": "Endpoint of a branch in Active Directory.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q067": [
+      {
+        "doc": "B4-TEXT",
+        "page": 39,
+        "start": 175,
+        "end": 294,
+        "text": "The physical structure of Active Directory defines how the domains are physically connected or structured to each other.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 20,
+        "start": 99,
+        "end": 168,
+        "text": "Network can be a geographically separated WAN between cities or bases.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q068": [
+      {
+        "doc": "B4-TEXT",
+        "page": 39,
+        "start": 695,
+        "end": 754,
+        "text": "Active Directory sites are defined as a range of IP subnets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 20,
+        "start": 171,
+        "end": 209,
+        "text": "A range of IP subnets defines the site.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q069": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 1392,
+        "end": 1476,
+        "text": "Global catalog servers include Active Directory objects from all domains in a forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 236,
+        "end": 339,
+        "text": "Trees sharing a common global catalog, directory schema, logical structure, and directory configuration.",
+        "cleaned": true
+      }
+    ],
+    "B4-U3-Q070": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 2228,
+        "end": 2376,
+        "text": "Member servers are usually used for dedicated network purposes such as file and print servers, application servers, database servers, or web servers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 24,
+        "start": 215,
+        "end": 364,
+        "text": "Member Servers\n• Usually used for dedicated network purposes such as:\n• File and print servers.\n• Database servers.\n• Application servers.\n• Web servers.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Member Servers"
+          },
+          {
+            "ul": [
+              {
+                "t": "Usually used for dedicated network purposes such as:"
+              },
+              {
+                "t": "File and print servers."
+              },
+              {
+                "t": "Database servers."
+              },
+              {
+                "t": "Application servers."
+              },
+              {
+                "t": "Web servers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U4-Q059": [
+      {
+        "doc": "B4-TEXT",
+        "page": 47,
+        "start": 0,
+        "end": 149,
+        "text": "DNS resolves host names to IP addresses. Host names are much easier for people to remember than IP addresses when trying to connect to another system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 5,
+        "start": 300,
+        "end": 365,
+        "text": "DNS resolves host names (websites) to IP addresses and vice versa.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q060": [
+      {
+        "doc": "B4-TEXT",
+        "page": 50,
+        "start": 1492,
+        "end": 1626,
+        "text": "For fault tolerance and to reduce network traffic, it is often useful to keep copies of DNS domain information on more than one server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 20,
+        "start": 37,
+        "end": 108,
+        "text": "Useful to keep copies of DNS domain information on more than one server.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q061": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1049,
+        "end": 1171,
+        "text": "The goal of DNS is to resolve a fully qualified domain name (FQDN) to an IP address using a process called name resolution.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 5,
+        "start": 135,
+        "end": 234,
+        "text": "Active Directory uses DNS to locate networked computers by resolving computer names to IP addresses.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q062": [
+      {
+        "doc": "B4-TEXT",
+        "page": 47,
+        "start": 900,
+        "end": 1046,
+        "text": "…a resolver is software running on a TCP/IP host that enables the host to query a name server to resolve a host name into its associated IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 7,
+        "start": 23,
+        "end": 156,
+        "text": "Software running on a TCP/IP host that enables the host to query a name server and resolve a host name into its associated IP address.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q063": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 18,
+        "end": 132,
+        "text": "A resource record is an individual entry in a DNS database that contains information about domain names in the DNS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 9,
+        "start": 30,
+        "end": 105,
+        "text": "Entry in a DNS database that contains information about domain names in DNS.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q064": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 1055,
+        "end": 1130,
+        "text": "A zone is a part of the DNS namespace for which a DNS server is responsible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 15,
+        "start": 313,
+        "end": 367,
+        "text": "DNS servers are responsible for their respective zones.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q065": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 985,
+        "end": 1066,
+        "text": "NS (name server) Indicates a DNS name server that is authoritative for the domain…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 172,
+        "end": 223,
+        "text": "Authoritative – Can answer DNS queries for its zone.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q066": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 1405,
+        "end": 1537,
+        "text": "A name server is said to be authoritative when it can answer queries based on the resource records stored in the zones they maintain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 172,
+        "end": 223,
+        "text": "Authoritative – Can answer DNS queries for its zone.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q067": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 149,
+        "end": 268,
+        "text": "Servers contain databases of associated names and IP addresses and provide this information to the resolvers on request.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 11,
+        "start": 239,
+        "end": 336,
+        "text": "Name servers are distributed all over the Internet and within organizations to answer DNS queries.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q068": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 292,
+        "end": 391,
+        "text": "Primary Name Server: Contains the master copy of the zone file for the zones it has authority over.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 26,
+        "end": 125,
+        "text": "Primary Name Server\n• Contains the master copy of the zone file for the zones it has authority over.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Primary Name Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Contains the master copy of the zone file for the zones it has authority over."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U4-Q069": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 512,
+        "end": 659,
+        "text": "Secondary Name Server: Obtains its zone files using a zone transfer from the primary (master) name server. Contains zone copies that are read only.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 12,
+        "start": 226,
+        "end": 299,
+        "text": "Secondary Name Server\n• Obtains its zone files from a primary name server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Secondary Name Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Obtains its zone files from a primary name server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U4-Q070": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 945,
+        "end": 1017,
+        "text": "The DNS hierarchical inverted tree structure is called the DNS namespace.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 22,
+        "start": 16,
+        "end": 83,
+        "text": "The DNS namespace is hierarchical in structure divided into domains.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q071": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1173,
+        "end": 1351,
+        "text": "A DNS query (also known as a lookup) is simply the technical term used to refer to a name-to-IP address (forward lookup) or IP address-to-name resolution (reverse lookup) request.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 32,
+        "start": 120,
+        "end": 155,
+        "text": "Name to IP address (forward lookup).",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q072": [
+      {
+        "doc": "B4-TEXT",
+        "page": 50,
+        "start": 1056,
+        "end": 1163,
+        "text": "A reverse lookup allows you to specify an IP address and the DNS server returns the hostname defined for it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 32,
+        "start": 158,
+        "end": 193,
+        "text": "IP address to name (reverse lookup).",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q073": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 926,
+        "end": 1029,
+        "text": "The process of moving information from the primary zone to the secondary zone is called a zone transfer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 20,
+        "start": 155,
+        "end": 248,
+        "text": "Essential that servers automatically synchronize information among themselves – Zone Transfer.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q074": [
+      {
+        "doc": "B4-TEXT",
+        "page": 52,
+        "start": 38,
+        "end": 167,
+        "text": "The root is reached through 13 server addresses, located world-wide. These servers form the upper-most layer of the DNS namespace.",
+        "cleaned": true,
+        "corrections": [
+          {
+            "id": "B4-ERR-005",
+            "printed": "The root consists of 13 name servers, located world-wide."
+          }
+        ]
+      },
+      {
+        "doc": "B4-L4",
+        "page": 23,
+        "start": 28,
+        "end": 100,
+        "text": "Name servers forming the upper-most layer of the DNS namespace hierarchy.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q075": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 1673,
+        "end": 1803,
+        "text": "Top-Level Domains: this layer is made up of many more DNS name servers providing name resolutions for .com, .edu, .gov, .net, etc.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 24,
+        "start": 33,
+        "end": 85,
+        "text": "Name servers forming the layer under the Root Domain.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q076": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 1997,
+        "end": 2079,
+        "text": "Second-Level Domains: most domain names typically stop at the Second-Level domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 25,
+        "start": 36,
+        "end": 93,
+        "text": "Name servers forming the layer under the Top-Level Domain.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q077": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 2213,
+        "end": 2288,
+        "text": "In large organizations third level domains provide division for departments…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 26,
+        "start": 117,
+        "end": 205,
+        "text": "In large organizations third-level domains provide division for departments or functions.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q078": [
+      {
+        "doc": "B4-TEXT",
+        "page": 53,
+        "start": 29,
+        "end": 145,
+        "text": "The fully qualified domain (FQDN) name is the complete domain name for a specific computer, or host, on the internet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 28,
+        "start": 51,
+        "end": 167,
+        "text": "The fully qualified domain (FQDN) name is the complete domain name for a specific computer, or host, on the internet.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q079": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1173,
+        "end": 1351,
+        "text": "A DNS query (also known as a lookup) is simply the technical term used to refer to a name-to-IP address (forward lookup) or IP address-to-name resolution (reverse lookup) request.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 32,
+        "start": 14,
+        "end": 116,
+        "text": "A DNS query (lookup) is simply a technical term for the search used in the DNS name resolution process.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q080": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1634,
+        "end": 1823,
+        "text": "In a recursive query a client provides a hostname, and the DNS resolver must provide an answer — it responds with either a relevant resource record, or an error message if it can't be found.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 33,
+        "start": 30,
+        "end": 138,
+        "text": "A client provides a hostname, and the DNS resolver must provide an answer – either a record or error message.",
+        "cleaned": true
+      }
+    ],
+    "B4-U4-Q081": [
+      {
+        "doc": "B4-TEXT",
+        "page": 55,
+        "start": 1592,
+        "end": 1696,
+        "text": "In an iterative query, a DNS client provides a hostname, and the DNS resolver returns the best answer it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 35,
+        "start": 30,
+        "end": 112,
+        "text": "A client provides a hostname, and the DNS resolver provides the best answer it can.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 61,
+        "start": 814,
+        "end": 886,
+        "text": "DHCP is a client-server protocol that uses DHCP servers and DHCP clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 22,
+        "start": 65,
+        "end": 150,
+        "text": "Client broadcasts a request to lease an address from one of the offering DHCP servers.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 61,
+        "start": 888,
+        "end": 1028,
+        "text": "A DHCP server is a machine that runs a service that can lease out IP addresses and other TCP/IP information to any client that requests them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 6,
+        "start": 13,
+        "end": 85,
+        "text": "A range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 61,
+        "start": 1662,
+        "end": 1745,
+        "text": "A scope is a range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 6,
+        "start": 13,
+        "end": 85,
+        "text": "A range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q031": [
+      {
+        "doc": "B4-TEXT",
+        "page": 64,
+        "start": 504,
+        "end": 593,
+        "text": "A DHCP lease is the duration for which a DHCP server loans an IP address to a DHCP client.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 18,
+        "start": 51,
+        "end": 120,
+        "text": "Duration for which a DHCP server loans an IP address to a DHCP client.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 65,
+        "start": 43,
+        "end": 189,
+        "text": "DHCP clients obtain a DHCP lease for an IP address, a subnet mask, and various DHCP options from DHCP servers in a four-step process called (DORA).",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 21,
+        "start": 0,
+        "end": 47,
+        "text": "Client Leasing IP Address\n• DHCP Process (DORA)",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Client Leasing IP Address"
+          },
+          {
+            "ul": [
+              {
+                "t": "DHCP Process (DORA)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U5-Q033": [
+      {
+        "doc": "B4-TEXT",
+        "page": 63,
+        "start": 309,
+        "end": 396,
+        "text": "Exclusions are addresses or a range of addresses that are not distributed by the server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 15,
+        "start": 89,
+        "end": 174,
+        "text": "Exclusions are addresses or a range of address that are not distributed by the server.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q034": [
+      {
+        "doc": "B4-TEXT",
+        "page": 65,
+        "start": 275,
+        "end": 333,
+        "text": "DHCP servers on the network offer an address to the client.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 21,
+        "start": 127,
+        "end": 185,
+        "text": "DHCP servers on the network offer an address to the client.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q035": [
+      {
+        "doc": "B4-TEXT",
+        "page": 62,
+        "start": 3566,
+        "end": 3673,
+        "text": "Administrators can create a pool of static IP addresses within a scope by excluding them from the DHCP pool.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 14,
+        "start": 62,
+        "end": 136,
+        "text": "Any devices with static IP addresses should be added to the exclusion zone.",
+        "cleaned": true
+      }
+    ],
+    "B4-U5-Q036": [
+      {
+        "doc": "B4-TEXT",
+        "page": 65,
+        "start": 43,
+        "end": 152,
+        "text": "DHCP clients obtain a DHCP lease for an IP address, a subnet mask, and various DHCP options from DHCP servers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 8,
+        "start": 121,
+        "end": 180,
+        "text": "Assign DHCP options to the DHCP server if clients need them.",
+        "cleaned": true
+      }
+    ],
+    "B4-U6-Q031": [
+      {
+        "doc": "B4-TEXT",
+        "page": 68,
+        "start": 1314,
+        "end": 1494,
+        "text": "Logical Security consists of software safeguards for an organization's systems, including user identification, and password access authenticating access rights and authority levels.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 6,
+        "start": 98,
+        "end": 182,
+        "text": "Logical security applies the following software safeguards to organization’s systems.",
+        "cleaned": true
+      }
+    ],
+    "B4-U6-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 68,
+        "start": 1710,
+        "end": 1775,
+        "text": "An account is a set of credentials for participating in a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 8,
+        "start": 0,
+        "end": 30,
+        "text": "Account\n• A Set of Credentials",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Account"
+          },
+          {
+            "ul": [
+              {
+                "t": "A Set of Credentials"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U6-Q033": [
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 692,
+        "end": 791,
+        "text": "An administrator account is an account that allows you to make changes that will affect other users.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 10,
+        "start": 8,
+        "end": 87,
+        "text": "Administrator Account\n• Allows you to make changes that will affect other users.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Administrator Account"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows you to make changes that will affect other users."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U6-Q034": [
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 1429,
+        "end": 1523,
+        "text": "Each user account represents a unique user. The user account stores information about the user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 11,
+        "start": 8,
+        "end": 84,
+        "text": "User Account\n• Represents a unique user.\n• Stores information about the user.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "User Account"
+          },
+          {
+            "ul": [
+              {
+                "t": "Represents a unique user."
+              },
+              {
+                "t": "Stores information about the user."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U6-Q035": [
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 2434,
+        "end": 2534,
+        "text": "Users who have a local user account can log on only to the computer on which the account was created.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 12,
+        "start": 185,
+        "end": 247,
+        "text": "Usually implemented on a PC used for training or in kiosk mode.",
+        "cleaned": true
+      }
+    ],
+    "B4-U6-Q036": [
+      {
+        "doc": "B4-TEXT",
+        "page": 70,
+        "start": 2351,
+        "end": 2495,
+        "text": "Permissions are implemented in Microsoft systems using discretionary access control lists (DACLs), which are attached to the object they control.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 14,
+        "start": 0,
+        "end": 74,
+        "text": "Permissions\n• Implemented using Discretionary access control lists (DACLs).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Permissions"
+          },
+          {
+            "ul": [
+              {
+                "t": "Implemented using Discretionary access control lists (DACLs)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U6-Q037": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 913,
+        "end": 978,
+        "text": "Rights enable a user account or group to perform predefined tasks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 16,
+        "start": 9,
+        "end": 51,
+        "text": "Rights are given to user or group accounts.",
+        "cleaned": true
+      }
+    ],
+    "B4-U6-Q038": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 2028,
+        "end": 2186,
+        "text": "Group Policy is a feature of the Microsoft Windows NT family of operating systems that controls the working environment of user accounts and computer accounts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 18,
+        "start": 0,
+        "end": 69,
+        "text": "Group Policy Objects\n• Feature of Microsoft Windows operating systems.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Group Policy Objects"
+          },
+          {
+            "ul": [
+              {
+                "t": "Feature of Microsoft Windows operating systems."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U6-Q039": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 2341,
+        "end": 2504,
+        "text": "Group Policy Objects (GPOs) are a collection of Group Policy settings that defines what a system will look like and how it will behave for a defined group of users.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 18,
+        "start": 268,
+        "end": 374,
+        "text": "A collection of Group Policy settings that defines how a system will function for a defined group of users.",
+        "cleaned": true
+      }
+    ],
+    "B4-U6-Q040": [
+      {
+        "doc": "B4-TEXT",
+        "page": 76,
+        "start": 540,
+        "end": 653,
+        "text": "…a STIG is a DISA generated configuration standard consisting of cybersecurity requirements for a specific product.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 30,
+        "start": 22,
+        "end": 109,
+        "text": "Configuration standards consisting of cybersecurity requirements for a specific product.",
+        "cleaned": true
+      }
+    ],
+    "B4-U6-Q041": [
+      {
+        "doc": "B4-TEXT",
+        "page": 70,
+        "start": 1935,
+        "end": 2028,
+        "text": "All domain accounts are stored in a central database on the domain controller for that domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 13,
+        "start": 178,
+        "end": 276,
+        "text": "• Users are given rights to groups and resources.\n• Gives admins central point of control over users.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Users are given rights to groups and resources."
+              },
+              {
+                "t": "Gives admins central point of control over users."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U7-Q025": [
+      {
+        "doc": "B4-TEXT",
+        "page": 78,
+        "start": 1317,
+        "end": 1479,
+        "text": "Services are utility programs that run silently in the background to monitor and take care of certain subsystems to ensure that the operating system runs properly.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 5,
+        "start": 128,
+        "end": 269,
+        "text": "Utility programs that run silently in background to monitor and take care of certain subsystems to ensure that operating system runs properly.",
+        "cleaned": true
+      }
+    ],
+    "B4-U7-Q026": [
+      {
+        "doc": "B4-TEXT",
+        "page": 80,
+        "start": 2,
+        "end": 102,
+        "text": "DNS Client Service: This service resolves domain names to IP addresses and locally caches this data.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 7,
+        "start": 328,
+        "end": 415,
+        "text": "DNS Client Service\n• Resolves domain names to IP addresses and locally caches this data.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "DNS Client Service"
+          },
+          {
+            "ul": [
+              {
+                "t": "Resolves domain names to IP addresses and locally caches this data."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U7-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 80,
+        "start": 1676,
+        "end": 1801,
+        "text": "The Windows Task Manager (Figure 7-1) is a handy utility that gives you a bird's-eye view of what's going on with your system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 10,
+        "start": 15,
+        "end": 91,
+        "text": "Utility that gives you a bird's-eye view of what's going on with your system.",
+        "cleaned": true
+      }
+    ],
+    "B4-U7-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 79,
+        "start": 1023,
+        "end": 1109,
+        "text": "Active Directory oversees centralized domain management and identity-related functions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 167,
+        "end": 263,
+        "text": "Active Directory Service\n• Oversees centralized domain management and identity-related functions.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Active Directory Service"
+          },
+          {
+            "ul": [
+              {
+                "t": "Oversees centralized domain management and identity-related functions."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U7-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 81,
+        "start": 27,
+        "end": 122,
+        "text": "The Services tab, as shown in Figure 7-2, shows you all the current Windows 10 services running.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 15,
+        "end": 131,
+        "text": "Services can be observed under Services Tab of Windows Task Manager or Microsoft Management Console Services Snap-in.",
+        "cleaned": true
+      }
+    ],
+    "B4-U7-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 80,
+        "start": 1441,
+        "end": 1645,
+        "text": "Windows administrators can manage services via the Windows Task Manager, Services Snap-in built upon the Microsoft Management Console (MMC), command line tool (sc.exe) in Windows NT, or Windows PowerShell…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 15,
+        "end": 131,
+        "text": "Services can be observed under Services Tab of Windows Task Manager or Microsoft Management Console Services Snap-in.",
+        "cleaned": true
+      }
+    ],
+    "B4-U8-Q020": [
+      {
+        "doc": "B4-TEXT",
+        "page": 84,
+        "start": 917,
+        "end": 1015,
+        "text": "For example, when you click on the application Yahoo, the process is Yahoo.exe, the executing file.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 5,
+        "start": 76,
+        "end": 135,
+        "text": "Actions happening when something is happening or being done.",
+        "cleaned": true
+      }
+    ],
+    "B4-U8-Q021": [
+      {
+        "doc": "B4-TEXT",
+        "page": 84,
+        "start": 1018,
+        "end": 1192,
+        "text": "However, there are some processes that should never be deleted because if terminated, they can freeze or crash your system. Seven such processes are:\n• System (Ntoskrnl.exe)",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "However, there are some processes that should never be deleted because if terminated, they can freeze or crash your system. Seven such processes are:"
+          },
+          {
+            "ul": [
+              {
+                "t": "System (Ntoskrnl.exe)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "doc": "B4-L8",
+        "page": 5,
+        "start": 211,
+        "end": 283,
+        "text": "Some process should never be deleted; termination can cause system crash.",
+        "cleaned": true
+      }
+    ],
+    "B4-U8-Q022": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1471,
+        "end": 1554,
+        "text": "There are two types of server processes: work processes and communication processes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 10,
+        "start": 19,
+        "end": 108,
+        "text": "Specific operations and processes can be divided into two types:\n1. Work 2. Communication.",
+        "cleaned": true
+      }
+    ],
+    "B4-U8-Q023": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 694,
+        "end": 850,
+        "text": "The Command shell was the first shell built into Windows to automate routine tasks, like user account management or nightly backups, with batch (.bat) files.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 8,
+        "start": 120,
+        "end": 215,
+        "text": "Command Shell (Command Prompt)\n• First shell created to automate tasks using batch (.bat) files.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Command Shell (Command Prompt)"
+          },
+          {
+            "ul": [
+              {
+                "t": "First shell created to automate tasks using batch (.bat) files."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U8-Q024": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1318,
+        "end": 1468,
+        "text": "You can run both Windows Commands and PowerShell cmdlets in PowerShell, but the Command shell can only run Windows Commands and not PowerShell cmdlets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 8,
+        "start": 323,
+        "end": 413,
+        "text": "2. PowerShell\n• Extends capabilities of Command Shell.\n• More extensible scripting language.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "2. PowerShell"
+          },
+          {
+            "ul": [
+              {
+                "t": "Extends capabilities of Command Shell."
+              },
+              {
+                "t": "More extensible scripting language."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U8-Q025": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1689,
+        "end": 1815,
+        "text": "Work processes do the actual server work. They activate, generate, and execute tasks, and monitor them until they are finished.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 11,
+        "start": 19,
+        "end": 122,
+        "text": "Work\n• Does the actual \"server work“.\n• Activate, generate and execute tasks, and monitor until finished.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Work"
+          },
+          {
+            "ul": [
+              {
+                "t": "Does the actual \"server work“."
+              },
+              {
+                "t": "Activate, generate and execute tasks, and monitor until finished."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-U8-Q026": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1817,
+        "end": 2067,
+        "text": "The primary work process is used for special tasks. It performs central work-process tasks which must not be allocated (time basis, process administration, etc.). At system startup, the work process which starts first becomes the primary work process.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 11,
+        "start": 125,
+        "end": 248,
+        "text": "Primary work process used for special tasks (work-central tasks not allocated such as time basis or process administration).",
+        "cleaned": true
+      }
+    ],
+    "B4-U8-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 2325,
+        "end": 2411,
+        "text": "The communication processes hold the connections to the agents and the user interfaces.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 12,
+        "start": 84,
+        "end": 193,
+        "text": "All communication between agents and User Interfaces is exclusively performed through communication processes.",
+        "cleaned": true
+      }
+    ],
+    "B4-U8-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 86,
+        "start": 410,
+        "end": 591,
+        "text": "Right-clicking on any value in the Processes tab (Figure 8-2) gives you the option to end tasks, create dump files for troubleshooting, and learn more information about each process.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 15,
+        "start": 0,
+        "end": 77,
+        "text": "Processes\n• Breaks down how everything on your system is currently performing.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Processes"
+          },
+          {
+            "ul": [
+              {
+                "t": "Breaks down how everything on your system is currently performing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U1-Q022": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 388,
+        "end": 471,
+        "text": "By default, no computer on a peer-to-peer network has more authority than any other.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 12,
+        "start": 212,
+        "end": 255,
+        "text": "No computer has more authority than another.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U1-Q023": [
+      {
+        "doc": "B4-TEXT",
+        "page": 5,
+        "start": 1087,
+        "end": 1191,
+        "text": "Client-server architecture is a network where each computer is configured either as a client or a server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 13,
+        "start": 153,
+        "end": 212,
+        "text": "Clients use the servers as intermediaries for communication.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U1-Q025": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 1182,
+        "end": 1241,
+        "text": "Thick clients are also known as fat clients or rich clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 16,
+        "start": 149,
+        "end": 201,
+        "text": "Two types of clients:\n• 1. Thin client.\n• 2. Thick client.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Two types of clients:"
+          },
+          {
+            "ul": [
+              {
+                "t": "1. Thin client."
+              },
+              {
+                "t": "2. Thick client."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U1-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 3,
+        "start": 1247,
+        "end": 1344,
+        "text": "A multipurpose server can be, for example, both a file server and a print server at the same time.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 7,
+        "start": 194,
+        "end": 242,
+        "text": "Multipurpose = Flexible. Performs multiple tasks.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U1-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 4,
+        "start": 17,
+        "end": 125,
+        "text": "A dedicated server is assigned to provide specific applications or services for the network and nothing else.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 13,
+        "start": 15,
+        "end": 73,
+        "text": "Client Server Architecture\n• Also called a Dedicated model.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Client Server Architecture"
+          },
+          {
+            "ul": [
+              {
+                "t": "Also called a Dedicated model."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U1-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 8,
+        "start": 1724,
+        "end": 1795,
+        "text": "Sometimes the application server is referred to as a type of middleware.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 23,
+        "start": 132,
+        "end": 188,
+        "text": "Application Server\n• Referred to as a type of middleware.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Application Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Referred to as a type of middleware."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U1-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 6,
+        "start": 632,
+        "end": 766,
+        "text": "The term thin client refers to either a software program or actual computer relying heavily on another computer to do most of its work.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 16,
+        "start": 149,
+        "end": 201,
+        "text": "Two types of clients:\n• 1. Thin client.\n• 2. Thick client.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Two types of clients:"
+          },
+          {
+            "ul": [
+              {
+                "t": "1. Thin client."
+              },
+              {
+                "t": "2. Thick client."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U1-Q031": [
+      {
+        "doc": "B4-TEXT",
+        "page": 9,
+        "start": 2144,
+        "end": 2295,
+        "text": "Telnet is a protocol that allows users to connect to a remote computer over the Internet and use programs and data as if they were on the local machine.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L1",
+        "page": 27,
+        "start": 232,
+        "end": 332,
+        "text": "Telnet Server\n• Allows users to connect to a remote computer over the Internet using telnet protocol.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Telnet Server"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows users to connect to a remote computer over the Internet using telnet protocol."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q044": [
+      {
+        "doc": "B4-TEXT",
+        "page": 14,
+        "start": 1169,
+        "end": 1306,
+        "text": "Server virtualization is the most common type of virtualization. It is the partitioning of a physical server into smaller virtual servers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 147,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q045": [
+      {
+        "doc": "B4-TEXT",
+        "page": 15,
+        "start": 43,
+        "end": 137,
+        "text": "Server virtualization is accomplished using software like VMware (the current industry leader)…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 220,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.\n• Accomplished using software like VMware (the current industry leader)…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              },
+              {
+                "t": "Accomplished using software like VMware (the current industry leader)…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q046": [
+      {
+        "doc": "B4-TEXT",
+        "page": 28,
+        "start": 123,
+        "end": 164,
+        "text": "Examples: VMWare ESXi & Microsoft Hyper-V.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 18,
+        "start": 21,
+        "end": 261,
+        "text": "Server Virtualization\n• Most common type of virtualization.\n• Partitioning physical server (Host) into smaller virtual servers.\n• Accomplished using software like VMware (the current industry leader), Citrix XenServer, or Microsoft® Hyper-V.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Server Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Most common type of virtualization."
+              },
+              {
+                "t": "Partitioning physical server (Host) into smaller virtual servers."
+              },
+              {
+                "t": "Accomplished using software like VMware (the current industry leader), Citrix XenServer, or Microsoft® Hyper-V."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q047": [
+      {
+        "doc": "B4-TEXT",
+        "page": 12,
+        "start": 1209,
+        "end": 1361,
+        "text": "A guest OS is installed on virtual computer architecture and allows for end-user interaction that is indistinguishable from a standard physical computer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 11,
+        "start": 26,
+        "end": 158,
+        "text": "Guest OS\n• Installed on a VM that allows for end-user interaction that is indistinguishable from a standard physical computer/server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Guest OS"
+          },
+          {
+            "ul": [
+              {
+                "t": "Installed on a VM that allows for end-user interaction that is indistinguishable from a standard physical computer/server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q048": [
+      {
+        "doc": "B4-TEXT",
+        "page": 29,
+        "start": 379,
+        "end": 480,
+        "text": "…the recommended amount is no less than four NICs for optimal network bandwidth, redundancy, and speed…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 39,
+        "start": 312,
+        "end": 352,
+        "text": "For optimal bandwidth and speed = 4 NICs.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U2-Q049": [
+      {
+        "doc": "B4-TEXT",
+        "page": 29,
+        "start": 536,
+        "end": 724,
+        "text": "Input/Output (I/O) Device Support\nJust like with any traditional server or computer, the host server will need a means to interact with the user to make software and system configurations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 40,
+        "start": 50,
+        "end": 147,
+        "text": "Users require a means to interact with the host server to make software and system configurations.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U2-Q050": [
+      {
+        "doc": "B4-TEXT",
+        "page": 29,
+        "start": 836,
+        "end": 960,
+        "text": "Most traditional host servers will be equipped with an on-board graphics processing unit (GPU) for a monitor to be connected.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 41,
+        "start": 124,
+        "end": 207,
+        "text": "Servers lacking integrated graphics will need a GPU installed or utilize an adapter.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U2-Q051": [
+      {
+        "doc": "B4-TEXT",
+        "page": 11,
+        "start": 1307,
+        "end": 1361,
+        "text": "Virtualization simply separates hardware from software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 6,
+        "start": 26,
+        "end": 80,
+        "text": "Virtualization simply separates hardware from software.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U2-Q052": [
+      {
+        "doc": "B4-TEXT",
+        "page": 13,
+        "start": 46,
+        "end": 168,
+        "text": "Desktop virtualization is a method of simulating a user workstation so it can be accessed from a remotely connected device.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 14,
+        "start": 21,
+        "end": 130,
+        "text": "Desktop Virtualization\n• Used to separate desktop computer environment from physical device used to access it.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Desktop Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Used to separate desktop computer environment from physical device used to access it."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q053": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 637,
+        "end": 762,
+        "text": "Load balancing involves running two or more VMs on separate pieces of hardware and dividing the regular workload between them.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 32,
+        "start": 24,
+        "end": 140,
+        "text": "Load Balancing\n• Running two or more VMs on separate pieces of hardware and dividing the regular workload among them.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Load Balancing"
+          },
+          {
+            "ul": [
+              {
+                "t": "Running two or more VMs on separate pieces of hardware and dividing the regular workload among them."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q054": [
+      {
+        "doc": "B4-TEXT",
+        "page": 16,
+        "start": 754,
+        "end": 878,
+        "text": "…application virtualization allows multiple users to simultaneously access the same application installed on a central server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 25,
+        "start": 21,
+        "end": 279,
+        "text": "Application Virtualization\n• Running specific software applications on central servers while separating these applications from underlying hardware end users are accessing.\n• Allows multiple users to simultaneously access same application on a central server.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Application Virtualization"
+          },
+          {
+            "ul": [
+              {
+                "t": "Running specific software applications on central servers while separating these applications from underlying hardware end users are accessing."
+              },
+              {
+                "t": "Allows multiple users to simultaneously access same application on a central server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U2-Q055": [
+      {
+        "doc": "B4-TEXT",
+        "page": 12,
+        "start": 846,
+        "end": 989,
+        "text": "The hypervisor or Virtual Machine Monitor (VMM) is the link managing the communications between the host server and the virtualized environment.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 10,
+        "start": 84,
+        "end": 160,
+        "text": "Link managing communications between host server and virtualized environment.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U2-Q056": [
+      {
+        "doc": "B4-TEXT",
+        "page": 25,
+        "start": 161,
+        "end": 250,
+        "text": "A host operating system is the primary operating system on a computer system's hard drive.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2CE",
+        "page": 20,
+        "start": 15,
+        "end": 104,
+        "text": "A host operating system is the primary operating system on a computer system's hard drive.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U2-Q057": [
+      {
+        "doc": "B4-TEXT",
+        "page": 18,
+        "start": 1809,
+        "end": 2012,
+        "text": "Disaster Recovery (DR) refers to products and processes helping organizations respond to catastrophic situations; incidents far worse than a single virtual machine crashing or a piece of hardware failing.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L2AB",
+        "page": 35,
+        "start": 24,
+        "end": 112,
+        "text": "Disaster Recovery\n• Processes and products helping organizations respond to catastrophes.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Disaster Recovery"
+          },
+          {
+            "ul": [
+              {
+                "t": "Processes and products helping organizations respond to catastrophes."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U3-Q023": [
+      {
+        "doc": "B4-TEXT",
+        "page": 32,
+        "start": 1050,
+        "end": 1207,
+        "text": "Active Directory (AD) is a directory service (not just a directory) utilizing the same concepts stated above to store information about all network resources…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 5,
+        "start": 199,
+        "end": 251,
+        "text": "Active Directory is proprietary to Windows Server OS.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q024": [
+      {
+        "doc": "B4-TEXT",
+        "page": 33,
+        "start": 1142,
+        "end": 1242,
+        "text": "In simple words a directory partition is where the AD information is segregated and logically stored.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 11,
+        "start": 59,
+        "end": 118,
+        "text": "Where the AD information is segregated and logically stored.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q025": [
+      {
+        "doc": "B4-TEXT",
+        "page": 35,
+        "start": 1209,
+        "end": 1298,
+        "text": "A domain tree is simply a collection of one or more domains that share a common namespace.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 61,
+        "end": 126,
+        "text": "A collection of one or more domains that share a common namespace.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q026": [
+      {
+        "doc": "B4-TEXT",
+        "page": 36,
+        "start": 236,
+        "end": 294,
+        "text": "At the top of the Active Directory structure is the Forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 195,
+        "end": 233,
+        "text": "Collection of one or more domain trees.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 36,
+        "start": 782,
+        "end": 877,
+        "text": "The first domain created in the AD forest is automatically designated as the forest root domain…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 61,
+        "end": 95,
+        "text": "First domain created in the forest.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 37,
+        "start": 1866,
+        "end": 2062,
+        "text": "An object is the basic element of Active Directory in Microsoft Windows that represents something on the network, such as a user, a group, a computer, an application, a printer, or a shared folder.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 108,
+        "end": 141,
+        "text": "Basic element of Active Directory.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 38,
+        "start": 1155,
+        "end": 1215,
+        "text": "A leaf describes an endpoint of a branch in Active Directory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 17,
+        "start": 275,
+        "end": 315,
+        "text": "Endpoint of a branch in Active Directory.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 39,
+        "start": 695,
+        "end": 754,
+        "text": "Active Directory sites are defined as a range of IP subnets.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 20,
+        "start": 171,
+        "end": 209,
+        "text": "A range of IP subnets defines the site.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q031": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 1392,
+        "end": 1476,
+        "text": "Global catalog servers include Active Directory objects from all domains in a forest.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 16,
+        "start": 236,
+        "end": 339,
+        "text": "Trees sharing a common global catalog, directory schema, logical structure, and directory configuration.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U3-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 40,
+        "start": 113,
+        "end": 257,
+        "text": "Users and computers that need to obtain access to network resources within the domain must be authenticated by a domain controller in the domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L3",
+        "page": 23,
+        "start": 68,
+        "end": 102,
+        "text": "Manages the domain security policy.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q027": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1049,
+        "end": 1171,
+        "text": "The goal of DNS is to resolve a fully qualified domain name (FQDN) to an IP address using a process called name resolution.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 5,
+        "start": 135,
+        "end": 234,
+        "text": "Active Directory uses DNS to locate networked computers by resolving computer names to IP addresses.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q028": [
+      {
+        "doc": "B4-TEXT",
+        "page": 47,
+        "start": 900,
+        "end": 1046,
+        "text": "…a resolver is software running on a TCP/IP host that enables the host to query a name server to resolve a host name into its associated IP address.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 7,
+        "start": 23,
+        "end": 156,
+        "text": "Software running on a TCP/IP host that enables the host to query a name server and resolve a host name into its associated IP address.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q029": [
+      {
+        "doc": "B4-TEXT",
+        "page": 48,
+        "start": 18,
+        "end": 132,
+        "text": "A resource record is an individual entry in a DNS database that contains information about domain names in the DNS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 9,
+        "start": 30,
+        "end": 105,
+        "text": "Entry in a DNS database that contains information about domain names in DNS.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q030": [
+      {
+        "doc": "B4-TEXT",
+        "page": 49,
+        "start": 1055,
+        "end": 1130,
+        "text": "A zone is a part of the DNS namespace for which a DNS server is responsible.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 15,
+        "start": 313,
+        "end": 367,
+        "text": "DNS servers are responsible for their respective zones.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q031": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1173,
+        "end": 1351,
+        "text": "A DNS query (also known as a lookup) is simply the technical term used to refer to a name-to-IP address (forward lookup) or IP address-to-name resolution (reverse lookup) request.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 32,
+        "start": 120,
+        "end": 155,
+        "text": "Name to IP address (forward lookup).",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q032": [
+      {
+        "doc": "B4-TEXT",
+        "page": 50,
+        "start": 1056,
+        "end": 1163,
+        "text": "A reverse lookup allows you to specify an IP address and the DNS server returns the hostname defined for it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 32,
+        "start": 158,
+        "end": 193,
+        "text": "IP address to name (reverse lookup).",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q033": [
+      {
+        "doc": "B4-TEXT",
+        "page": 54,
+        "start": 1173,
+        "end": 1351,
+        "text": "A DNS query (also known as a lookup) is simply the technical term used to refer to a name-to-IP address (forward lookup) or IP address-to-name resolution (reverse lookup) request.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 32,
+        "start": 14,
+        "end": 116,
+        "text": "A DNS query (lookup) is simply a technical term for the search used in the DNS name resolution process.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q034": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 1673,
+        "end": 1803,
+        "text": "Top-Level Domains: this layer is made up of many more DNS name servers providing name resolutions for .com, .edu, .gov, .net, etc.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 24,
+        "start": 33,
+        "end": 85,
+        "text": "Name servers forming the layer under the Root Domain.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q035": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 1997,
+        "end": 2079,
+        "text": "Second-Level Domains: most domain names typically stop at the Second-Level domain.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 25,
+        "start": 36,
+        "end": 93,
+        "text": "Name servers forming the layer under the Top-Level Domain.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q036": [
+      {
+        "doc": "B4-TEXT",
+        "page": 51,
+        "start": 2213,
+        "end": 2288,
+        "text": "In large organizations third level domains provide division for departments…",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 26,
+        "start": 117,
+        "end": 205,
+        "text": "In large organizations third-level domains provide division for departments or functions.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q037": [
+      {
+        "doc": "B4-TEXT",
+        "page": 53,
+        "start": 29,
+        "end": 145,
+        "text": "The fully qualified domain (FQDN) name is the complete domain name for a specific computer, or host, on the internet.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L4",
+        "page": 28,
+        "start": 51,
+        "end": 167,
+        "text": "The fully qualified domain (FQDN) name is the complete domain name for a specific computer, or host, on the internet.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U4-Q038": [
+      {
+        "doc": "B4-TEXT",
+        "page": 52,
+        "start": 38,
+        "end": 167,
+        "text": "The root is reached through 13 server addresses, located world-wide. These servers form the upper-most layer of the DNS namespace.",
+        "cleaned": true,
+        "corrections": [
+          {
+            "id": "B4-ERR-005",
+            "printed": "The root consists of 13 name servers, located world-wide."
+          }
+        ]
+      },
+      {
+        "doc": "B4-L4",
+        "page": 23,
+        "start": 28,
+        "end": 100,
+        "text": "Name servers forming the upper-most layer of the DNS namespace hierarchy.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U5-Q010": [
+      {
+        "doc": "B4-TEXT",
+        "page": 61,
+        "start": 1662,
+        "end": 1745,
+        "text": "A scope is a range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 6,
+        "start": 13,
+        "end": 85,
+        "text": "A range of IP addresses that a DHCP server can lease out to DHCP clients.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U5-Q011": [
+      {
+        "doc": "B4-TEXT",
+        "page": 63,
+        "start": 309,
+        "end": 396,
+        "text": "Exclusions are addresses or a range of addresses that are not distributed by the server.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 15,
+        "start": 89,
+        "end": 174,
+        "text": "Exclusions are addresses or a range of address that are not distributed by the server.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U5-Q012": [
+      {
+        "doc": "B4-TEXT",
+        "page": 62,
+        "start": 3566,
+        "end": 3673,
+        "text": "Administrators can create a pool of static IP addresses within a scope by excluding them from the DHCP pool.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 14,
+        "start": 62,
+        "end": 136,
+        "text": "Any devices with static IP addresses should be added to the exclusion zone.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U5-Q014": [
+      {
+        "doc": "B4-TEXT",
+        "page": 61,
+        "start": 814,
+        "end": 886,
+        "text": "DHCP is a client-server protocol that uses DHCP servers and DHCP clients.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L5",
+        "page": 22,
+        "start": 65,
+        "end": 150,
+        "text": "Client broadcasts a request to lease an address from one of the offering DHCP servers.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U6-Q012": [
+      {
+        "doc": "B4-TEXT",
+        "page": 69,
+        "start": 692,
+        "end": 791,
+        "text": "An administrator account is an account that allows you to make changes that will affect other users.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 10,
+        "start": 8,
+        "end": 87,
+        "text": "Administrator Account\n• Allows you to make changes that will affect other users.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Administrator Account"
+          },
+          {
+            "ul": [
+              {
+                "t": "Allows you to make changes that will affect other users."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U6-Q013": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 913,
+        "end": 978,
+        "text": "Rights enable a user account or group to perform predefined tasks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 16,
+        "start": 9,
+        "end": 51,
+        "text": "Rights are given to user or group accounts.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U6-Q014": [
+      {
+        "doc": "B4-TEXT",
+        "page": 68,
+        "start": 1710,
+        "end": 1775,
+        "text": "An account is a set of credentials for participating in a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 8,
+        "start": 0,
+        "end": 30,
+        "text": "Account\n• A Set of Credentials",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Account"
+          },
+          {
+            "ul": [
+              {
+                "t": "A Set of Credentials"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U6-Q015": [
+      {
+        "doc": "B4-TEXT",
+        "page": 71,
+        "start": 2028,
+        "end": 2186,
+        "text": "Group Policy is a feature of the Microsoft Windows NT family of operating systems that controls the working environment of user accounts and computer accounts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 18,
+        "start": 0,
+        "end": 69,
+        "text": "Group Policy Objects\n• Feature of Microsoft Windows operating systems.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Group Policy Objects"
+          },
+          {
+            "ul": [
+              {
+                "t": "Feature of Microsoft Windows operating systems."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U6-Q016": [
+      {
+        "doc": "B4-TEXT",
+        "page": 68,
+        "start": 1496,
+        "end": 1590,
+        "text": "Anti-virus software, passwords, and encryption are all examples of logical security mechanisms.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U6-Q017": [
+      {
+        "doc": "B4-TEXT",
+        "page": 70,
+        "start": 2351,
+        "end": 2495,
+        "text": "Permissions are implemented in Microsoft systems using discretionary access control lists (DACLs), which are attached to the object they control.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L6",
+        "page": 14,
+        "start": 0,
+        "end": 74,
+        "text": "Permissions\n• Implemented using Discretionary access control lists (DACLs).",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Permissions"
+          },
+          {
+            "ul": [
+              {
+                "t": "Implemented using Discretionary access control lists (DACLs)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U7-Q011": [
+      {
+        "doc": "B4-TEXT",
+        "page": 79,
+        "start": 1023,
+        "end": 1109,
+        "text": "Active Directory oversees centralized domain management and identity-related functions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 6,
+        "start": 167,
+        "end": 263,
+        "text": "Active Directory Service\n• Oversees centralized domain management and identity-related functions.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Active Directory Service"
+          },
+          {
+            "ul": [
+              {
+                "t": "Oversees centralized domain management and identity-related functions."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U7-Q013": [
+      {
+        "doc": "B4-TEXT",
+        "page": 80,
+        "start": 2,
+        "end": 102,
+        "text": "DNS Client Service: This service resolves domain names to IP addresses and locally caches this data.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L7",
+        "page": 7,
+        "start": 328,
+        "end": 415,
+        "text": "DNS Client Service\n• Resolves domain names to IP addresses and locally caches this data.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "DNS Client Service"
+          },
+          {
+            "ul": [
+              {
+                "t": "Resolves domain names to IP addresses and locally caches this data."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U8-Q010": [
+      {
+        "doc": "B4-TEXT",
+        "page": 84,
+        "start": 917,
+        "end": 1015,
+        "text": "For example, when you click on the application Yahoo, the process is Yahoo.exe, the executing file.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 5,
+        "start": 76,
+        "end": 135,
+        "text": "Actions happening when something is happening or being done.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U8-Q011": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1471,
+        "end": 1554,
+        "text": "There are two types of server processes: work processes and communication processes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 10,
+        "start": 19,
+        "end": 108,
+        "text": "Specific operations and processes can be divided into two types:\n1. Work 2. Communication.",
+        "cleaned": true
+      }
+    ],
+    "B4-X-U8-Q012": [
+      {
+        "doc": "B4-TEXT",
+        "page": 86,
+        "start": 410,
+        "end": 591,
+        "text": "Right-clicking on any value in the Processes tab (Figure 8-2) gives you the option to end tasks, create dump files for troubleshooting, and learn more information about each process.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 15,
+        "start": 0,
+        "end": 77,
+        "text": "Processes\n• Breaks down how everything on your system is currently performing.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Processes"
+          },
+          {
+            "ul": [
+              {
+                "t": "Breaks down how everything on your system is currently performing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B4-X-U8-Q013": [
+      {
+        "doc": "B4-TEXT",
+        "page": 85,
+        "start": 1817,
+        "end": 2067,
+        "text": "The primary work process is used for special tasks. It performs central work-process tasks which must not be allocated (time basis, process administration, etc.). At system startup, the work process which starts first becomes the primary work process.",
+        "cleaned": true
+      },
+      {
+        "doc": "B4-L8",
+        "page": 11,
+        "start": 125,
+        "end": 248,
+        "text": "Primary work process used for special tasks (work-central tasks not allocated such as time basis or process administration).",
+        "cleaned": true
+      }
+    ]
+  }
+}

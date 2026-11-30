@@ -24,7 +24,7 @@ export const EXAM_FORMAT = Object.freeze({ size: 30, limitMs: 60 * 60 * 1000, pa
 // not drawn. This course has all of them on.
 // hard: the Hard help level and its questions. sourceExcerpts: source pages under an answered question.
 // sourceFilter: the Slides/Text source filter of the question pool. examForms: fixed exam forms (else a Standard draw).
-// cardCatalog: authored flash cards (cards.json) and the SAVE button. legacyMigrations: saves of older app versions are
+// cardCatalog: flash cards (derived from glossary.json) and the SAVE button. legacyMigrations: retired on schema 2.
 // carried over by the save migrations file; off, such a save is not restored.
 export const FEATURES = Object.freeze({ hard: true, sourceExcerpts: true, sourceFilter: true, examForms: true,
   cardCatalog: true, legacyMigrations: true });

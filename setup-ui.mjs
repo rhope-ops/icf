@@ -5,8 +5,9 @@
 // Network: none. Writes: browser storage through persist() (poolKind) and session.mjs, and the page DOM. Credentials: none.
 import { shared } from './app-state.mjs';
 import { toPoolKind } from './analytics.mjs';
-import { $, main, persist } from './app.mjs';
+import { $, main, notice, persist } from './app.mjs';
 import { bindSetsGroup, cardsFor, catalogCards, setsGroup } from './cards-ui.mjs';
+import { blockQuestionsLoaded, loadBlockQuestions } from './data-load.mjs';
 import { eligible, questionsForMode } from './engine.mjs';
 import { beginExam, examSetupMarkup } from './exam-ui.mjs';
 import { EXAM, formStatus, formsFor, standardPool } from './exam.mjs';
@@ -38,8 +39,12 @@ function bindSectionChoices(name, onChange) {
   choices.forEach(input => { input.onchange = update; });
   update();
 }
-// Open a block with every unit selected, then go to the next screen (the Study hub by default).
-function chooseGroup(id, next = 'units') {
+// Open a block with every unit selected, loading its question file on demand if needed.
+async function chooseGroup(id, next = 'units') {
+  if (!blockQuestionsLoaded(id) && !await loadBlockQuestions(id)) {
+    notice('Block study content could not be loaded. Check the connection and try again.');
+    return;
+  }
   shared.groupId = id;
   shared.sections = allSections();
   if (next === 'not-understood-setup') shared.quizScope = 'all';
@@ -48,13 +53,14 @@ function chooseGroup(id, next = 'units') {
 /** Draw the Blocks screen and bind it: open a block, the readiness buttons, one open block at a time, For Review and Resume. */
 export function renderGroups() {
   main.innerHTML = screens.blocksHtml({bank:shared.bank, nickname:shared.profile.nickname, open:sessionOpen(), understanding:shared.understanding, missedReview:shared.missedReview, stats:shared.stats, examBlock:shared.exam?.submitted ? shared.exam.block : null, extra:b=>{const r=readiness({stats:shared.stats,bank:shared.bank,examHistory:shared.examHistory,block:b.id});return {facts:readinessHtml(r),button:weakButtonHtml(r,sessionOpen())};}, current:shared.lastGroup});
-  main.querySelectorAll('[data-block]').forEach(button => button.onclick = () => chooseGroup(Number(button.dataset.block)));  bindWeakButtons(main, b=>readiness({stats:shared.stats,bank:shared.bank,examHistory:shared.examHistory,block:b}), (b,targets)=>{ if(sessionOpen())return; const help=shared.mode==='Hard'?'Unassisted':shared.mode; shared.groupId=b; shared.sections=targets; const pool=selectQuestions(available(help),WEAK_SESSION_SIZE,'smart'); shared.sections=allSections(); if(pool.length){startSession(pool,{version:shared.bank.version,mode:help},'smart');navigate('study');} });  // Study weak units: the help level used last (Hard has its own questions: Unassisted); the setup's unit choice is not kept narrowed
+  main.querySelectorAll('[data-block]').forEach(button => button.onclick = () => { chooseGroup(Number(button.dataset.block)); });  bindWeakButtons(main, b=>readiness({stats:shared.stats,bank:shared.bank,examHistory:shared.examHistory,block:b}), async (b,targets)=>{ if(sessionOpen())return; if(!blockQuestionsLoaded(b)&&!await loadBlockQuestions(b))return; const help=shared.mode==='Hard'?'Unassisted':shared.mode; shared.groupId=b; shared.sections=targets; const pool=selectQuestions(available(help),WEAK_SESSION_SIZE,'smart'); shared.sections=allSections(); if(pool.length){startSession(pool,{version:shared.bank.version,mode:help},'smart');navigate('study');} });  // Study weak units: the help level used last (Hard has its own questions: Unassisted); the setup's unit choice is not kept narrowed
   // One open block at a time: opening a block closes the others, also where a browser
   // ignores details name=; For Review then shows the open block only, or stays empty when no block is open.
   const cards = [...main.querySelectorAll('details.block-card')];
   cards.forEach(card => card.addEventListener('toggle', () => {
     if (card.open) cards.forEach(other => { if (other !== card && other.open) other.open = false; });
     const openCard = cards.find(c => c.open), id = openCard ? Number(openCard.querySelector('[data-block]').dataset.block) : null;
+    if (id && !blockQuestionsLoaded(id)) loadBlockQuestions(id).then(ok => { if (ok && shared.step === 'blocks') renderGroups(); });
     const box = main.querySelector('.for-review');
     if (!box || (box.dataset.reviewFor ?? '') === String(id ?? '')) return;
     box.outerHTML = screens.forReviewHtml({bank:shared.bank, block:id, understanding:shared.understanding, stats:shared.stats, examBlock:shared.exam?.submitted ? shared.exam.block : null});
@@ -70,14 +76,18 @@ function bindForReview() {
   if ($('#exam-results-link')) $('#exam-results-link').onclick = () => navigate('exam-results');
   // Marked for review: Review opens the one-by-one review at once (as on Results) and continues a started one;
   // Practice quiz is the marked-question test, with its unit choice (every unit selected first).
-  box.querySelectorAll('[data-review-block]').forEach(button => button.onclick = () => {
-    const id = Number(button.dataset.reviewBlock), marked = notUnderstoodQuestions(shared.bank, shared.understanding, null, id).map(q => q.id);
+  box.querySelectorAll('[data-review-block]').forEach(button => button.onclick = async () => {
+    const id = Number(button.dataset.reviewBlock);
+    if (!blockQuestionsLoaded(id) && !await loadBlockQuestions(id)) return;
+    const marked = notUnderstoodQuestions(shared.bank, shared.understanding, null, id).map(q => q.id);
     shared.groupId = id; shared.sections = allSections();
     const open = shared.missedReview && shared.missedReview.ids.every(x => shared.bank.questions.find(q => q.id === x)?.block === id) && shared.missedReview.ids.some(x => marked.includes(x));
     if (open) navigate('missed-review'); else beginReview(marked);
   });
-  box.querySelectorAll('[data-practice-units]').forEach(button => button.onclick = () => {
-    shared.groupId = Number(button.dataset.practiceUnits); shared.quizScope = 'units'; shared.sections = allSections(); navigate('not-understood-setup');
+  box.querySelectorAll('[data-practice-units]').forEach(button => button.onclick = async () => {
+    const id = Number(button.dataset.practiceUnits);
+    if (!blockQuestionsLoaded(id) && !await loadBlockQuestions(id)) return;
+    shared.groupId = id; shared.quizScope = 'units'; shared.sections = allSections(); navigate('not-understood-setup');
   });
   if ($('#saved-results')) $('#saved-results').onclick = () => { shared.attemptsGroup = shown; navigate('previous-attempts'); };
 }

@@ -1,13 +1,13 @@
 // Flash Cards logic and markup: the card catalog check, which cards can be studied, card sets (Missed Questions and
 // Manual) and the HTML of a card and of the saved-sets screen.
-// Inputs: the question bank, the cards.json catalog, the saved card-set library and the user's actions.
+// Inputs: the question bank, the glossary-derived card catalog, the saved card-set library and the user's actions.
 // Outputs: new state or library objects and HTML strings. Run: imported as an ES module by the app and the tests.
 // Network: none.
 // Writes: none directly (a caller passes a `store` object; its commit() does the saving, in cards-ui.mjs).
 // Credentials: none.
 import { LABEL } from './settings.mjs';
 import { shuffle } from './engine.mjs';
-import { migrateCardSets, MISSED_SET, MANUAL_SET } from './storage.mjs';
+import { MISSED_SET, MANUAL_SET } from './storage.mjs';
 import { escape, backLabel, nextLabel, pageLabel } from './presentation.mjs';
 import { MISSED_ID, MANUAL_ID } from './flashcards-sets.mjs';
 export { MISSED_ID, MANUAL_ID, ALL_BLOCKS, cardBlock, cardsInSet, setEntries, setsBlockHtml, setsBlockValue, savedSetsHtml } from './flashcards-sets.mjs';
@@ -69,43 +69,51 @@ export const HARD_CARD_MAP = Object.freeze({
  "B4-H-U6-Q022": "B4-U6-Q039", "B4-H-U6-Q023": "B4-U6-Q040", "B4-H-U6-Q024": "B4-U6-Q041", "B4-H-U6-Q025": "B4-U6-Q034",
  "B4-H-U7-Q016": "B4-U7-Q027", "B4-H-U7-Q017": "B4-U7-Q030", "B4-H-U7-Q018": "B4-U7-Q029", "B4-H-U7-Q019": "B4-U7-Q028",
  "B4-H-U8-Q013": "B4-U8-Q024", "B4-H-U8-Q016": "B4-U8-Q023", "B4-H-U8-Q018": "B4-U8-Q025", "B4-H-U8-Q019": "B4-U8-Q020",
- "B4-H-U8-Q020": "B4-U8-Q022", "B2-H-U1-Q086": "B2-U1-Q058", "B2-H-U1-Q087": "B2-U1-Q059", "B2-H-U1-Q088": "B2-U1-Q061",
- "B2-H-U1-Q089": "B2-U1-Q062", "B2-H-U1-Q090": "B2-U1-Q063", "B2-H-U1-Q091": "B2-U1-Q066", "B2-H-U1-Q092": "B2-U1-Q067",
- "B2-H-U1-Q093": "B2-U1-Q068", "B2-H-U1-Q094": "B2-U1-Q069", "B2-H-U1-Q095": "B2-U1-Q070", "B2-H-U1-Q096": "B2-U1-Q074",
- "B2-H-U1-Q097": "B2-U1-Q077", "B2-H-U1-Q098": "B2-U1-Q078", "B2-H-U1-Q099": "B2-U1-Q079", "B2-H-U1-Q100": "B2-U1-Q080",
- "B2-H-U1-Q101": "B2-U1-Q128", "B2-H-U1-Q102": "B2-U1-Q129", "B2-H-U1-Q103": "B2-U1-Q130", "B2-H-U1-Q104": "B2-U1-Q131",
- "B2-H-U1-Q105": "B2-U1-Q132", "B2-H-U1-Q106": "B2-U1-Q135", "B2-H-U1-Q107": "B2-U1-Q137", "B2-H-U1-Q108": "B2-U1-Q139",
- "B2-H-U1-Q109": "B2-U1-Q140", "B2-H-U1-Q110": "B2-U1-Q142", "B2-H-U1-Q111": "B2-U1-Q143", "B2-H-U1-Q112": "B2-U1-Q144",
- "B2-H-U1-Q113": "B2-U1-Q145", "B2-H-U1-Q114": "B2-U1-Q146", "B2-H-U1-Q115": "B2-U1-Q149", "B2-H-U1-Q116": "B2-U1-Q151",
- "B2-H-U1-Q117": "B2-U1-Q064", "B2-H-U1-Q118": "B2-U1-Q154", "B2-H-U1-Q119": "B2-U1-Q085", "B2-H-U1-Q121": "B2-U1-Q092",
- "B2-H-U1-Q122": "B2-U1-Q093", "B2-H-U1-Q125": "B2-U1-Q096", "B2-H-U1-Q126": "B2-U1-Q100", "B2-H-U1-Q128": "B2-U1-Q104",
- "B2-H-U1-Q129": "B2-U1-Q107", "B2-H-U1-Q130": "B2-U1-Q110", "B2-H-U1-Q131": "B2-U1-Q111", "B2-H-U1-Q132": "B2-U1-Q113",
- "B2-H-U1-Q133": "B2-U1-Q119", "B2-H-U1-Q134": "B2-U1-Q122", "B2-H-U1-Q135": "B2-U1-Q123", "B2-H-U2-Q027": "B2-U2-Q055",
- "B2-H-U2-Q028": "B2-U2-Q057", "B2-H-U2-Q029": "B2-U2-Q059", "B2-H-U2-Q030": "B2-U2-Q061", "B2-H-U2-Q031": "B2-U2-Q063",
- "B2-H-U2-Q032": "B2-U2-Q067", "B2-H-U2-Q033": "B2-U2-Q069", "B2-H-U2-Q034": "B2-U2-Q071", "B2-H-U2-Q035": "B2-U2-Q072",
- "B2-H-U2-Q036": "B2-U2-Q073", "B2-H-U2-Q037": "B2-U2-Q075", "B2-H-U2-Q038": "B2-U2-Q077", "B2-H-U2-Q039": "B2-U2-Q078",
- "B2-H-U2-Q040": "B2-U2-Q079", "B2-H-U2-Q041": "B2-U2-Q080", "B2-H-U2-Q042": "B2-U2-Q081", "B2-H-U3-Q010": "B2-U3-Q025",
- "B2-H-U3-Q011": "B2-U3-Q023", "B2-H-U3-Q012": "B2-U3-Q024", "B2-H-U3-Q013": "B2-U3-Q026", "B2-H-U3-Q014": "B2-U3-Q027",
- "B2-H-U3-Q015": "B2-U3-Q029", "B2-H-U3-Q016": "B2-U3-Q033", "B2-H-U4-Q009": "B2-U4-Q015", "B2-H-U5-Q007": "B2-U5-Q007",
- "B2-H-U5-Q008": "B2-U5-Q008", "B2-H-U5-Q009": "B2-U5-Q013", "B1-H-U2-Q016": "B1-U2-Q015", "B1-H-U2-Q017": "B1-U2-Q018",
- "B1-H-U2-Q018": "B1-U2-Q019", "B1-H-U2-Q019": "B1-U2-Q021", "B1-H-U2-Q020": "B1-U2-Q022", "B1-H-U2-Q021": "B1-U2-Q024",
- "B1-H-U2-Q022": "B1-U2-Q028", "B1-H-U2-Q023": "B1-U2-Q029", "B1-H-U2-Q024": "B1-U2-Q030", "B1-H-U2-Q025": "B1-U2-Q032",
- "B1-H-U2-Q026": "B1-U2-Q033", "B1-H-U2-Q027": "B1-U2-Q038", "B1-H-U2-Q028": "B1-U2-Q037", "B1-H-U3-Q009": "B1-U3-Q015",
- "B1-H-U3-Q010": "B1-U3-Q017", "B1-H-U3-Q011": "B1-U3-Q018", "B1-H-U3-Q012": "B1-U3-Q020", "B1-H-U3-Q013": "B1-U3-Q021",
- "B1-H-U4-Q022": "B1-U4-Q030", "B1-H-U4-Q023": "B1-U4-Q031", "B1-H-U4-Q024": "B1-U4-Q032", "B1-H-U4-Q025": "B1-U4-Q033",
- "B1-H-U4-Q026": "B1-U4-Q035", "B1-H-U4-Q027": "B1-U4-Q037", "B1-H-U4-Q028": "B1-U4-Q034", "B1-H-U4-Q029": "B1-U4-Q039",
- "B1-H-U4-Q030": "B1-U4-Q040", "B1-H-U4-Q031": "B1-U4-Q038", "B1-H-U4-Q032": "B1-U4-Q041", "B1-H-U4-Q033": "B1-U4-Q042",
- "B1-H-U5-Q020": "B1-U5-Q027", "B1-H-U5-Q021": "B1-U5-Q033", "B1-H-U5-Q023": "B1-U5-Q030", "B1-H-U5-Q024": "B1-U5-Q028",
- "B1-H-U5-Q025": "B1-U5-Q042", "B1-H-U5-Q026": "B1-U5-Q026", "B1-H-U5-Q028": "B1-U5-Q037", "B1-H-U5-Q029": "B1-U5-Q041",
- "B1-H-U6-Q013": "B1-U6-Q018", "B1-H-U6-Q014": "B1-U6-Q019", "B1-H-U6-Q015": "B1-U6-Q020", "B1-H-U6-Q016": "B1-U6-Q021",
- "B1-H-U6-Q017": "B1-U6-Q034", "B1-H-U6-Q018": "B1-U6-Q022", "B1-H-U6-Q019": "B1-U6-Q023", "B1-H-U6-Q020": "B1-U6-Q028",
- "B1-H-U6-Q021": "B1-U6-Q029", "B1-H-U6-Q022": "B1-U6-Q030", "B1-H-U7-Q015": "B1-U7-Q021", "B1-H-U7-Q016": "B1-U7-Q023",
- "B1-H-U7-Q017": "B1-U7-Q025", "B1-H-U7-Q018": "B1-U7-Q031", "B1-H-U7-Q019": "B1-U7-Q026", "B1-H-U7-Q020": "B1-U7-Q034",
- "B1-H-U7-Q021": "B1-U7-Q028", "B1-H-U7-Q022": "B1-U7-Q035", "B1-H-U7-Q023": "B1-U7-Q036", "B1-H-U7-Q024": "B1-U7-Q029",
- "B1-H-U8-Q009": "B1-U8-Q012", "B1-H-U8-Q010": "B1-U8-Q016", "B1-H-U8-Q011": "B1-U8-Q018", "B1-H-U8-Q012": "B1-U8-Q020",
- "B1-H-U8-Q013": "B1-U8-Q019", "B1-H-U9-Q005": "B1-U9-Q009", "B1-H-U10-Q013": "B1-U10-Q021", "B1-H-U10-Q014": "B1-U10-Q029",
- "B1-H-U11-Q010": "B1-U11-Q019", "B1-H-U11-Q011": "B1-U11-Q020", "B1-H-U11-Q012": "B1-U11-Q022", "B1-H-U11-Q013": "B1-U11-Q026",
- "B5-H-U2-Q075": "B5-U2-Q113", "B5-H-U2-Q076": "B5-U2-Q094"
+ "B4-H-U8-Q020": "B4-U8-Q022", "B5-H-U2-Q075": "B5-U2-Q113", "B5-H-U2-Q076": "B5-U2-Q094", "B2-H-U1-Q136": "B2-U1-Q155",
+ "B2-H-U1-Q137": "B2-U1-Q156", "B2-H-U1-Q138": "B2-U1-Q158", "B2-H-U1-Q139": "B2-U1-Q159", "B2-H-U1-Q140": "B2-U1-Q160",
+ "B2-H-U1-Q141": "B2-U1-Q161", "B2-H-U1-Q142": "B2-U1-Q163", "B2-H-U1-Q143": "B2-U1-Q165", "B2-H-U1-Q144": "B2-U1-Q166",
+ "B2-H-U1-Q145": "B2-U1-Q168", "B2-H-U1-Q146": "B2-U1-Q169", "B2-H-U1-Q147": "B2-U1-Q171", "B2-H-U1-Q148": "B2-U1-Q172",
+ "B2-H-U1-Q149": "B2-U1-Q175", "B2-H-U1-Q150": "B2-U1-Q177", "B2-H-U1-Q151": "B2-U1-Q178", "B2-H-U1-Q152": "B2-U1-Q179",
+ "B2-H-U1-Q153": "B2-U1-Q182", "B2-H-U1-Q154": "B2-U1-Q183", "B2-H-U1-Q155": "B2-U1-Q184", "B2-H-U1-Q156": "B2-U1-Q185",
+ "B2-H-U1-Q157": "B2-U1-Q186", "B2-H-U1-Q158": "B2-U1-Q188", "B2-H-U1-Q159": "B2-U1-Q189", "B2-H-U1-Q160": "B2-U1-Q191",
+ "B2-H-U1-Q161": "B2-U1-Q193", "B2-H-U1-Q162": "B2-U1-Q195", "B2-H-U1-Q163": "B2-U1-Q196", "B2-H-U1-Q164": "B2-U1-Q197",
+ "B2-H-U1-Q165": "B2-U1-Q198", "B2-H-U1-Q166": "B2-U1-Q201", "B2-H-U1-Q167": "B2-U1-Q205", "B2-H-U1-Q168": "B2-U1-Q206",
+ "B2-H-U1-Q169": "B2-U1-Q209", "B2-H-U1-Q170": "B2-U1-Q210", "B2-H-U1-Q171": "B2-U1-Q212", "B2-H-U1-Q172": "B2-U1-Q214",
+ "B2-H-U1-Q173": "B2-U1-Q223", "B2-H-U2-Q043": "B2-U2-Q088", "B2-H-U2-Q044": "B2-U2-Q089", "B2-H-U2-Q045": "B2-U2-Q090",
+ "B2-H-U2-Q046": "B2-U2-Q092", "B2-H-U2-Q047": "B2-U2-Q093", "B2-H-U2-Q048": "B2-U2-Q094", "B2-H-U2-Q049": "B2-U2-Q097",
+ "B2-H-U2-Q050": "B2-U2-Q099", "B2-H-U2-Q051": "B2-U2-Q100", "B2-H-U2-Q052": "B2-U2-Q101", "B2-H-U2-Q053": "B2-U2-Q106",
+ "B2-H-U2-Q054": "B2-U2-Q103", "B2-H-U2-Q055": "B2-U2-Q104", "B2-H-U2-Q056": "B2-U2-Q107", "B2-H-U2-Q057": "B2-U2-Q118",
+ "B2-H-U2-Q058": "B2-U2-Q119", "B2-H-U2-Q059": "B2-U2-Q120", "B2-H-U2-Q060": "B2-U2-Q121", "B2-H-U2-Q061": "B2-U2-Q123",
+ "B2-H-U2-Q062": "B2-U2-Q125", "B2-H-U3-Q018": "B2-U3-Q038", "B2-H-U3-Q019": "B2-U3-Q039", "B2-H-U3-Q020": "B2-U3-Q041",
+ "B2-H-U3-Q021": "B2-U3-Q043", "B2-H-U3-Q022": "B2-U3-Q044", "B2-H-U3-Q023": "B2-U3-Q045", "B2-H-U3-Q024": "B2-U3-Q047",
+ "B2-H-U3-Q025": "B2-U3-Q049", "B2-H-U3-Q026": "B2-U3-Q052", "B2-H-U3-Q027": "B2-U3-Q053", "B2-H-U4-Q011": "B2-U4-Q025",
+ "B2-H-U4-Q012": "B2-U4-Q026", "B2-H-U4-Q013": "B2-U4-Q027", "B2-H-U4-Q014": "B2-U4-Q031", "B2-H-U4-Q015": "B2-U4-Q033",
+ "B2-H-U5-Q010": "B2-U5-Q015", "B2-H-U5-Q011": "B2-U5-Q016", "B2-H-U5-Q012": "B2-U5-Q017", "B1-H-U2-Q029": "B1-U2-Q043",
+ "B1-H-U2-Q030": "B1-U2-Q042", "B1-H-U2-Q031": "B1-U2-Q046", "B1-H-U2-Q032": "B1-U2-Q047", "B1-H-U2-Q033": "B1-U2-Q051",
+ "B1-H-U2-Q034": "B1-U2-Q050", "B1-H-U2-Q035": "B1-U2-Q053", "B1-H-U2-Q036": "B1-U2-Q054", "B1-H-U2-Q037": "B1-U2-Q057",
+ "B1-H-U2-Q038": "B1-U2-Q058", "B1-H-U2-Q039": "B1-U2-Q059", "B1-H-U2-Q040": "B1-U2-Q061", "B1-H-U2-Q041": "B1-U2-Q062",
+ "B1-H-U2-Q042": "B1-U2-Q063", "B1-H-U2-Q043": "B1-U2-Q065", "B1-H-U3-Q014": "B1-U3-Q025", "B1-H-U3-Q015": "B1-U3-Q027",
+ "B1-H-U3-Q016": "B1-U3-Q030", "B1-H-U3-Q017": "B1-U3-Q031", "B1-H-U3-Q018": "B1-U3-Q032", "B1-H-U3-Q019": "B1-U3-Q033",
+ "B1-H-U4-Q034": "B1-U4-Q053", "B1-H-U4-Q035": "B1-U4-Q054", "B1-H-U4-Q036": "B1-U4-Q055", "B1-H-U4-Q037": "B1-U4-Q056",
+ "B1-H-U4-Q038": "B1-U4-Q057", "B1-H-U4-Q039": "B1-U4-Q058", "B1-H-U4-Q040": "B1-U4-Q059", "B1-H-U4-Q041": "B1-U4-Q063",
+ "B1-H-U4-Q042": "B1-U4-Q067", "B1-H-U4-Q043": "B1-U4-Q064", "B1-H-U4-Q044": "B1-U4-Q069", "B1-H-U4-Q045": "B1-U4-Q070",
+ "B1-H-U5-Q030": "B1-U5-Q048", "B1-H-U5-Q031": "B1-U5-Q053", "B1-H-U5-Q032": "B1-U5-Q059", "B1-H-U5-Q033": "B1-U5-Q050",
+ "B1-H-U5-Q034": "B1-U5-Q055", "B1-H-U5-Q035": "B1-U5-Q063", "B1-H-U5-Q036": "B1-U5-Q064", "B1-H-U5-Q037": "B1-U5-Q065",
+ "B1-H-U5-Q038": "B1-U5-Q067", "B1-H-U5-Q039": "B1-U5-Q068", "B1-H-U5-Q040": "B1-U5-Q069", "B1-H-U5-Q041": "B1-U5-Q070",
+ "B1-H-U5-Q042": "B1-U5-Q072", "B1-H-U5-Q043": "B1-U5-Q060", "B1-H-U5-Q044": "B1-U5-Q077", "B1-H-U5-Q045": "B1-U5-Q076",
+ "B1-H-U5-Q046": "B1-U5-Q079", "B1-H-U5-Q047": "B1-U5-Q078", "B1-H-U6-Q023": "B1-U6-Q035", "B1-H-U6-Q024": "B1-U6-Q044",
+ "B1-H-U6-Q025": "B1-U6-Q043", "B1-H-U6-Q026": "B1-U6-Q042", "B1-H-U6-Q027": "B1-U6-Q048", "B1-H-U6-Q028": "B1-U6-Q050",
+ "B1-H-U6-Q029": "B1-U6-Q051", "B1-H-U6-Q030": "B1-U6-Q052", "B1-H-U6-Q031": "B1-U6-Q053", "B1-H-U6-Q032": "B1-U6-Q055",
+ "B1-H-U6-Q033": "B1-U6-Q056", "B1-H-U6-Q034": "B1-U6-Q057", "B1-H-U6-Q035": "B1-U6-Q059", "B1-H-U6-Q036": "B1-U6-Q060",
+ "B1-H-U7-Q025": "B1-U7-Q043", "B1-H-U7-Q026": "B1-U7-Q045", "B1-H-U7-Q027": "B1-U7-Q044", "B1-H-U7-Q028": "B1-U7-Q046",
+ "B1-H-U7-Q029": "B1-U7-Q047", "B1-H-U7-Q030": "B1-U7-Q048", "B1-H-U7-Q031": "B1-U7-Q050", "B1-H-U7-Q032": "B1-U7-Q052",
+ "B1-H-U7-Q033": "B1-U7-Q053", "B1-H-U7-Q034": "B1-U7-Q054", "B1-H-U7-Q036": "B1-U7-Q055", "B1-H-U7-Q037": "B1-U7-Q057",
+ "B1-H-U7-Q038": "B1-U7-Q058", "B1-H-U8-Q014": "B1-U8-Q026", "B1-H-U8-Q015": "B1-U8-Q031", "B1-H-U8-Q016": "B1-U8-Q030",
+ "B1-H-U8-Q018": "B1-U8-Q034", "B1-H-U8-Q019": "B1-U8-Q035", "B1-H-U8-Q020": "B1-U8-Q032", "B1-H-U8-Q021": "B1-U8-Q036",
+ "B1-H-U8-Q024": "B1-U8-Q024", "B1-H-U8-Q025": "B1-U8-Q037", "B1-H-U9-Q006": "B1-U9-Q011", "B1-H-U9-Q007": "B1-U9-Q012",
+ "B1-H-U9-Q008": "B1-U9-Q013", "B1-H-U10-Q017": "B1-U10-Q035", "B1-H-U10-Q018": "B1-U10-Q038", "B1-H-U11-Q015": "B1-U11-Q030",
+ "B1-H-U11-Q016": "B1-U11-Q033", "B1-H-U11-Q017": "B1-U11-Q034", "B1-H-U11-Q019": "B1-U11-Q037", "B1-H-U11-Q020": "B1-U11-Q039",
+ "B1-H-U11-Q023": "B1-U11-Q035"
 });
 
 // Near-duplicate normal cards merged. The linked question keeps
@@ -116,13 +124,15 @@ const linkedFrom = Object.entries(MERGED_CARDS).reduce((m, [from, to]) => m.set(
 // True when a question can be a flash card: not Hard, Easy or Medium, and with a non-empty review cue.
 const cardEligible = q => q && q.studyMode !== 'Hard' && ['Easy','Medium'].includes(q.difficulty) && typeof q.reviewCue === 'string' && Boolean(q.reviewCue.trim());
 
-// The served catalog (site/dist/cards.json, loaded after the first screen): schema 1, a list of authored factual cards,
-// each linked to an approved normal-bank question ID. A file of any other form is refused, so no card shows.
+// Derive the flash card catalog in memory from the loaded glossary.
+export function catalogFromGlossary(glossary) {
+  if (!glossary || !Array.isArray(glossary.entries)) return [];
+  return glossary.entries
+    .filter(e => typeof e.sourceId === 'string' && e.sourceId.trim() && typeof e.term === 'string' && e.term.trim() && typeof e.short === 'string' && e.short.trim())
+    .map(e => ({ questionId: e.sourceId, term: e.term, definition: e.short }));
+}
+// Validate a raw card catalog object (schema 1) and return its cards.
 const CATALOG_SCHEMA = 1;
-/** Check the loaded catalog file and return its cards.
- * @param {object} raw the parsed cards.json
- * @returns {Array<{questionId: string, term: string, definition: string}>} the cards
- */
 export function restoreCatalog(raw) {
   const cards = raw?.schema === CATALOG_SCHEMA && Array.isArray(raw.cards) ? raw.cards : null;
   if (!cards || !cards.every(c => c && ['questionId', 'term', 'definition'].every(k => typeof c[k] === 'string' && c[k].trim())))
@@ -199,9 +209,8 @@ export function cardHtml(state, { saveBox = '', unit = '', missed = false, tools
 }
 
 // Card sets, schema 3: exactly two fixed sets, Missed Questions (automatic) and Manual (the SAVE button),
-// in that order. Schema 1 (question IDs only) and schema 2 (adds highlight cards) are the pinned older versions: their
-// shape is checked here, then storage.migrateCardSets merges every other set into Manual. Any other schema is refused.
-const CARD_SET_SCHEMA = 3, OLD_SET_LIMIT = 500, SET_LIMIT = 50000, ADD_LIMIT = 2000;
+// in that order. Any other schema is strictly refused.
+const CARD_SET_SCHEMA = 3, SET_LIMIT = 50000, ADD_LIMIT = 2000;
 const SAFE_ID = /^[\w-]{1,100}$/, DOC_ID = /^[A-Z0-9-]{1,20}$/;
 // True when the value is a string without edge spaces and with a length from 1 to `max`.
 const clean = (value, max) => typeof value === 'string' && value.trim() === value && value.length > 0 && value.length <= max;
@@ -211,26 +220,22 @@ const validSource = s => s && DOC_ID.test(s.doc ?? '') && clean(s.label, 80) && 
 // True when the value is a well-formed saved highlight card.
 const validCard = c => c && c.kind === 'highlight' && SAFE_ID.test(c.id ?? '') && clean(c.term, 80) && clean(c.definition, 1000) &&
   validSource(c.source) && Object.keys(c).length === 5;
-// True when the value is a well-formed card set for the given schema and size limit.
-const validSet = (s, schema, limit) => s && typeof s.id === 'string' && SAFE_ID.test(s.id) &&
+// True when the value is a well-formed card set for the given size limit.
+const validSet = (s, limit) => s && typeof s.id === 'string' && SAFE_ID.test(s.id) &&
   typeof s.name === 'string' && s.name.trim() && s.name === s.name.trim() && s.name.length <= 40 &&
   Array.isArray(s.questionIds) && s.questionIds.length <= limit && new Set(s.questionIds).size === s.questionIds.length &&
   s.questionIds.every(id => typeof id === 'string' && SAFE_ID.test(id)) &&
-  (schema === 1 ? !('cards' in s) : Array.isArray(s.cards) && s.cards.length <= limit && new Set(s.cards.map(c => c?.id)).size === s.cards.length && s.cards.every(validCard));
-// Schemas 1 and 2: any number (up to 100) of uniquely named sets.
-const validOldSets = (sets, schema) => Array.isArray(sets) && sets.length <= 100 && new Set(sets.map(s => s?.id)).size === sets.length &&
-  new Set(sets.map(s => s?.name?.toLowerCase())).size === sets.length && sets.every(s => validSet(s, schema, OLD_SET_LIMIT));
+  Array.isArray(s.cards) && s.cards.length <= limit && new Set(s.cards.map(c => c?.id)).size === s.cards.length && s.cards.every(validCard);
 // Schema 3: Missed Questions then Manual, with their fixed IDs and names.
 const FIXED = [MISSED_SET, MANUAL_SET];
 // True when the sets are exactly the two fixed sets, Missed Questions then Manual.
 const validFixedSets = sets => Array.isArray(sets) && sets.length === 2 &&
-  sets.every((s, i) => validSet(s, 2, SET_LIMIT) && s.id === FIXED[i].id && s.name === FIXED[i].name);
+  sets.every((s, i) => validSet(s, SET_LIMIT) && s.id === FIXED[i].id && s.name === FIXED[i].name);
 // Return a new library with the two fixed sets and no cards.
 const emptyLibrary = () => ({ schema: CARD_SET_SCHEMA, sets: FIXED.map(f => ({ ...f, questionIds: [], cards: [] })) });
 
-// Check a saved library and return a clean copy (older schemas are migrated); throw when it cannot be read.
+// Check a saved library and return a clean copy; throw when the schema is unknown, older, or damaged.
 export function restoreCardSets(raw = emptyLibrary()) {
-  if (raw && [1, 2].includes(raw.schema) && validOldSets(raw.sets, raw.schema)) raw = migrateCardSets(raw);
   if (!raw || raw.schema !== CARD_SET_SCHEMA || !validFixedSets(raw.sets)) throw Error('Saved card sets could not be read.');
   return { schema: CARD_SET_SCHEMA, sets: raw.sets.map(s => ({ id:s.id, name:s.name, questionIds:[...new Set(s.questionIds.map(id => MERGED_CARDS[id] || id))],
     cards: s.cards.map(c => ({ id:c.id, kind:c.kind, term:c.term, definition:c.definition, source:{ ...c.source } })) })) };

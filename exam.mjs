@@ -8,7 +8,6 @@
 // Credentials: none.
 import { LABEL } from './settings.mjs';
 import { shuffle } from './engine.mjs';
-import { servedIn } from './storage.mjs';
 import { EXAM, passMark, examUnit, MIXES, MIX_LABEL, toMix, legacyPool, standardPool, sampleExam, formsFor } from './exam-draw.mjs';
 export { EXAM, passMark, MIXES, MIX_LABEL, toMix, standardPool, blueprint, sampleExam, formsFor, CYCLE_SCHEMA, formStatus, countExam, restoreCycles } from './exam-draw.mjs';
 
@@ -32,7 +31,7 @@ export function startExam(questions, { version, block, form, formIds, cycle = 1,
     if (pool.length < EXAM.size) throw Error('Not enough questions for an exam');
     picked = sampleExam(pool, random); kind = { mix: 'standard', includeHard: false };
   }
-  return { schema: 1, kind: 'exam', id, version, block, ...kind, size: picked.length,
+  return { schema: 2, kind: 'exam', id, version, block, ...kind, size: picked.length,
     startedAt: now, deadline: now + EXAM.limitMs, pool: picked.map(q => q.id),
     orders: Object.fromEntries(picked.map(q => [q.id, shuffle(q.answers.map(a => a.id), random)])),
     answers: Object.fromEntries(picked.map(q => [q.id, null])), changes: [], flagged: [], index: 0,
@@ -193,26 +192,15 @@ export function restoreHistory(raw) {
 }
 
 /**
- * Restore a saved exam (in progress or the last submitted one). Anything that does not match the current bank is
- * dropped (null is returned). An exam saved under an earlier content version is kept (and moved to this version) when
- * that version is a pinned migration of the bank and every question in it is still served: the same rule as compact
- * study sessions. The migrations are those attached from migrations.json (storage.attachMigrations); without them an
- * older exam is not restored. A form exam must hold exactly its form; an older exam (no form) must hold questions its
- * mix allowed, so an exam in progress from before forms stays resumable and still counts in stats, but not toward the
- * form cycle. A form exam in progress whose form changed since it was saved keeps going (followForm, below).
+ * Restore a saved exam (in progress or the last submitted one). Only exact schema 2 exams for the current bank version
+ * are accepted; older, unknown, or corrupt saves return null.
  * @param {*} raw the saved exam.
  * @param {object} bank the current question bank.
- * @param {function} [random] the random source, used when answers must be reshuffled.
  * @returns {object|null} the valid exam, or null.
  */
-export function restoreExam(raw, bank, random = Math.random) {
+export function restoreExam(raw, bank) {
   try {
-    if (!raw || raw.schema !== 1 || raw.kind !== 'exam' || typeof raw.id !== 'string' || !raw.id) return null;
-    if (raw.version !== bank.version) {
-      const pinned = bank.migrations?.find(m => m.version === raw.version);
-      if (!pinned || !Array.isArray(raw.pool) || raw.pool.some(id => !servedIn(pinned, bank, id))) return null;
-      raw = followForm(raw, bank, random);
-    }
+    if (!raw || raw.schema !== 2 || raw.kind !== 'exam' || typeof raw.id !== 'string' || !raw.id || raw.version !== bank.version) return null;
     const byId = new Map(bank.questions.map(q => [q.id, q]));
     const { pool, orders, answers, changes, flagged } = raw;
     if (!Array.isArray(pool) || !pool.length || pool.length > EXAM.size || new Set(pool).size !== pool.length || pool.some(id => !byId.has(id))) return null;
@@ -244,39 +232,6 @@ export function restoreExam(raw, bank, random = Math.random) {
     if (!raw.submitted && raw.submittedAt !== null) return null;
     return { ...structuredClone(raw), ...extra, version: bank.version };
   } catch { return null; }
-}
-/**
- * Follow a form change. A served-bank migration may map, per block and form, each item that left a form (withdrawn,
- * or moved to the other form) to the item that took its place (examFormChanges). A form exam in progress saved under a
- * pinned earlier version keeps its answers, flags and changes; each item that left its form becomes the item that took
- * its place, in the same position, unanswered, with a new answer order. A submitted exam is never rewritten (its
- * score is already in history): it goes to the usual checks.
- * @param {object} raw the saved exam.
- * @param {object} bank the current question bank.
- * @param {function} random the random source for the new answer orders.
- * @returns {object} the updated copy, or the exam as it was when nothing applies.
- */
-function followForm(raw, bank, random) {
-  if (raw.submitted !== false || raw.form === undefined || !Array.isArray(raw.pool)) return raw;
-  const form = formsFor(bank, raw.block)?.forms?.[raw.form];
-  if (!Array.isArray(form) || raw.pool.every(id => form.includes(id))) return raw;
-  const map = Object.assign({}, ...(bank.migrations || []).map(m => m.examFormChanges?.[String(raw.block)]?.[raw.form] || {}));
-  // Follow the replacement map from an old item to the item now in the form (at most 8 steps).
-  const follow = id => { let next = id; for (let n = 0; n < 8 && !form.includes(next) && typeof map[next] === 'string'; n++) next = map[next]; return next; };
-  const byId = new Map(bank.questions.map(q => [q.id, q]));
-  const pool = raw.pool.map(follow), left = raw.pool.filter((id, i) => pool[i] !== id);
-  if (!left.length || pool.some(id => !form.includes(id) || !byId.has(id)) || new Set(pool).size !== pool.length ||
-    !raw.orders || !raw.answers || !Array.isArray(raw.changes) || !Array.isArray(raw.flagged)) return raw;
-  const s = structuredClone(raw);
-  s.pool = pool;
-  raw.pool.forEach((id, i) => {
-    if (pool[i] === id) return;
-    delete s.orders[id]; delete s.answers[id];
-    s.orders[pool[i]] = shuffle(byId.get(pool[i]).answers.map(a => a.id), random); s.answers[pool[i]] = null;
-  });
-  s.changes = s.changes.filter(c => !left.includes(c?.questionId));
-  s.flagged = s.flagged.filter(id => !left.includes(id));
-  return s;
 }
 // After a reload: an exam whose deadline passed while the app was closed is submitted at the deadline.
 export const settleExam = (exam, now) => exam && !exam.submitted && now >= exam.deadline ? close(structuredClone(exam), exam.deadline, true) : exam;

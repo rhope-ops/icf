@@ -80,7 +80,7 @@ export const STUDY_MODES = Object.freeze(['Assisted','Unassisted','Hard']);
  */
 export function start(pool, { version, mode = 'Assisted', random = Math.random, kind = 'study' } = {}) {
   if (!pool.length || new Set(pool.map(q=>q.id)).size !== pool.length || !['study','not_understood'].includes(kind) || !version || !STUDY_MODES.includes(mode) || questionsForMode(pool,mode).length !== pool.length) throw Error('Invalid session setup');
-  const s = { schema: 1, version, kind, missedIds: [], questions: structuredClone(pool), pool: pool.map(q => q.id), queue: pool.map(q => q.id),
+  const s = { schema: 2, version, kind, missedIds: [], questions: structuredClone(pool), pool: pool.map(q => q.id), queue: pool.map(q => q.id),
     mode, nextMode: null, viewIndex: null, history: [], paused: false, finished: false, ended: false, activeMs: 0, appearances: 0, attempts: [],
     correctIds: [], independentIds: [], hints: [], reveals: 0, retryCount: 0, current: null };
   open(s, random); return s;

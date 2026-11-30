@@ -1,0 +1,9 @@
+{
+  "version": "2.15.0",
+  "siteUrl": "https://icf-companion.pages.dev/",
+  "siteHost": "icf-companion.pages.dev",
+  "sitePath": "/",
+  "beaconToken": "50a810e6b0e140449fe53828062f1353",
+  "siteRepo": "rhope-ops/icf",
+  "selfReferentialIds": ["B1-H-U5-Q047", "B4-U1-Q073", "B4-H-U1-Q032"]
+}

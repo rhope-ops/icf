@@ -50,8 +50,8 @@ export function answerKeyTile(key, tiles) {
   return tile && tile.getAttribute('aria-disabled') !== 'true' && !tile.disabled ? tile : null;
 }
 
-// Silent study shortcut selectors: H (hint), S (source), F (flag), Left/Right (previous/next).
-const STUDY_SHORTCUTS = Object.assign(Object.create(null), { h: '#hint', s: '[data-drop="source"]', f: '#flag-question', ArrowLeft: '#previous', ArrowRight: '#next' });
+// Silent study shortcut selectors: H (hint), S (source), F (flag), Left/Right (previous/next), Enter (next).
+const STUDY_SHORTCUTS = Object.assign(Object.create(null), { h: '#hint', s: '[data-drop="source"]', f: '#flag-question', ArrowLeft: '#previous', ArrowRight: '#next', Enter: '#next' });
 // Resolve a silent study shortcut key to its enabled target control inside root, or null.
 export function studyShortcutTarget(key, root) {
   const selector = STUDY_SHORTCUTS[key] || STUDY_SHORTCUTS[key.toLowerCase()];
@@ -60,9 +60,10 @@ export function studyShortcutTarget(key, root) {
 }
 
 /**
- * Study keys: 1 to 4 press the answer tile at that place, and silent study shortcuts (H, S, F, ArrowLeft, ArrowRight)
- * press the matching enabled study control when studyNav is active, through each control's own click.
- * Enter needs no code: after an answer the app puts focus on Next. Never while typing, with a modifier key or on repeat.
+ * Study keys: 1 to 4 press the answer tile at that place, and silent study shortcuts (H, S, F, ArrowLeft, ArrowRight,
+ * Enter) press the matching enabled study control when studyNav is active, through each control's own click.
+ * Enter triggers the visible Next/Continue action only when focus is not on an interactive control.
+ * Never while typing, with a modifier key or on repeat.
  * @param {()=>boolean} live True while a question is on screen and takes answers (no dialog, menu or pause).
  * @param {()=>ArrayLike<HTMLElement>} tiles The answer tiles on screen, in order.
  * @param {{active:()=>boolean, root:Element}|null} [studyNav] Optional silent shortcut scope when the study screen is active.
@@ -76,7 +77,8 @@ export function installStudyKeys(live, tiles, studyNav = null) {
       const tile = answerKeyTile(event.key, tiles());
       if (tile) { event.preventDefault(); tile.focus({preventScroll: true}); tile.click(); return; }
     }
-    if (!studyNav?.active?.() || (event.shiftKey && /^Arrow/.test(event.key))) return;
+    if (!studyNav?.active?.() || (event.shiftKey && /^(?:Arrow|Enter)/.test(event.key))) return;
+    if (event.key === 'Enter' && event.target?.closest?.('button,a[href],[role="button"],summary')) return;
     const target = studyShortcutTarget(event.key, studyNav.root);
     if (target) { event.preventDefault(); target.focus({preventScroll: true}); target.click(); }
   });

@@ -18,51 +18,50 @@ const apply=()=>{const resolved=choice==='system'?(media.matches?'dark':'light')
 window.icfTheme={defaultChoice,get choice(){return choice;},set(value){choice=choices.includes(value)?value:defaultChoice;apply();}};
 apply();media.addEventListener('change',()=>{if(choice==='system')apply();});})();
 </script>
-<meta name="icf-build" content="2014006">
-<script type="application/json" id="release-files">{"analytics.mjs":"6824f8dd4695","app-state.mjs":"d5e59ac7ae2e","app.mjs":"508aafd1877b","cards-ui.mjs":"59f7278f22a7","cards.json":"fb3bead263ed","data-load.mjs":"18f790664094","diagnostics.mjs":"bb2c68455491","engine.mjs":"28a151caed7c","exam-draw.mjs":"f57f752f4808","exam-ui.mjs":"e1cc7de05299","exam.mjs":"3f8cc6b382b3","faststart.mjs":"4a9d01662662","features.mjs":"3d537ab79af3","flags.mjs":"9b25c637139d","flashcards-sets.mjs":"c0352fbbbbd3","flashcards.mjs":"e350dba5ddd8","font-body-400.woff2":"73d6a1d1a9b4","font-body-500.woff2":"d3c00b8e38ef","font-body-600.woff2":"d88604c4fe46","font-body-700.woff2":"e94b13bb20b4","font-body-italic-400.woff2":"06f93389f16a","font-display-500.woff2":"460f141ec8f6","font-display-600.woff2":"215a93c696f4","font-display-700.woff2":"3787a5a41917","font-display-italic-500.woff2":"ff26c7788041","glossary-ui.mjs":"7f9f5b325de2","glossary.json":"83e1ce790524","glossary.mjs":"ef62b2afbc8a","learning.mjs":"42409216783c","migrations.json":"8fa083b26261","nav.mjs":"7ad04ab66453","pagecount.mjs":"3a2abebb6fa5","pictures-svg.mjs":"ae7a4e32c426","pictures.mjs":"2093d1bc1086","presentation.mjs":"789c9a92dc7d","questions.json":"a4d171b3b205","reader.mjs":"6d48b1f37d9e","readiness.mjs":"115b85148b2f","scholar-B1.json":"05a69cf8bd5c","scholar-B2.json":"86ac00315ad7","scholar-B3.json":"5b6d6747a136","scholar-B4.json":"b3d466114827","scholar-B5.json":"cbe50cef87aa","scholar-data.mjs":"a0f3ad5b46bc","scholar-ui.mjs":"8e23173ec637","scholar.json":"2e6ec493a38f","scholar.mjs":"be852a00dcf9","screens-exam.mjs":"7c197719d95e","screens-glossary.mjs":"1c4a4385cd10","screens-scholar.mjs":"72f02e031ce5","screens-setup.mjs":"71a2028ef2d9","screens.mjs":"97023a21eec3","session.mjs":"56124cd97495","settings.mjs":"9adc0c75a9d7","setup-ui.mjs":"0be47b512ec2","source-links.json":"22fa29c35d4f","sources.mjs":"08a3cd482896","storage-migrate.mjs":"ff995d148615","storage.mjs":"8d62cc546d40","study-ui.mjs":"d600ffd6e90f","styles.css":"f617c120c7d4","usaf-comm-badge.webp":"98f0f038021a"}</script>
-<script type="importmap">{"imports":{"./analytics.mjs":"./analytics.mjs?v=6824f8dd4695","./app-state.mjs":"./app-state.mjs?v=d5e59ac7ae2e","./app.mjs":"./app.mjs?v=508aafd1877b","./cards-ui.mjs":"./cards-ui.mjs?v=59f7278f22a7","./data-load.mjs":"./data-load.mjs?v=18f790664094","./diagnostics.mjs":"./diagnostics.mjs?v=bb2c68455491","./engine.mjs":"./engine.mjs?v=28a151caed7c","./exam-draw.mjs":"./exam-draw.mjs?v=f57f752f4808","./exam-ui.mjs":"./exam-ui.mjs?v=e1cc7de05299","./exam.mjs":"./exam.mjs?v=3f8cc6b382b3","./faststart.mjs":"./faststart.mjs?v=4a9d01662662","./features.mjs":"./features.mjs?v=3d537ab79af3","./flags.mjs":"./flags.mjs?v=9b25c637139d","./flashcards-sets.mjs":"./flashcards-sets.mjs?v=c0352fbbbbd3","./flashcards.mjs":"./flashcards.mjs?v=e350dba5ddd8","./glossary-ui.mjs":"./glossary-ui.mjs?v=7f9f5b325de2","./glossary.mjs":"./glossary.mjs?v=ef62b2afbc8a","./learning.mjs":"./learning.mjs?v=42409216783c","./nav.mjs":"./nav.mjs?v=7ad04ab66453","./pagecount.mjs":"./pagecount.mjs?v=3a2abebb6fa5","./pictures-svg.mjs":"./pictures-svg.mjs?v=ae7a4e32c426","./pictures.mjs":"./pictures.mjs?v=2093d1bc1086","./presentation.mjs":"./presentation.mjs?v=789c9a92dc7d","./reader.mjs":"./reader.mjs?v=6d48b1f37d9e","./readiness.mjs":"./readiness.mjs?v=115b85148b2f","./scholar-data.mjs":"./scholar-data.mjs?v=a0f3ad5b46bc","./scholar-ui.mjs":"./scholar-ui.mjs?v=8e23173ec637","./scholar.mjs":"./scholar.mjs?v=be852a00dcf9","./screens-exam.mjs":"./screens-exam.mjs?v=7c197719d95e","./screens-glossary.mjs":"./screens-glossary.mjs?v=1c4a4385cd10","./screens-scholar.mjs":"./screens-scholar.mjs?v=72f02e031ce5","./screens-setup.mjs":"./screens-setup.mjs?v=71a2028ef2d9","./screens.mjs":"./screens.mjs?v=97023a21eec3","./session.mjs":"./session.mjs?v=56124cd97495","./settings.mjs":"./settings.mjs?v=9adc0c75a9d7","./setup-ui.mjs":"./setup-ui.mjs?v=0be47b512ec2","./sources.mjs":"./sources.mjs?v=08a3cd482896","./storage-migrate.mjs":"./storage-migrate.mjs?v=ff995d148615","./storage.mjs":"./storage.mjs?v=8d62cc546d40","./study-ui.mjs":"./study-ui.mjs?v=d600ffd6e90f"}}</script>
+<meta name="icf-build" content="2015000">
+<script type="application/json" id="release-files">{"analytics.mjs":"6824f8dd4695","app-state.mjs":"d5e59ac7ae2e","app.mjs":"f51729665d07","cards-ui.mjs":"1a14dc261db9","data-load.mjs":"b883feec387f","diagnostics.mjs":"88183de6071b","engine.mjs":"ea02e9861949","exam-draw.mjs":"7f958450ea37","exam-ui.mjs":"e1cc7de05299","exam.mjs":"a765f5ff7a85","faststart.mjs":"6e3398d1a120","features.mjs":"3d537ab79af3","flags.mjs":"9b25c637139d","flashcards-sets.mjs":"c0352fbbbbd3","flashcards.mjs":"e69c25681207","font-body-400.woff2":"73d6a1d1a9b4","font-body-500.woff2":"d3c00b8e38ef","font-body-600.woff2":"d88604c4fe46","font-body-700.woff2":"e94b13bb20b4","font-body-italic-400.woff2":"06f93389f16a","font-display-500.woff2":"460f141ec8f6","font-display-600.woff2":"215a93c696f4","font-display-700.woff2":"3787a5a41917","font-display-italic-500.woff2":"ff26c7788041","glossary-ui.mjs":"8df367257149","glossary.json":"0053f86abf86","glossary.mjs":"e7096999d67a","learning.mjs":"42409216783c","nav.mjs":"8bf92bbdeed3","pagecount.mjs":"3a2abebb6fa5","pictures-svg.mjs":"ae7a4e32c426","pictures.mjs":"2093d1bc1086","presentation.mjs":"789c9a92dc7d","questions-B1.json":"1687334bd53d","questions-B2.json":"9281e54e091c","questions-B3.json":"342ca8da7b4e","questions-B4.json":"127b1a9cd40d","questions-B5.json":"83a37cd1c8ac","questions.json":"630b18f7c2cf","reader.mjs":"6d48b1f37d9e","readiness.mjs":"b85b3eb5121d","scholar-B1.json":"74c999b0c4d4","scholar-B2.json":"58c823466b07","scholar-B3.json":"9228cb0642ab","scholar-B4.json":"f08853cdfd2e","scholar-B5.json":"867a2ec34055","scholar-data.mjs":"a0f3ad5b46bc","scholar-ui.mjs":"55cd3523222b","scholar.json":"84cd4e171e06","scholar.mjs":"be852a00dcf9","screens-exam.mjs":"7c197719d95e","screens-glossary.mjs":"77f52eab22b1","screens-scholar.mjs":"72f02e031ce5","screens-setup.mjs":"71a2028ef2d9","screens.mjs":"e32b3f8b3cd5","session.mjs":"518b729067d5","settings.mjs":"35584cbb35a0","setup-ui.mjs":"15e93ad6a402","source-links.json":"584672a9178c","sources.mjs":"08a3cd482896","storage.mjs":"f2d72b978681","study-ui.mjs":"69749149ab81","styles.css":"f617c120c7d4","usaf-comm-badge.webp":"98f0f038021a"}</script>
+<script type="importmap">{"imports":{"./analytics.mjs":"./analytics.mjs?v=6824f8dd4695","./app-state.mjs":"./app-state.mjs?v=d5e59ac7ae2e","./app.mjs":"./app.mjs?v=f51729665d07","./cards-ui.mjs":"./cards-ui.mjs?v=1a14dc261db9","./data-load.mjs":"./data-load.mjs?v=b883feec387f","./diagnostics.mjs":"./diagnostics.mjs?v=88183de6071b","./engine.mjs":"./engine.mjs?v=ea02e9861949","./exam-draw.mjs":"./exam-draw.mjs?v=7f958450ea37","./exam-ui.mjs":"./exam-ui.mjs?v=e1cc7de05299","./exam.mjs":"./exam.mjs?v=a765f5ff7a85","./faststart.mjs":"./faststart.mjs?v=6e3398d1a120","./features.mjs":"./features.mjs?v=3d537ab79af3","./flags.mjs":"./flags.mjs?v=9b25c637139d","./flashcards-sets.mjs":"./flashcards-sets.mjs?v=c0352fbbbbd3","./flashcards.mjs":"./flashcards.mjs?v=e69c25681207","./glossary-ui.mjs":"./glossary-ui.mjs?v=8df367257149","./glossary.mjs":"./glossary.mjs?v=e7096999d67a","./learning.mjs":"./learning.mjs?v=42409216783c","./nav.mjs":"./nav.mjs?v=8bf92bbdeed3","./pagecount.mjs":"./pagecount.mjs?v=3a2abebb6fa5","./pictures-svg.mjs":"./pictures-svg.mjs?v=ae7a4e32c426","./pictures.mjs":"./pictures.mjs?v=2093d1bc1086","./presentation.mjs":"./presentation.mjs?v=789c9a92dc7d","./reader.mjs":"./reader.mjs?v=6d48b1f37d9e","./readiness.mjs":"./readiness.mjs?v=b85b3eb5121d","./scholar-data.mjs":"./scholar-data.mjs?v=a0f3ad5b46bc","./scholar-ui.mjs":"./scholar-ui.mjs?v=55cd3523222b","./scholar.mjs":"./scholar.mjs?v=be852a00dcf9","./screens-exam.mjs":"./screens-exam.mjs?v=7c197719d95e","./screens-glossary.mjs":"./screens-glossary.mjs?v=77f52eab22b1","./screens-scholar.mjs":"./screens-scholar.mjs?v=72f02e031ce5","./screens-setup.mjs":"./screens-setup.mjs?v=71a2028ef2d9","./screens.mjs":"./screens.mjs?v=e32b3f8b3cd5","./session.mjs":"./session.mjs?v=518b729067d5","./settings.mjs":"./settings.mjs?v=35584cbb35a0","./setup-ui.mjs":"./setup-ui.mjs?v=15e93ad6a402","./sources.mjs":"./sources.mjs?v=08a3cd482896","./storage.mjs":"./storage.mjs?v=f2d72b978681","./study-ui.mjs":"./study-ui.mjs?v=69749149ab81"}}</script>
 <link rel="preload" href="./font-display-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-display-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-body-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./styles.css?v=f617c120c7d4">
-<link rel="modulepreload" href="./app.mjs?v=508aafd1877b">
+<link rel="modulepreload" href="./app.mjs?v=f51729665d07">
 <link rel="modulepreload" href="./features.mjs?v=3d537ab79af3">
-<link rel="modulepreload" href="./settings.mjs?v=9adc0c75a9d7">
+<link rel="modulepreload" href="./settings.mjs?v=35584cbb35a0">
 <link rel="modulepreload" href="./app-state.mjs?v=d5e59ac7ae2e">
-<link rel="modulepreload" href="./session.mjs?v=56124cd97495">
-<link rel="modulepreload" href="./nav.mjs?v=7ad04ab66453">
-<link rel="modulepreload" href="./cards-ui.mjs?v=59f7278f22a7">
+<link rel="modulepreload" href="./session.mjs?v=518b729067d5">
+<link rel="modulepreload" href="./nav.mjs?v=8bf92bbdeed3">
+<link rel="modulepreload" href="./cards-ui.mjs?v=1a14dc261db9">
 <link rel="modulepreload" href="./flags.mjs?v=9b25c637139d">
-<link rel="modulepreload" href="./setup-ui.mjs?v=0be47b512ec2">
-<link rel="modulepreload" href="./study-ui.mjs?v=d600ffd6e90f">
-<link rel="modulepreload" href="./scholar-ui.mjs?v=8e23173ec637">
-<link rel="modulepreload" href="./glossary-ui.mjs?v=7f9f5b325de2">
+<link rel="modulepreload" href="./setup-ui.mjs?v=15e93ad6a402">
+<link rel="modulepreload" href="./study-ui.mjs?v=69749149ab81">
+<link rel="modulepreload" href="./scholar-ui.mjs?v=55cd3523222b">
+<link rel="modulepreload" href="./glossary-ui.mjs?v=8df367257149">
 <link rel="modulepreload" href="./exam-ui.mjs?v=e1cc7de05299">
-<link rel="modulepreload" href="./data-load.mjs?v=18f790664094">
-<link rel="modulepreload" href="./engine.mjs?v=28a151caed7c">
-<link rel="modulepreload" href="./storage.mjs?v=8d62cc546d40">
-<link rel="modulepreload" href="./storage-migrate.mjs?v=ff995d148615">
+<link rel="modulepreload" href="./data-load.mjs?v=b883feec387f">
+<link rel="modulepreload" href="./engine.mjs?v=ea02e9861949">
+<link rel="modulepreload" href="./storage.mjs?v=f2d72b978681">
 <link rel="modulepreload" href="./presentation.mjs?v=789c9a92dc7d">
-<link rel="modulepreload" href="./screens.mjs?v=97023a21eec3">
-<link rel="modulepreload" href="./screens-glossary.mjs?v=1c4a4385cd10">
+<link rel="modulepreload" href="./screens.mjs?v=e32b3f8b3cd5">
+<link rel="modulepreload" href="./screens-glossary.mjs?v=77f52eab22b1">
 <link rel="modulepreload" href="./screens-setup.mjs?v=71a2028ef2d9">
 <link rel="modulepreload" href="./screens-scholar.mjs?v=72f02e031ce5">
 <link rel="modulepreload" href="./screens-exam.mjs?v=7c197719d95e">
-<link rel="modulepreload" href="./flashcards.mjs?v=e350dba5ddd8">
+<link rel="modulepreload" href="./flashcards.mjs?v=e69c25681207">
 <link rel="modulepreload" href="./flashcards-sets.mjs?v=c0352fbbbbd3">
 <link rel="modulepreload" href="./analytics.mjs?v=6824f8dd4695">
-<link rel="modulepreload" href="./glossary.mjs?v=ef62b2afbc8a">
+<link rel="modulepreload" href="./glossary.mjs?v=e7096999d67a">
 <link rel="modulepreload" href="./scholar.mjs?v=be852a00dcf9">
 <link rel="modulepreload" href="./scholar-data.mjs?v=a0f3ad5b46bc">
 <link rel="modulepreload" href="./pictures.mjs?v=2093d1bc1086">
 <link rel="modulepreload" href="./pictures-svg.mjs?v=ae7a4e32c426">
 <link rel="modulepreload" href="./learning.mjs?v=42409216783c">
-<link rel="modulepreload" href="./exam.mjs?v=3f8cc6b382b3">
-<link rel="modulepreload" href="./exam-draw.mjs?v=f57f752f4808">
-<link rel="modulepreload" href="./diagnostics.mjs?v=bb2c68455491">
-<link rel="modulepreload" href="./readiness.mjs?v=115b85148b2f">
-<link rel="modulepreload" href="./faststart.mjs?v=4a9d01662662">
+<link rel="modulepreload" href="./exam.mjs?v=a765f5ff7a85">
+<link rel="modulepreload" href="./exam-draw.mjs?v=7f958450ea37">
+<link rel="modulepreload" href="./diagnostics.mjs?v=88183de6071b">
+<link rel="modulepreload" href="./readiness.mjs?v=b85b3eb5121d">
+<link rel="modulepreload" href="./faststart.mjs?v=6e3398d1a120">
 </head>
 <body>
 <a class="skip" href="#main">Skip to study content</a>
@@ -93,7 +92,7 @@ apply();media.addEventListener('change',()=>{if(choice==='system')apply();});})(
 <p id="answer-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 <p id="storage-notice" role="status"></p>
 <footer>
-<span id="app-version">ICF Companion v2.14.6 · 29 Nov 2026</span>
+<span id="app-version">ICF Companion v2.15.0 · 29 Nov 2026</span>
 </footer>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <script type="module">import './app.mjs';</script>

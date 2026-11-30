@@ -1,0 +1,4583 @@
+{
+  "block": 2,
+  "documents": {
+    "B2-TEXT": "Study Guide",
+    "B2-L1A": "Unit 1a Slides",
+    "B2-L1B": "Unit 1b Slides",
+    "B2-L1C": "Unit 1c Slides",
+    "B2-L2A": "Unit 2a Slides",
+    "B2-L2B": "Unit 2b Slides",
+    "B2-L2C": "Unit 2c Slides",
+    "B2-L4A": "Unit 4a Slides",
+    "B2-L4B": "Unit 4b Slides",
+    "B2-L5A": "Unit 5a Slides",
+    "B2-R1": "Unit 1 Review",
+    "B2-R2": "Unit 2 Review",
+    "B2-R4": "Unit 4 Review",
+    "B2-R5": "Unit 5 Review"
+  },
+  "links": {
+    "B2-H-U1-Q136": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 563,
+        "end": 750,
+        "text": "The POST program runs every time the computer is booted. POST instructs every hardware device on the motherboard to run its own built-in diagnostic and then report back the result to POST.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 6,
+        "start": 31,
+        "end": 82,
+        "text": "POST program runs every time the computer is booted.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q137": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 1460,
+        "end": 1564,
+        "text": "The bootstrap loader consists of a few lines of code in the BIOS. Its job is to find an operating system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 7,
+        "start": 200,
+        "end": 244,
+        "text": "Bootstrap Loader is a few lines of BIOS code.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q138": [
+      {
+        "doc": "B2-TEXT",
+        "page": 13,
+        "start": 419,
+        "end": 453,
+        "text": "ROM is considered permanent memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 11,
+        "start": 28,
+        "end": 96,
+        "text": "Important part of chipset that stores small programs called services.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q139": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 1458,
+        "end": 1597,
+        "text": "RAM is volatile memory because it will retain data only as long as power is applied. RAM is used for temporary storage of data and programs.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 13,
+        "start": 138,
+        "end": 251,
+        "text": "RAM is volatile as it only retains data when power is applied and used for temporary storage of data and programs.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q140": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 215,
+        "end": 398,
+        "text": "BIOS is non-volatile firmware, that is, lines of code permanently stored on motherboard ROM. BIOS code is used to initialize motherboard hardware when the computer is first started up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 10,
+        "start": 235,
+        "end": 318,
+        "text": "BIOS is code used to initialize motherboard hardware when computer is first started.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q141": [
+      {
+        "doc": "B2-TEXT",
+        "page": 14,
+        "start": 0,
+        "end": 180,
+        "text": "The CMOS menu gives the user control over the PC hardware settings such as password & security settings, boot device order, internal device options, and the system clock & calendar.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 12,
+        "start": 254,
+        "end": 419,
+        "text": "CMOS menu gives user control over PC hardware settings such as password, security settings, boot device order, internal device options, and the system clock/calendar.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q142": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 481,
+        "end": 990,
+        "text": "UEFI was adopted by Intel, AMD, Microsoft, and the PC industry in 2007 as a replacement for BIOS. Nearly every computer manufactured since 2014 is UEFI compliant. You may hear UEFI pronounced “yoo-fee” or read it shortened to “EFI” in print. UEFI goes far beyond basic life support for your hardware devices by adding important new capabilities.\nUEFI represents a major expansion over BIOS in the areas of bootstrapping, network booting, disk partitioning, hardware security, user interface, and cryptography.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 11,
+        "start": 39,
+        "end": 71,
+        "text": "UEFI is the replacement for BIOS.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q143": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 1454,
+        "end": 1620,
+        "text": "DRAM must be dynamically refreshed all the time, or it forgets what it is holding. The downside of all this refreshing is that it takes time and slows down the memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 14,
+        "start": 61,
+        "end": 96,
+        "text": "Most common form of computer memory.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q144": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 1942,
+        "end": 2372,
+        "text": "Since it never has to be refreshed, Static RAM is significantly faster than Dynamic RAM. However, because it has more parts, a static memory cell takes up a lot more space on a chip than a dynamic memory cell. Therefore, you get less memory per chip, and that also makes SRAM more expensive.\nStatic RAM is fast and expensive, but Dynamic RAM is cheap and slow. That is why Static RAM is used to in the CPU's speed-sensitive cache…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 15,
+        "start": 143,
+        "end": 186,
+        "text": "Holds data via a circuit called a flip-flop.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q145": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 2786,
+        "end": 2953,
+        "text": "SO-DIMM (Small Outline Dual In-line Memory Module) and Micro-DIMMS are often used in systems which have space restrictions such as notebooks, small footprint computers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 16,
+        "start": 37,
+        "end": 193,
+        "text": "Memory comes on small circuit cards called sticks, in either SO-DIMM (Small Outline Dual In-line Memory Module) or DIMM (Dual Inline Memory Module) versions.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q146": [
+      {
+        "doc": "B2-TEXT",
+        "page": 7,
+        "start": 1475,
+        "end": 1652,
+        "text": "Modern computer systems have memory chips that use the common system clock signal. These Synchronous DRAM (SDRAM) chips more efficiently coordinate the CPU and memory operations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 16,
+        "start": 286,
+        "end": 405,
+        "text": "SDRAM (Synchronous DRAM) chips use the common system clock to coordinate the CPU and memory operations more efficiently…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q147": [
+      {
+        "doc": "B2-TEXT",
+        "page": 9,
+        "start": 22,
+        "end": 90,
+        "text": "A major memory failure is an error that causes the system to lock up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 18,
+        "start": 25,
+        "end": 62,
+        "text": "Failure that causes system to lock up.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q148": [
+      {
+        "doc": "B2-TEXT",
+        "page": 9,
+        "start": 632,
+        "end": 978,
+        "text": "The clock speed is the fastest speed at which a CPU can operate. The CPU clock produces a regular, repetitive, pulsed electrical signal that synchronizes every CPU operation. The clock is the drummer that the CPU and the whole motherboard marches to. The clock signal originates from a special circuit on the main board called a quartz oscillator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 19,
+        "start": 59,
+        "end": 99,
+        "text": "Fastest speed at which a CPU can operate.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q149": [
+      {
+        "doc": "B2-TEXT",
+        "page": 10,
+        "start": 1473,
+        "end": 1569,
+        "text": "Form factor basically describes the shape, size, and mounting characteristics of the motherboard.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 8,
+        "start": 119,
+        "end": 258,
+        "text": "Form factor refers to physical dimensions of the motherboard and describes the shape, size, and mounting characteristics of the motherboard…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q150": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 803,
+        "end": 980,
+        "text": "The primary purpose of the Northbridge is to provide a high-speed interface between the CPU and other high speed motherboard devices including RAM and the video graphics adapter.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 10,
+        "start": 19,
+        "end": 179,
+        "text": "Northbridge primary purposes is to provide a high-speed interface between the CPU and other high speed motherboard devices to include RAM/video graphics adapter.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q151": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 1271,
+        "end": 1412,
+        "text": "The Southbridge serves as the interface between the CPU and low speed devices including the USB controller and the hard disk drive controller.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 10,
+        "start": 182,
+        "end": 301,
+        "text": "Southbridge serves as the interface between the CPU and low speed devices to include USB and hard disk drive controller.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q152": [
+      {
+        "doc": "B2-TEXT",
+        "page": 17,
+        "start": 1145,
+        "end": 1389,
+        "text": "Address bus is a bus architecture which allows the CPU to access addressable locations in RAM.\nIt refers to the connections between CPU and main memory. The width of the address bus determines the maximum number of addressable memory locations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 16,
+        "start": 163,
+        "end": 257,
+        "text": "Address bus refers to connections between CPU and main memory as well as addressable locations.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q153": [
+      {
+        "doc": "B2-TEXT",
+        "page": 18,
+        "start": 719,
+        "end": 1073,
+        "text": "The control unit is a component of a computer's CPU that directs the operation of the processor.\nIt tells the computer's memory, arithmetic and logic unit and Input/Output devices how to respond to the instructions that have been sent to the processor.\nThe control unit directs the operation of the other devices by providing timing and control signals.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 18,
+        "start": 325,
+        "end": 396,
+        "text": "Control unit directs the flow of data between the CPU and other devices.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q154": [
+      {
+        "doc": "B2-TEXT",
+        "page": 18,
+        "start": 1365,
+        "end": 1534,
+        "text": "The ALU is a major component of a computer CPU. It is a digital electronic circuit located inside the CPU which is designed to perform math operations on binary integers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 19,
+        "start": 135,
+        "end": 249,
+        "text": "Arithmetic logic unit (ALU) is designed to perform math operations on binary integers and calculates any operation.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q155": [
+      {
+        "doc": "B2-TEXT",
+        "page": 19,
+        "start": 10,
+        "end": 225,
+        "text": "A register is one of a small set of data holding places located inside the computer central processing unit. Registers are made of high-speed volatile memory which the CPU uses to rapidly perform internal operations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 19,
+        "start": 252,
+        "end": 334,
+        "text": "Register is one of a small set of high-speed, volatile memory located inside a CPU.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q156": [
+      {
+        "doc": "B2-TEXT",
+        "page": 19,
+        "start": 1082,
+        "end": 1210,
+        "text": "The CPU uses cache to store frequently accessed data to reduce the amount of time and energy required to fetch the data from RAM.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 20,
+        "start": 100,
+        "end": 207,
+        "text": "CPU uses cache to store frequently accessed data to reduce the amount of time/energy to fetch data from RAM.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q157": [
+      {
+        "doc": "B2-TEXT",
+        "page": 21,
+        "start": 450,
+        "end": 614,
+        "text": "The hard disk drive stores the OS, which boots the system, stores the applications, and files that we rely on, and may provide virtual memory for systems low on RAM.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 23,
+        "start": 111,
+        "end": 166,
+        "text": "Many desktop computers/servers contain one or more HDDs.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q158": [
+      {
+        "doc": "B2-TEXT",
+        "page": 21,
+        "start": 1395,
+        "end": 1491,
+        "text": "SATA uses a thin, flexible cable and transfers data much faster. SATA is the prevailing standard.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 25,
+        "start": 270,
+        "end": 347,
+        "text": "SATA is current standard using a thin, flexible cable to transfer data faster.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q159": [
+      {
+        "doc": "B2-TEXT",
+        "page": 22,
+        "start": 79,
+        "end": 276,
+        "text": "Though seldom found on desktop computers, SAS drives are popular on servers. SATA drives are compatible with the SAS bus, but the opposite is not true--an SAS drive cannot interface with a SATA bus.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 25,
+        "start": 19,
+        "end": 414,
+        "text": "Hard Disk Drive (HDD)\n• ATA (Advanced Technology Attachment) is the most common hard drive connection standard and comes in two major categories:\n• Parallel ATA (PATA) and Serial ATA (SATA).\n• PATA is older standard using 40 or 80 pin ribbon cables SATA is current standard using a thin, flexible cable to transfer data faster Can also be connected using Serial Attached SCSI (SAS) standard.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Hard Disk Drive (HDD)"
+          },
+          {
+            "ul": [
+              {
+                "t": "ATA (Advanced Technology Attachment) is the most common hard drive connection standard and comes in two major categories:"
+              },
+              {
+                "t": "Parallel ATA (PATA) and Serial ATA (SATA)."
+              },
+              {
+                "t": "PATA is older standard using 40 or 80 pin ribbon cables SATA is current standard using a thin, flexible cable to transfer data faster Can also be connected using Serial Attached SCSI (SAS) standard."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-H-U1-Q160": [
+      {
+        "doc": "B2-TEXT",
+        "page": 25,
+        "start": 1540,
+        "end": 1701,
+        "text": "MBR allows a maximum of only four partitions per disk. Another important limitation of MBR is that the combined storage space of all partitions cannot exceed 2TB.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 28,
+        "start": 194,
+        "end": 306,
+        "text": "First sector contains the Master Boot Record which tells the BIOS where to find the OS so a computer can boot up.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q161": [
+      {
+        "doc": "B2-TEXT",
+        "page": 26,
+        "start": 1059,
+        "end": 1284,
+        "text": "GPT allows creation of a vast number of partitions on a single disk, but Windows imposes a maximum limit of 128 GPT partitions. Also, GPT overcomes the 2TB size limit imposed by MBR by supporting HDDs up to 9.4ZB (zettabytes).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 29,
+        "start": 79,
+        "end": 173,
+        "text": "Newer disk partitioning system with each partition numbered with a random string of characters.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q162": [
+      {
+        "doc": "B2-TEXT",
+        "page": 27,
+        "start": 280,
+        "end": 535,
+        "text": "FAT32 is simple and lightweight. It supports a basic set of commands for file management but offers no advanced features such as file encryption or data compression. A FAT32 partition can be no larger than 8TB and no individual file can be larger than 4GB.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 31,
+        "start": 33,
+        "end": 173,
+        "text": "FAT32 legacy file system with basic set of commands for file management but no advanced features such as file encryption or data compression.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q163": [
+      {
+        "doc": "B2-TEXT",
+        "page": 27,
+        "start": 935,
+        "end": 1021,
+        "text": "exFAT has been adopted as standard by the SD association for SD cards larger than 32GB.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 31,
+        "start": 176,
+        "end": 248,
+        "text": "…exFAT adopted as standard for SD (secure digital) cards larger then 32GB.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q164": [
+      {
+        "doc": "B2-TEXT",
+        "page": 27,
+        "start": 1474,
+        "end": 1650,
+        "text": "The Windows operating system must be installed on an NTFS partition.\nNTFS supports a maximum partition size of 256TB and a maximum file size of 256TB as implemented by Windows…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 31,
+        "start": 251,
+        "end": 459,
+        "text": "NTFS contains basic utilities for file management and metadata as well as many advanced features such as journaling, permissions, quotas, compressions, encryption, sharing, partition resizing, and bad sectors.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q165": [
+      {
+        "doc": "B2-TEXT",
+        "page": 29,
+        "start": 536,
+        "end": 797,
+        "text": "SSDs, in contrast, use integrated circuits which retain data in non-volatile memory chips and contain no moving parts. Compared to electromechanical HDDs, SSDs are typically more resistant to physical shock, are silent, and have faster access & read/write times.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 32,
+        "start": 46,
+        "end": 142,
+        "text": "Data storage device that uses solid-state (flash) memory to store persistent or nonvolatile data.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q166": [
+      {
+        "doc": "B2-TEXT",
+        "page": 32,
+        "start": 634,
+        "end": 769,
+        "text": "A single layer Blu-ray Disc can store 25GB, over 5 times the size of a single layer 4.7GB DVD. A dual layer Blu-ray Disc can store 50GB…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 36,
+        "start": 47,
+        "end": 147,
+        "text": "High-capacity optical disk designed for storing digital information to include high-definition video.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q167": [
+      {
+        "doc": "B2-TEXT",
+        "page": 35,
+        "start": 1189,
+        "end": 1379,
+        "text": "A video card (also referred to as a graphics accelerator card, display adapter, or graphics adapter) is a computer hardware component whose function is to generate output images to a monitor.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 42,
+        "start": 94,
+        "end": 178,
+        "text": "Computer hardware component whose function is to generate output images to a monitor.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q168": [
+      {
+        "doc": "B2-TEXT",
+        "page": 37,
+        "start": 64,
+        "end": 434,
+        "text": "The NIC is a circuit card installed in a computer which allows it to connect to a network and interface with other computers. Personal computers and workstations on a local area network (LAN) typically contain a NIC specifically designed for the LAN transmission technology such as Ethernet. Network interface cards provide a dedicated, full-time connection to a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 46,
+        "start": 34,
+        "end": 142,
+        "text": "A circuit card installed on a computer that allows it to connect to a network interface with other computers.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q169": [
+      {
+        "doc": "B2-TEXT",
+        "page": 40,
+        "start": 2120,
+        "end": 2239,
+        "text": "Device drivers are the software components of hardware devices. Device drivers allow devices to communicate with the OS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 50,
+        "start": 107,
+        "end": 266,
+        "text": "Device drivers are the software component of hardware devices therefore installing the most current driver is a vital part of the hardware installation process.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q170": [
+      {
+        "doc": "B2-TEXT",
+        "page": 41,
+        "start": 428,
+        "end": 623,
+        "text": "The original goal of USB was to make computers easier to use by replacing the confusing multitude of serial ports, keyboard & mouse ports, and printer ports with a single, standard connector port.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 51,
+        "start": 124,
+        "end": 305,
+        "text": "Original goal of USB devices was to make computers easier to use by replacing the multitude of serial ports, keyboard, mouse and printer ports with a single, standard connector port.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q171": [
+      {
+        "doc": "B2-TEXT",
+        "page": 43,
+        "start": 1158,
+        "end": 1299,
+        "text": "A computer power supply unit (PSU) converts 100/120V or 220/240V AC power to low voltage DC power for the internal components of the computer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 55,
+        "start": 18,
+        "end": 155,
+        "text": "A computer power supply unit (PSU) converts 100/120V or 220/240V AC power to low voltage DC power for internal components of the computer.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q172": [
+      {
+        "doc": "B2-TEXT",
+        "page": 46,
+        "start": 843,
+        "end": 1028,
+        "text": "Thermal paste fills the gap between two objects for better heat transfer. The thermal paste fills in all the microscopic imperfections that can trap air and inhibit the transfer of heat.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 58,
+        "start": 37,
+        "end": 109,
+        "text": "Thermal paste fills the gap between two objects for better heat transfer.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U1-Q173": [
+      {
+        "doc": "B2-TEXT",
+        "page": 50,
+        "start": 2161,
+        "end": 2373,
+        "text": "One of the essential tools for any CST is the Department of Defense Information Network (DoDIN) Approved Product List (APL). This is a list of all the software that has been approved for use on Air Force networks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 17,
+        "start": 294,
+        "end": 439,
+        "text": "The Approved Product List provides a list of approved software for use on Air Force networks to include any COTS software that has been purchased.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q043": [
+      {
+        "doc": "B2-TEXT",
+        "page": 52,
+        "start": 1095,
+        "end": 1261,
+        "text": "An operating system provides a platform for application software to run. It also provides the necessary instructions and drivers to make the computer hardware operate.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 6,
+        "start": 160,
+        "end": 254,
+        "text": "Bridge between the human user and the computer hardware determining quality of user experience.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q044": [
+      {
+        "doc": "B2-TEXT",
+        "page": 52,
+        "start": 1967,
+        "end": 2062,
+        "text": "The GUI makes the computer easy to use by hiding hardware and software complexity from the user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 7,
+        "start": 67,
+        "end": 226,
+        "text": "Graphical User Interface (GUI) to include desktop, windows manager, language, icons, task bar, etc. for users to interact with via mouse, keyboard, touchscreen.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q045": [
+      {
+        "doc": "B2-TEXT",
+        "page": 53,
+        "start": 0,
+        "end": 96,
+        "text": "Command Prompt\nThis allows the user to input text-only commands to the computer with a keyboard.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 7,
+        "start": 230,
+        "end": 322,
+        "text": "Command prompt for users to input text-only commands done via CMD, PowerShell, Terminal, etc.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q046": [
+      {
+        "doc": "B2-TEXT",
+        "page": 53,
+        "start": 1382,
+        "end": 1457,
+        "text": "The kernel is the very core of the OS and loads first when the OS starts up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 10,
+        "start": 70,
+        "end": 190,
+        "text": "Kernel which is the core of the OS and what loads first when the OS starts up to provide the most basic level of control…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q047": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 1061,
+        "end": 1234,
+        "text": "Firmware differs from other kinds of software because it is normally very small programs stored on a ROM chip. Firmware is seldom updated while software is regularly updated.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 12,
+        "start": 323,
+        "end": 464,
+        "text": "Firmware is stored on ROM (Read Only Memory) with smaller programs which seldom need updated whereas normal software requires regular updates…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q048": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 2156,
+        "end": 2211,
+        "text": "Microsoft Windows first release was version 1.0 in 1985.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 13,
+        "start": 51,
+        "end": 119,
+        "text": "Multitasking, graphical OS for desktop and laptop personal computers.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q049": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 697,
+        "end": 835,
+        "text": "Unix is a family of multitasking operating systems derived from the original AT&T UNIX developed in the 1970s at Bell Labs Research Center.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 15,
+        "start": 206,
+        "end": 269,
+        "text": "UNIX is the parent of most modern (UNIX-like) operating systems.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q050": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 1765,
+        "end": 1919,
+        "text": "MacOS (previously Mac OS X and OS X) is a family of graphical, UNIX-like, multiuser and multitasking operating systems developed and marketed by Apple Inc.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 16,
+        "start": 175,
+        "end": 228,
+        "text": "Second most popular desktop & laptop OS after Windows.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q051": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 0,
+        "end": 66,
+        "text": "Finnish programmer Linus Torvalds created the Linux kernel in 1991.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 17,
+        "start": 109,
+        "end": 161,
+        "text": "Created by Finnish programmer Linus Torvalds in 1991.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q052": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 763,
+        "end": 868,
+        "text": "Chrome OS is an open-source, UNIX-like operating system based on the Linux kernel and developed by Google.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 18,
+        "start": 182,
+        "end": 226,
+        "text": "Chrome web browser is primary user interface.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q053": [
+      {
+        "doc": "B2-TEXT",
+        "page": 57,
+        "start": 1192,
+        "end": 1397,
+        "text": "iOS was first released in 2007 in conjunction with the first-generation iPhone. The iOS user interface is based on direct manipulation such as touch, tap, swipe, pinch, reverse pinch, shaking, and rotation.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 7,
+        "start": 36,
+        "end": 82,
+        "text": "First release with 2007 first gen Apple iPhone.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q054": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 1055,
+        "end": 1178,
+        "text": "Android was originally designed as an OS for digital cameras but was soon adapted to the rapidly growing smart phone market.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 10,
+        "start": 105,
+        "end": 178,
+        "text": "Originally developed in 2003 by Android, Inc. as an OS for digital camera.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q055": [
+      {
+        "doc": "B2-TEXT",
+        "page": 57,
+        "start": 298,
+        "end": 573,
+        "text": "For the purposes of this discussion, we will define “mobile device” as a client that can be held in the hand, employs a mobile OS, uses a touchscreen as the primary user interface, and uses a wireless network connection such as Wi-Fi, Bluetooth, or the cellular phone network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 5,
+        "start": 109,
+        "end": 167,
+        "text": "Uses a touchscreen interface as the primary user interface.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q056": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 1681,
+        "end": 1792,
+        "text": "Google Play Store is the official source of applications for certified devices running Android OS and Chrome OS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 12,
+        "start": 40,
+        "end": 135,
+        "text": "Google Play Store is official app source for certified devices running Android OS and Chrome OS.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q057": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 22,
+        "end": 280,
+        "text": "Microsoft Share Point is a web-based collaborative platform that integrates with Microsoft Office. SharePoint is primarily a document management and storage system, but the product is highly configurable and real-world usage varies widely among organizations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 9,
+        "start": 25,
+        "end": 95,
+        "text": "Web-based collaborative platform that integrates with Microsoft Office.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q058": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 496,
+        "end": 568,
+        "text": "Edge is a web browser by Microsoft designed to replace Internet Explorer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 10,
+        "start": 10,
+        "end": 84,
+        "text": "Developed by Microsoft for Windows 10 as replacement for Internet Explorer.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q059": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 1089,
+        "end": 1188,
+        "text": "Internet Explorer (IE or MSIE) is a web browser by Microsoft that was first released for Windows 95.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 11,
+        "start": 23,
+        "end": 65,
+        "text": "First released by Microsoft for Windows 95.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q060": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 1607,
+        "end": 1810,
+        "text": "Chrome is a web browser from Google released on a freeware license. It is supported by many platforms including Windows, macOS, Android, iOS, and Linux and is by far the most popular browser in the world.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 12,
+        "start": 12,
+        "end": 131,
+        "text": "Freeware web browser released by Google and supported by many platforms to include Windows, mac OS, Android, iOS, Linux.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q061": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 2341,
+        "end": 2518,
+        "text": "Adobe Acrobat is a family of application software and web services developed by Adobe Inc. to view, create, manipulate, print, and manage files in Portable Document Format (PDF).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 13,
+        "start": 18,
+        "end": 89,
+        "text": "Family of software applications and web services developed by Adobe Inc.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U2-Q062": [
+      {
+        "doc": "B2-TEXT",
+        "page": 62,
+        "start": 1044,
+        "end": 1194,
+        "text": "The McAfee Antivirus application installed in the Standard Desktop Configuration is just one of several cyber security services provided by McAfee LLC…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 14,
+        "start": 77,
+        "end": 143,
+        "text": "Antivirus software bundled with the Standard Desktop Configuration.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q018": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 464,
+        "end": 557,
+        "text": "A core administrator duty is to establish an update policy which applies to all user accounts.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q019": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 787,
+        "end": 930,
+        "text": "The administrator enforces the organization policy for password length, complexity, expiration, number of incorrect attempts, and timeout rules.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q020": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 1292,
+        "end": 1417,
+        "text": "An Administrator account gives the Administrator full control over the system as well as control over all other user accounts.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q021": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 2851,
+        "end": 3024,
+        "text": "Guest accounts function much like Standard accounts but with no privacy: Anybody can sign in with the Guest account, and the desktop will look the way the last guest left it.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q022": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 378,
+        "end": 564,
+        "text": "A Kiosk is a special account that requires no logon credentials. The kiosk user doesn't need to sign on and can only use one application, such as a web browser, a game, or a sign-in page.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q023": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 1725,
+        "end": 1863,
+        "text": "A Windows 10 Local account doesn't require users to log on to a Microsoft account. In fact, it doesn't require a network connection at all.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q024": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 2687,
+        "end": 2788,
+        "text": "A virus definition is a binary pattern, like a digital fingerprint, which identifies a specific virus.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q025": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 930,
+        "end": 1107,
+        "text": "Heuristics analysis is more effective against new or unknown (zero-day) malware because it scans for suspicious or malicious computer activity rather than specific known viruses.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q026": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 2210,
+        "end": 2349,
+        "text": "A hardware firewall is installed on a piece of physical equipment, such as a network gateway, located between your computer and the network.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U3-Q027": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 2535,
+        "end": 2686,
+        "text": "A software firewall is a program installed on each computer which monitors ports and applications and blocks any connection which violates the rule set.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U4-Q011": [
+      {
+        "doc": "B2-TEXT",
+        "page": 68,
+        "start": 708,
+        "end": 791,
+        "text": "Software piracy is the unauthorized copying or distribution of copyrighted software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 5,
+        "start": 21,
+        "end": 85,
+        "text": "The unauthorized copying or distribution of copyrighted software.",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U4-Q012": [
+      {
+        "doc": "B2-TEXT",
+        "page": 69,
+        "start": 1570,
+        "end": 1774,
+        "text": "The Host or Tenant Accountable Property Officer (APO) will appoint primary and alternate Base Software License Managers (BSLM) to manage the wing and base software license programs, including tenant units.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 10,
+        "start": 219,
+        "end": 329,
+        "text": "The Host or Tenant Accountable Property Officer (APO)\nWill appoint primary and alternate Base Software License…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U4-Q013": [
+      {
+        "doc": "B2-TEXT",
+        "page": 69,
+        "start": 2224,
+        "end": 2338,
+        "text": "However, the BSLM is responsible for practical implementation of Air Force software control and anti-piracy policy.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 12,
+        "start": 46,
+        "end": 148,
+        "text": "Base Software License Manager (BSLM)\nResponsible for practical, base-level implementation of Air Force…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U4-Q014": [
+      {
+        "doc": "B2-TEXT",
+        "page": 71,
+        "start": 1159,
+        "end": 1349,
+        "text": "Authorized purposes include brief communications made by DoD employees while they are traveling on Government business to notify family members of official transportation or schedule changes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4B",
+        "page": 7,
+        "start": 33,
+        "end": 88,
+        "text": "…brief communications by DoD employees to family members…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U4-Q015": [
+      {
+        "doc": "B2-TEXT",
+        "page": 72,
+        "start": 594,
+        "end": 810,
+        "text": "DoD employees shall not transmit classified information over any communication system unless it is transmitted using approved security procedures and practices (e.g., encryption, secure networks, secure workstations).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4B",
+        "page": 13,
+        "start": 82,
+        "end": 202,
+        "text": "DoD employees shall not transmit classified information unless it is transmitted using approved procedures and practices…",
+        "cleaned": true
+      }
+    ],
+    "B2-H-U5-Q010": [
+      {
+        "doc": "B2-TEXT",
+        "page": 73,
+        "start": 1064,
+        "end": 1215,
+        "text": "In this scenario the administrator installs Windows on a single PC using DVD or USB media. This is the most time- and labor-intensive deployment method.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 6,
+        "start": 66,
+        "end": 178,
+        "text": "Clean Install\n• Install on single PC using DVD or USB media.\n• Most time and labor intensive method of installation…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Clean Install"
+          },
+          {
+            "ul": [
+              {
+                "t": "Install on single PC using DVD or USB media."
+              },
+              {
+                "t": "Most time and labor intensive method of installation…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-H-U5-Q011": [
+      {
+        "doc": "B2-TEXT",
+        "page": 74,
+        "start": 207,
+        "end": 381,
+        "text": "Disk cloning has the advantage of copying not only the OS, but also configuration settings, desktop layout, all saved files, and all applications installed on the parent disk.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 7,
+        "start": 66,
+        "end": 148,
+        "text": "Disk Clone\n• Uses cloning software to create an exact copy of a bootable disk drive…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Disk Clone"
+          },
+          {
+            "ul": [
+              {
+                "t": "Uses cloning software to create an exact copy of a bootable disk drive…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-H-U5-Q012": [
+      {
+        "doc": "B2-TEXT",
+        "page": 74,
+        "start": 2431,
+        "end": 2593,
+        "text": "Windows Autopilot solves this problem by allowing remote re-imaging of clients over a network connection.\nAutopilot is a paid subscription service from Microsoft.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 11,
+        "start": 66,
+        "end": 160,
+        "text": "Windows Autopilot\n• Remote re-imaging of clients over network.\n• Paid subscription from Microsoft…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Windows Autopilot"
+          },
+          {
+            "ul": [
+              {
+                "t": "Remote re-imaging of clients over network."
+              },
+              {
+                "t": "Paid subscription from Microsoft…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U1-Q155": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 563,
+        "end": 750,
+        "text": "The POST program runs every time the computer is booted. POST instructs every hardware device on the motherboard to run its own built-in diagnostic and then report back the result to POST.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 6,
+        "start": 31,
+        "end": 82,
+        "text": "POST program runs every time the computer is booted.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q156": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 1460,
+        "end": 1564,
+        "text": "The bootstrap loader consists of a few lines of code in the BIOS. Its job is to find an operating system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 7,
+        "start": 200,
+        "end": 244,
+        "text": "Bootstrap Loader is a few lines of BIOS code.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q157": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 1208,
+        "end": 1324,
+        "text": "After POST is finished, the computer needs a way to find programs on a hard disk drive to start the operating system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 7,
+        "start": 19,
+        "end": 113,
+        "text": "When POST is finished it passes control to Basic Input/Output System (BIOS) on motherboard ROM…",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q158": [
+      {
+        "doc": "B2-TEXT",
+        "page": 13,
+        "start": 419,
+        "end": 453,
+        "text": "ROM is considered permanent memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 11,
+        "start": 28,
+        "end": 96,
+        "text": "Important part of chipset that stores small programs called services.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q159": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 1458,
+        "end": 1597,
+        "text": "RAM is volatile memory because it will retain data only as long as power is applied. RAM is used for temporary storage of data and programs.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 13,
+        "start": 138,
+        "end": 251,
+        "text": "RAM is volatile as it only retains data when power is applied and used for temporary storage of data and programs.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q160": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 215,
+        "end": 398,
+        "text": "BIOS is non-volatile firmware, that is, lines of code permanently stored on motherboard ROM. BIOS code is used to initialize motherboard hardware when the computer is first started up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 10,
+        "start": 235,
+        "end": 318,
+        "text": "BIOS is code used to initialize motherboard hardware when computer is first started.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q161": [
+      {
+        "doc": "B2-TEXT",
+        "page": 14,
+        "start": 0,
+        "end": 180,
+        "text": "The CMOS menu gives the user control over the PC hardware settings such as password & security settings, boot device order, internal device options, and the system clock & calendar.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 12,
+        "start": 254,
+        "end": 419,
+        "text": "CMOS menu gives user control over PC hardware settings such as password, security settings, boot device order, internal device options, and the system clock/calendar.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q162": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 2402,
+        "end": 2527,
+        "text": "Bootable devices contain special programming on the boot sector which tells the computer the location of the operating system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 8,
+        "start": 236,
+        "end": 318,
+        "text": "Bootable devices via the boot sector will tell the computer the location of the OS.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q163": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 481,
+        "end": 990,
+        "text": "UEFI was adopted by Intel, AMD, Microsoft, and the PC industry in 2007 as a replacement for BIOS. Nearly every computer manufactured since 2014 is UEFI compliant. You may hear UEFI pronounced “yoo-fee” or read it shortened to “EFI” in print. UEFI goes far beyond basic life support for your hardware devices by adding important new capabilities.\nUEFI represents a major expansion over BIOS in the areas of bootstrapping, network booting, disk partitioning, hardware security, user interface, and cryptography.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 11,
+        "start": 39,
+        "end": 71,
+        "text": "UEFI is the replacement for BIOS.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q164": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 1458,
+        "end": 1541,
+        "text": "RAM is volatile memory because it will retain data only as long as power is applied.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 10,
+        "start": 107,
+        "end": 199,
+        "text": "BIOS is non-volatile memory in which lines of code are permanently stored on motherboard ROM.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q165": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 1454,
+        "end": 1620,
+        "text": "DRAM must be dynamically refreshed all the time, or it forgets what it is holding. The downside of all this refreshing is that it takes time and slows down the memory.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 14,
+        "start": 61,
+        "end": 96,
+        "text": "Most common form of computer memory.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q166": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 1942,
+        "end": 2372,
+        "text": "Since it never has to be refreshed, Static RAM is significantly faster than Dynamic RAM. However, because it has more parts, a static memory cell takes up a lot more space on a chip than a dynamic memory cell. Therefore, you get less memory per chip, and that also makes SRAM more expensive.\nStatic RAM is fast and expensive, but Dynamic RAM is cheap and slow. That is why Static RAM is used to in the CPU's speed-sensitive cache…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 15,
+        "start": 143,
+        "end": 186,
+        "text": "Holds data via a circuit called a flip-flop.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q167": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 2422,
+        "end": 2589,
+        "text": "Physically, memory comes on small circuit cards, sometimes called sticks, in either Single Inline Memory Module (SIMM) or the Dual Inline Memory Module (DIMM) versions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 16,
+        "start": 37,
+        "end": 193,
+        "text": "Memory comes on small circuit cards called sticks, in either SO-DIMM (Small Outline Dual In-line Memory Module) or DIMM (Dual Inline Memory Module) versions.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q168": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 2786,
+        "end": 2953,
+        "text": "SO-DIMM (Small Outline Dual In-line Memory Module) and Micro-DIMMS are often used in systems which have space restrictions such as notebooks, small footprint computers…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 16,
+        "start": 37,
+        "end": 193,
+        "text": "Memory comes on small circuit cards called sticks, in either SO-DIMM (Small Outline Dual In-line Memory Module) or DIMM (Dual Inline Memory Module) versions.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q169": [
+      {
+        "doc": "B2-TEXT",
+        "page": 7,
+        "start": 1475,
+        "end": 1652,
+        "text": "Modern computer systems have memory chips that use the common system clock signal. These Synchronous DRAM (SDRAM) chips more efficiently coordinate the CPU and memory operations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 16,
+        "start": 286,
+        "end": 405,
+        "text": "SDRAM (Synchronous DRAM) chips use the common system clock to coordinate the CPU and memory operations more efficiently…",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q170": [
+      {
+        "doc": "B2-TEXT",
+        "page": 8,
+        "start": 811,
+        "end": 940,
+        "text": "VRAM is located on the graphics card. The amount of VRAM is a determining factor in the resolution and color depth of the display.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 43,
+        "start": 22,
+        "end": 146,
+        "text": "Video card consists of printed circuit board with mounted components to include a graphics processing unit, VRAM, Video BIOS…",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q171": [
+      {
+        "doc": "B2-TEXT",
+        "page": 9,
+        "start": 22,
+        "end": 90,
+        "text": "A major memory failure is an error that causes the system to lock up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 18,
+        "start": 25,
+        "end": 62,
+        "text": "Failure that causes system to lock up.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q172": [
+      {
+        "doc": "B2-TEXT",
+        "page": 9,
+        "start": 632,
+        "end": 978,
+        "text": "The clock speed is the fastest speed at which a CPU can operate. The CPU clock produces a regular, repetitive, pulsed electrical signal that synchronizes every CPU operation. The clock is the drummer that the CPU and the whole motherboard marches to. The clock signal originates from a special circuit on the main board called a quartz oscillator.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1A",
+        "page": 19,
+        "start": 59,
+        "end": 99,
+        "text": "Fastest speed at which a CPU can operate.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q173": [
+      {
+        "doc": "B2-TEXT",
+        "page": 10,
+        "start": 13,
+        "end": 175,
+        "text": "The main board or motherboard is the main circuit board in a desktop computer and provides the interconnections for all necessary parts and associated peripherals.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 6,
+        "start": 17,
+        "end": 167,
+        "text": "Main PC (Personal Computer) circuit board provides all interconnections for all parts and provides communication lines between all computer components.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q174": [
+      {
+        "doc": "B2-TEXT",
+        "page": 10,
+        "start": 380,
+        "end": 554,
+        "text": "The motherboard contains multiple paths of electrical circuits running through it called buses.\nThe circuit buses form routes of communication between motherboard components.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 7,
+        "start": 24,
+        "end": 150,
+        "text": "Contains multiple paths of electrical circuits running through called buses to form routes of communication between components.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q175": [
+      {
+        "doc": "B2-TEXT",
+        "page": 10,
+        "start": 1473,
+        "end": 1569,
+        "text": "Form factor basically describes the shape, size, and mounting characteristics of the motherboard.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 8,
+        "start": 119,
+        "end": 258,
+        "text": "Form factor refers to physical dimensions of the motherboard and describes the shape, size, and mounting characteristics of the motherboard…",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q176": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 689,
+        "end": 800,
+        "text": "The many responsibilities of the chipset are divided into two main functions called Northbridge and Southbridge.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 9,
+        "start": 13,
+        "end": 125,
+        "text": "Chipset defines the type of CPU and RAM the motherboard requires and determines the built-in devices it supports.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q177": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 803,
+        "end": 980,
+        "text": "The primary purpose of the Northbridge is to provide a high-speed interface between the CPU and other high speed motherboard devices including RAM and the video graphics adapter.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 10,
+        "start": 19,
+        "end": 179,
+        "text": "Northbridge primary purposes is to provide a high-speed interface between the CPU and other high speed motherboard devices to include RAM/video graphics adapter.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q178": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 1271,
+        "end": 1412,
+        "text": "The Southbridge serves as the interface between the CPU and low speed devices including the USB controller and the hard disk drive controller.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 10,
+        "start": 182,
+        "end": 301,
+        "text": "Southbridge serves as the interface between the CPU and low speed devices to include USB and hard disk drive controller.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q179": [
+      {
+        "doc": "B2-TEXT",
+        "page": 17,
+        "start": 1145,
+        "end": 1389,
+        "text": "Address bus is a bus architecture which allows the CPU to access addressable locations in RAM.\nIt refers to the connections between CPU and main memory. The width of the address bus determines the maximum number of addressable memory locations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 16,
+        "start": 163,
+        "end": 257,
+        "text": "Address bus refers to connections between CPU and main memory as well as addressable locations.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q180": [
+      {
+        "doc": "B2-TEXT",
+        "page": 17,
+        "start": 812,
+        "end": 887,
+        "text": "The expansion bus connects the motherboard to expansion slots, such as PCIe.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 15,
+        "start": 157,
+        "end": 217,
+        "text": "Expansion bus connects motherboard to expansion slots (PCIe).",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q181": [
+      {
+        "doc": "B2-TEXT",
+        "page": 17,
+        "start": 1873,
+        "end": 2034,
+        "text": "The CPU is the principal component of a computer system. The CPU is the \"brain\" of the computer which tells all the other components what to do and when to do it.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 17,
+        "start": 143,
+        "end": 311,
+        "text": "Main job is to carry out the instructions of a computer program by performing the basic arithmetic, logic, controlling, and I/O operations specified by the instructions.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q182": [
+      {
+        "doc": "B2-TEXT",
+        "page": 18,
+        "start": 719,
+        "end": 1073,
+        "text": "The control unit is a component of a computer's CPU that directs the operation of the processor.\nIt tells the computer's memory, arithmetic and logic unit and Input/Output devices how to respond to the instructions that have been sent to the processor.\nThe control unit directs the operation of the other devices by providing timing and control signals.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 18,
+        "start": 325,
+        "end": 396,
+        "text": "Control unit directs the flow of data between the CPU and other devices.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q183": [
+      {
+        "doc": "B2-TEXT",
+        "page": 18,
+        "start": 1365,
+        "end": 1534,
+        "text": "The ALU is a major component of a computer CPU. It is a digital electronic circuit located inside the CPU which is designed to perform math operations on binary integers.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 19,
+        "start": 135,
+        "end": 249,
+        "text": "Arithmetic logic unit (ALU) is designed to perform math operations on binary integers and calculates any operation.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q184": [
+      {
+        "doc": "B2-TEXT",
+        "page": 19,
+        "start": 10,
+        "end": 225,
+        "text": "A register is one of a small set of data holding places located inside the computer central processing unit. Registers are made of high-speed volatile memory which the CPU uses to rapidly perform internal operations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 19,
+        "start": 252,
+        "end": 334,
+        "text": "Register is one of a small set of high-speed, volatile memory located inside a CPU.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q185": [
+      {
+        "doc": "B2-TEXT",
+        "page": 19,
+        "start": 1082,
+        "end": 1210,
+        "text": "The CPU uses cache to store frequently accessed data to reduce the amount of time and energy required to fetch the data from RAM.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 20,
+        "start": 100,
+        "end": 207,
+        "text": "CPU uses cache to store frequently accessed data to reduce the amount of time/energy to fetch data from RAM.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q186": [
+      {
+        "doc": "B2-TEXT",
+        "page": 21,
+        "start": 450,
+        "end": 614,
+        "text": "The hard disk drive stores the OS, which boots the system, stores the applications, and files that we rely on, and may provide virtual memory for systems low on RAM.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 23,
+        "start": 111,
+        "end": 166,
+        "text": "Many desktop computers/servers contain one or more HDDs.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q187": [
+      {
+        "doc": "B2-TEXT",
+        "page": 21,
+        "start": 1047,
+        "end": 1225,
+        "text": "ATA (Advanced Technology Attachment) is the most common hard drive connection standard.\nThe ATA standard comes in two major categories: Parallel ATA (PATA) and Serial ATA (SATA).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 25,
+        "start": 44,
+        "end": 207,
+        "text": "ATA (Advanced Technology Attachment) is the most common hard drive connection standard and comes in two major categories:\nParallel ATA (PATA) and Serial ATA (SATA).",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q188": [
+      {
+        "doc": "B2-TEXT",
+        "page": 21,
+        "start": 1395,
+        "end": 1491,
+        "text": "SATA uses a thin, flexible cable and transfers data much faster. SATA is the prevailing standard.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 25,
+        "start": 270,
+        "end": 347,
+        "text": "SATA is current standard using a thin, flexible cable to transfer data faster.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q189": [
+      {
+        "doc": "B2-TEXT",
+        "page": 22,
+        "start": 79,
+        "end": 276,
+        "text": "Though seldom found on desktop computers, SAS drives are popular on servers. SATA drives are compatible with the SAS bus, but the opposite is not true--an SAS drive cannot interface with a SATA bus.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 25,
+        "start": 19,
+        "end": 414,
+        "text": "Hard Disk Drive (HDD)\n• ATA (Advanced Technology Attachment) is the most common hard drive connection standard and comes in two major categories:\n• Parallel ATA (PATA) and Serial ATA (SATA).\n• PATA is older standard using 40 or 80 pin ribbon cables SATA is current standard using a thin, flexible cable to transfer data faster Can also be connected using Serial Attached SCSI (SAS) standard.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Hard Disk Drive (HDD)"
+          },
+          {
+            "ul": [
+              {
+                "t": "ATA (Advanced Technology Attachment) is the most common hard drive connection standard and comes in two major categories:"
+              },
+              {
+                "t": "Parallel ATA (PATA) and Serial ATA (SATA)."
+              },
+              {
+                "t": "PATA is older standard using 40 or 80 pin ribbon cables SATA is current standard using a thin, flexible cable to transfer data faster Can also be connected using Serial Attached SCSI (SAS) standard."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U1-Q190": [
+      {
+        "doc": "B2-TEXT",
+        "page": 25,
+        "start": 954,
+        "end": 1117,
+        "text": "The first step in preparing an HDD for use is to partition it. Partitioning is the process of dividing the physical hard drive into smaller units called partitions.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 27,
+        "start": 104,
+        "end": 204,
+        "text": "Partitioning is the process of dividing the physical hard drive into smaller units called partitions.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q191": [
+      {
+        "doc": "B2-TEXT",
+        "page": 25,
+        "start": 1540,
+        "end": 1701,
+        "text": "MBR allows a maximum of only four partitions per disk. Another important limitation of MBR is that the combined storage space of all partitions cannot exceed 2TB.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 28,
+        "start": 194,
+        "end": 306,
+        "text": "First sector contains the Master Boot Record which tells the BIOS where to find the OS so a computer can boot up.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q192": [
+      {
+        "doc": "B2-TEXT",
+        "page": 26,
+        "start": 526,
+        "end": 771,
+        "text": "The first sector of an MBR disk contains the Master Boot Record, which tells BIOS where to find the operating system so the computer can boot up. It also contains the partition table, which describes the number and size of partitions on the disk.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 28,
+        "start": 194,
+        "end": 399,
+        "text": "First sector contains the Master Boot Record which tells the BIOS where to find the OS so a computer can boot up Also contains the partition table to describe the number and size of partitions on a disk.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q193": [
+      {
+        "doc": "B2-TEXT",
+        "page": 26,
+        "start": 1059,
+        "end": 1284,
+        "text": "GPT allows creation of a vast number of partitions on a single disk, but Windows imposes a maximum limit of 128 GPT partitions. Also, GPT overcomes the 2TB size limit imposed by MBR by supporting HDDs up to 9.4ZB (zettabytes).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 29,
+        "start": 79,
+        "end": 173,
+        "text": "Newer disk partitioning system with each partition numbered with a random string of characters.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q194": [
+      {
+        "doc": "B2-TEXT",
+        "page": 26,
+        "start": 1813,
+        "end": 1967,
+        "text": "After an HDD is partitioned, it must be formatted with a suitable file system. A file system allows a disk to store & retrieve data in an organized manner.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 30,
+        "start": 105,
+        "end": 157,
+        "text": "File system allows a disk to store and retrieve data.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q195": [
+      {
+        "doc": "B2-TEXT",
+        "page": 27,
+        "start": 280,
+        "end": 535,
+        "text": "FAT32 is simple and lightweight. It supports a basic set of commands for file management but offers no advanced features such as file encryption or data compression. A FAT32 partition can be no larger than 8TB and no individual file can be larger than 4GB.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 31,
+        "start": 33,
+        "end": 173,
+        "text": "FAT32 legacy file system with basic set of commands for file management but no advanced features such as file encryption or data compression.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q196": [
+      {
+        "doc": "B2-TEXT",
+        "page": 27,
+        "start": 935,
+        "end": 1021,
+        "text": "exFAT has been adopted as standard by the SD association for SD cards larger than 32GB.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 31,
+        "start": 176,
+        "end": 248,
+        "text": "…exFAT adopted as standard for SD (secure digital) cards larger then 32GB.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q197": [
+      {
+        "doc": "B2-TEXT",
+        "page": 27,
+        "start": 1474,
+        "end": 1650,
+        "text": "The Windows operating system must be installed on an NTFS partition.\nNTFS supports a maximum partition size of 256TB and a maximum file size of 256TB as implemented by Windows…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 31,
+        "start": 251,
+        "end": 459,
+        "text": "NTFS contains basic utilities for file management and metadata as well as many advanced features such as journaling, permissions, quotas, compressions, encryption, sharing, partition resizing, and bad sectors.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q198": [
+      {
+        "doc": "B2-TEXT",
+        "page": 29,
+        "start": 536,
+        "end": 797,
+        "text": "SSDs, in contrast, use integrated circuits which retain data in non-volatile memory chips and contain no moving parts. Compared to electromechanical HDDs, SSDs are typically more resistant to physical shock, are silent, and have faster access & read/write times.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 32,
+        "start": 46,
+        "end": 142,
+        "text": "Data storage device that uses solid-state (flash) memory to store persistent or nonvolatile data.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q199": [
+      {
+        "doc": "B2-TEXT",
+        "page": 30,
+        "start": 542,
+        "end": 712,
+        "text": "Data is recorded on the disc in the form of pits (low points) and lands (flat areas between pits). Data is read from the disc using a red laser with a wavelength of 780nm.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 34,
+        "start": 143,
+        "end": 240,
+        "text": "Data is recorded on the disc in the form of pits (low points) and lands (flat areas between pits).",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q200": [
+      {
+        "doc": "B2-TEXT",
+        "page": 31,
+        "start": 1038,
+        "end": 1137,
+        "text": "To read and write the smaller pits on the surface of the DVD disc the player uses a 650nm red laser.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 35,
+        "start": 316,
+        "end": 392,
+        "text": "The pits/lands are much smaller and packed closer together than that on a CD.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q201": [
+      {
+        "doc": "B2-TEXT",
+        "page": 32,
+        "start": 634,
+        "end": 769,
+        "text": "A single layer Blu-ray Disc can store 25GB, over 5 times the size of a single layer 4.7GB DVD. A dual layer Blu-ray Disc can store 50GB…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 36,
+        "start": 47,
+        "end": 147,
+        "text": "High-capacity optical disk designed for storing digital information to include high-definition video.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q202": [
+      {
+        "doc": "B2-TEXT",
+        "page": 34,
+        "start": 1013,
+        "end": 1134,
+        "text": "Even though accessing these cells is slow compared to regular RAM, flash memory has one major benefit: it is non-volatile.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 40,
+        "start": 35,
+        "end": 102,
+        "text": "Information is stored in cells with each cell holding a one or zero.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q203": [
+      {
+        "doc": "B2-TEXT",
+        "page": 35,
+        "start": 104,
+        "end": 214,
+        "text": "An SD flash memory card is smaller than a postage stamp and almost as thin; yet it can store up to 2TB of data.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 22,
+        "start": 332,
+        "end": 463,
+        "text": "Solid state storage includes flash drives, solid state drives (SSD), thumb drives, jump drives and SD (secure digital) memory cards.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q204": [
+      {
+        "doc": "B2-TEXT",
+        "page": 20,
+        "start": 1744,
+        "end": 1883,
+        "text": "Solid-state storage devices include flash drives, solid-state drives (SSD), thumb drives, jump drives, and SD (secure digital) memory cards.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 22,
+        "start": 332,
+        "end": 463,
+        "text": "Solid state storage includes flash drives, solid state drives (SSD), thumb drives, jump drives and SD (secure digital) memory cards.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q205": [
+      {
+        "doc": "B2-TEXT",
+        "page": 35,
+        "start": 1189,
+        "end": 1379,
+        "text": "A video card (also referred to as a graphics accelerator card, display adapter, or graphics adapter) is a computer hardware component whose function is to generate output images to a monitor.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 42,
+        "start": 94,
+        "end": 178,
+        "text": "Computer hardware component whose function is to generate output images to a monitor.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q206": [
+      {
+        "doc": "B2-TEXT",
+        "page": 37,
+        "start": 64,
+        "end": 434,
+        "text": "The NIC is a circuit card installed in a computer which allows it to connect to a network and interface with other computers. Personal computers and workstations on a local area network (LAN) typically contain a NIC specifically designed for the LAN transmission technology such as Ethernet. Network interface cards provide a dedicated, full-time connection to a network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 46,
+        "start": 34,
+        "end": 142,
+        "text": "A circuit card installed on a computer that allows it to connect to a network interface with other computers.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q207": [
+      {
+        "doc": "B2-TEXT",
+        "page": 37,
+        "start": 714,
+        "end": 878,
+        "text": "In any case the NIC has a unique, 12-digit (48-bit) hexadecimal number called a Media Access Control (MAC) address that identifies the Network Adapter in the system.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 46,
+        "start": 320,
+        "end": 457,
+        "text": "Each NIC has a unique 48-bit hexadecimal number called a MAC (Media Access Control) address to identify the network adapter in the system…",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q208": [
+      {
+        "doc": "B2-TEXT",
+        "page": 39,
+        "start": 1605,
+        "end": 1686,
+        "text": "I/O devices are used by a person (or other system) to communicate with a computer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 49,
+        "start": 32,
+        "end": 111,
+        "text": "I/O devices are used by a person or other system to communicate with a computer.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q209": [
+      {
+        "doc": "B2-TEXT",
+        "page": 40,
+        "start": 2120,
+        "end": 2239,
+        "text": "Device drivers are the software components of hardware devices. Device drivers allow devices to communicate with the OS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 50,
+        "start": 107,
+        "end": 266,
+        "text": "Device drivers are the software component of hardware devices therefore installing the most current driver is a vital part of the hardware installation process.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q210": [
+      {
+        "doc": "B2-TEXT",
+        "page": 41,
+        "start": 428,
+        "end": 623,
+        "text": "The original goal of USB was to make computers easier to use by replacing the confusing multitude of serial ports, keyboard & mouse ports, and printer ports with a single, standard connector port.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 51,
+        "start": 124,
+        "end": 305,
+        "text": "Original goal of USB devices was to make computers easier to use by replacing the multitude of serial ports, keyboard, mouse and printer ports with a single, standard connector port.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q211": [
+      {
+        "doc": "B2-TEXT",
+        "page": 43,
+        "start": 15,
+        "end": 153,
+        "text": "A sound card (also known as an audio card) is a computer expansion card that can input and output sound under control of computer programs.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 54,
+        "start": 33,
+        "end": 136,
+        "text": "Sound cards are a computer expansion card that can input/output sound under control of computer devices.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q212": [
+      {
+        "doc": "B2-TEXT",
+        "page": 43,
+        "start": 1158,
+        "end": 1299,
+        "text": "A computer power supply unit (PSU) converts 100/120V or 220/240V AC power to low voltage DC power for the internal components of the computer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 55,
+        "start": 18,
+        "end": 155,
+        "text": "A computer power supply unit (PSU) converts 100/120V or 220/240V AC power to low voltage DC power for internal components of the computer.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q213": [
+      {
+        "doc": "B2-TEXT",
+        "page": 46,
+        "start": 32,
+        "end": 314,
+        "text": "A heat sink is a component or assembly that transfers and dissipates heat in a solid material.\nCPUs and graphics processors use heat sinks because of the heat generated by the chips. Heat sinks are made of metals which are good conductors of heat such as Aluminum, Copper, or Brass.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 57,
+        "start": 37,
+        "end": 115,
+        "text": "A component or assembly that transfers and dissipates heat in a solid material.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q214": [
+      {
+        "doc": "B2-TEXT",
+        "page": 46,
+        "start": 843,
+        "end": 1028,
+        "text": "Thermal paste fills the gap between two objects for better heat transfer. The thermal paste fills in all the microscopic imperfections that can trap air and inhibit the transfer of heat.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 58,
+        "start": 37,
+        "end": 109,
+        "text": "Thermal paste fills the gap between two objects for better heat transfer.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q215": [
+      {
+        "doc": "B2-TEXT",
+        "page": 48,
+        "start": 875,
+        "end": 995,
+        "text": "Software use is governed by Department of the Air Force Manual (DAFMAN) 17-1203, Information Technology Asset Management.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 5,
+        "start": 24,
+        "end": 155,
+        "text": "Software use is governed by the Department of the Air Force Manual (DAFMAN) 17-1203: Information Technology Asset Management (ITAM).",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q216": [
+      {
+        "doc": "B2-TEXT",
+        "page": 49,
+        "start": 1798,
+        "end": 1988,
+        "text": "COTS refers to software products that are ready-made and available for sale to the public. For example, Microsoft Office is a COTS product that is a packaged software solution for businesses.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 11,
+        "start": 14,
+        "end": 142,
+        "text": "Commercial-off-the-shelf (COTS) Software\nRefers to software products that are ready-made and available for sale to the public.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q217": [
+      {
+        "doc": "B2-TEXT",
+        "page": 49,
+        "start": 327,
+        "end": 497,
+        "text": "Software is a collection of data or instructions that tell a computer how to work. It is often divided into the two categories of system software and application software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 7,
+        "start": 14,
+        "end": 81,
+        "text": "Collection of data or instructions that tell a computer how to work.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q218": [
+      {
+        "doc": "B2-TEXT",
+        "page": 49,
+        "start": 701,
+        "end": 862,
+        "text": "System software interacts directly with the computer hardware and may offer limited or no user interface. System software runs any time the computer is turned on.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 8,
+        "start": 14,
+        "end": 101,
+        "text": "System Software\nIncludes the OS and all utilities that enable a computer to function.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q219": [
+      {
+        "doc": "B2-TEXT",
+        "page": 49,
+        "start": 1141,
+        "end": 1332,
+        "text": "Application software includes programs that do real work for users. For example, word processors, spreadsheets, and database management systems fall under the category of application software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 10,
+        "start": 14,
+        "end": 83,
+        "text": "Application Software\nIncludes programs that do real work for users.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q220": [
+      {
+        "doc": "B2-TEXT",
+        "page": 50,
+        "start": 15,
+        "end": 217,
+        "text": "Certification is the act of determining that software performs without defects and viruses and does what the supporting documentation says it will do in accordance with any specified acceptance criteria.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 13,
+        "start": 19,
+        "end": 92,
+        "text": "The act of determining that software performs without defects and viruses.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q221": [
+      {
+        "doc": "B2-TEXT",
+        "page": 50,
+        "start": 240,
+        "end": 357,
+        "text": "License agreements are contracts between the software publisher and the user that defines and limits the software use.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 14,
+        "start": 24,
+        "end": 118,
+        "text": "Contracts between the software publisher and the user that defines and limits the software use.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q222": [
+      {
+        "doc": "B2-TEXT",
+        "page": 50,
+        "start": 1609,
+        "end": 1853,
+        "text": "Applications running on Air Force networks must be thoroughly vetted and tested to insure they are free of malware and security vulnerabilities.\nLikewise, AFNET applications must be stable, reliable, and compatible with other software products.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 17,
+        "start": 33,
+        "end": 153,
+        "text": "Any software on the AF network must be vetted and tested to ensure they are free of malware and security vulnerabilities.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q223": [
+      {
+        "doc": "B2-TEXT",
+        "page": 50,
+        "start": 2161,
+        "end": 2373,
+        "text": "One of the essential tools for any CST is the Department of Defense Information Network (DoDIN) Approved Product List (APL). This is a list of all the software that has been approved for use on Air Force networks.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 17,
+        "start": 294,
+        "end": 439,
+        "text": "The Approved Product List provides a list of approved software for use on Air Force networks to include any COTS software that has been purchased.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q224": [
+      {
+        "doc": "B2-TEXT",
+        "page": 51,
+        "start": 618,
+        "end": 831,
+        "text": "Cybersecurity (CS) or Information Assurance (IA) testing: As part of this testing, you would prove that the product can be securely configured based on DoD provided Security Technical Implementation Guides (STIGs).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 19,
+        "start": 184,
+        "end": 301,
+        "text": "Cybersecurity CS or Information Assurance (IA) testing proves a product can be securely configured based on DoD STIGs.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q225": [
+      {
+        "doc": "B2-TEXT",
+        "page": 51,
+        "start": 837,
+        "end": 955,
+        "text": "Interoperability (IO) Testing: This testing ensures that the product operates correctly when placed in the DoD network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1C",
+        "page": 19,
+        "start": 305,
+        "end": 399,
+        "text": "Interoperability testing ensures the product operates correctly when placed in the DoD network.",
+        "cleaned": true
+      }
+    ],
+    "B2-U1-Q226": [
+      {
+        "doc": "B2-TEXT",
+        "page": 39,
+        "start": 2063,
+        "end": 2138,
+        "text": "Devices that provide input or output to the computer are called peripherals.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L1B",
+        "page": 48,
+        "start": 24,
+        "end": 154,
+        "text": "Peripheral Input/output (I/O) Device\nAllows user to input text and characters as well as to control the operation of a computer.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q087": [
+      {
+        "doc": "B2-TEXT",
+        "page": 52,
+        "start": 364,
+        "end": 521,
+        "text": "Hardware is the physical part of the computer which does the work whereas software is a collection of data or instructions that tell the computer how to work.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 5,
+        "start": 70,
+        "end": 133,
+        "text": "Physical part of the computer which does the work of the system.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q088": [
+      {
+        "doc": "B2-TEXT",
+        "page": 52,
+        "start": 1095,
+        "end": 1261,
+        "text": "An operating system provides a platform for application software to run. It also provides the necessary instructions and drivers to make the computer hardware operate.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 6,
+        "start": 160,
+        "end": 254,
+        "text": "Bridge between the human user and the computer hardware determining quality of user experience.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q089": [
+      {
+        "doc": "B2-TEXT",
+        "page": 52,
+        "start": 1967,
+        "end": 2062,
+        "text": "The GUI makes the computer easy to use by hiding hardware and software complexity from the user.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 7,
+        "start": 67,
+        "end": 226,
+        "text": "Graphical User Interface (GUI) to include desktop, windows manager, language, icons, task bar, etc. for users to interact with via mouse, keyboard, touchscreen.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q090": [
+      {
+        "doc": "B2-TEXT",
+        "page": 53,
+        "start": 0,
+        "end": 96,
+        "text": "Command Prompt\nThis allows the user to input text-only commands to the computer with a keyboard.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 7,
+        "start": 230,
+        "end": 322,
+        "text": "Command prompt for users to input text-only commands done via CMD, PowerShell, Terminal, etc.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q091": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 2673,
+        "end": 2826,
+        "text": "However, many of the original MSDOS text commands are still available for maintenance & administrative purposes via the CMD or PowerShell command prompts.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 7,
+        "start": 230,
+        "end": 322,
+        "text": "Command prompt for users to input text-only commands done via CMD, PowerShell, Terminal, etc.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q092": [
+      {
+        "doc": "B2-TEXT",
+        "page": 53,
+        "start": 1382,
+        "end": 1457,
+        "text": "The kernel is the very core of the OS and loads first when the OS starts up.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 10,
+        "start": 70,
+        "end": 190,
+        "text": "Kernel which is the core of the OS and what loads first when the OS starts up to provide the most basic level of control…",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q093": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 1061,
+        "end": 1234,
+        "text": "Firmware differs from other kinds of software because it is normally very small programs stored on a ROM chip. Firmware is seldom updated while software is regularly updated.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 12,
+        "start": 323,
+        "end": 464,
+        "text": "Firmware is stored on ROM (Read Only Memory) with smaller programs which seldom need updated whereas normal software requires regular updates…",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q094": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 2156,
+        "end": 2211,
+        "text": "Microsoft Windows first release was version 1.0 in 1985.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 13,
+        "start": 51,
+        "end": 119,
+        "text": "Multitasking, graphical OS for desktop and laptop personal computers.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q095": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 84,
+        "end": 225,
+        "text": "Restrictive licensing and legally binding end-user license agreements (EULA) make it illegal to modify, improve, or even view the source code.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 14,
+        "start": 116,
+        "end": 192,
+        "text": "Protected by restrictive & legally-binding EULA (End User License Agreement).",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q096": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 0,
+        "end": 82,
+        "text": "Windows is the proprietary and closed-source property of the Microsoft Corporation.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 14,
+        "start": 50,
+        "end": 113,
+        "text": "Proprietary and closed-source property of Microsoft Corporation.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q097": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 697,
+        "end": 835,
+        "text": "Unix is a family of multitasking operating systems derived from the original AT&T UNIX developed in the 1970s at Bell Labs Research Center.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 15,
+        "start": 206,
+        "end": 269,
+        "text": "UNIX is the parent of most modern (UNIX-like) operating systems.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q098": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 1196,
+        "end": 1346,
+        "text": "The most popular versions of UNIX are free and open source, meaning the source code can be modified or improved by anyone to suit a particular purpose.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 15,
+        "start": 273,
+        "end": 358,
+        "text": "Most popular versions are free and open source meaning you can modify the source code.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q099": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 1765,
+        "end": 1919,
+        "text": "MacOS (previously Mac OS X and OS X) is a family of graphical, UNIX-like, multiuser and multitasking operating systems developed and marketed by Apple Inc.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 16,
+        "start": 175,
+        "end": 228,
+        "text": "Second most popular desktop & laptop OS after Windows.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q100": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 0,
+        "end": 66,
+        "text": "Finnish programmer Linus Torvalds created the Linux kernel in 1991.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 17,
+        "start": 109,
+        "end": 161,
+        "text": "Created by Finnish programmer Linus Torvalds in 1991.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q101": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 763,
+        "end": 868,
+        "text": "Chrome OS is an open-source, UNIX-like operating system based on the Linux kernel and developed by Google.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 18,
+        "start": 182,
+        "end": 226,
+        "text": "Chrome web browser is primary user interface.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q102": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 973,
+        "end": 1071,
+        "text": "Google announced the Chrome OS project in 2009 and the first Chromebook reached the market in 2011.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 18,
+        "start": 109,
+        "end": 155,
+        "text": "Used on Chromebook laptop computers since 2011.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q103": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 1055,
+        "end": 1178,
+        "text": "Android was originally designed as an OS for digital cameras but was soon adapted to the rapidly growing smart phone market.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 10,
+        "start": 105,
+        "end": 178,
+        "text": "Originally developed in 2003 by Android, Inc. as an OS for digital camera.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q104": [
+      {
+        "doc": "B2-TEXT",
+        "page": 57,
+        "start": 298,
+        "end": 573,
+        "text": "For the purposes of this discussion, we will define “mobile device” as a client that can be held in the hand, employs a mobile OS, uses a touchscreen as the primary user interface, and uses a wireless network connection such as Wi-Fi, Bluetooth, or the cellular phone network.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 5,
+        "start": 109,
+        "end": 167,
+        "text": "Uses a touchscreen interface as the primary user interface.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q105": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 2281,
+        "end": 2322,
+        "text": "IBM released the first Smartphone in 1994.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 6,
+        "start": 95,
+        "end": 149,
+        "text": "Examples: Smartphones, tablet computers, book readers.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q106": [
+      {
+        "doc": "B2-TEXT",
+        "page": 57,
+        "start": 1192,
+        "end": 1397,
+        "text": "iOS was first released in 2007 in conjunction with the first-generation iPhone. The iOS user interface is based on direct manipulation such as touch, tap, swipe, pinch, reverse pinch, shaking, and rotation.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 7,
+        "start": 36,
+        "end": 82,
+        "text": "First release with 2007 first gen Apple iPhone.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q107": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 1681,
+        "end": 1792,
+        "text": "Google Play Store is the official source of applications for certified devices running Android OS and Chrome OS.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2B",
+        "page": 12,
+        "start": 40,
+        "end": 135,
+        "text": "Google Play Store is official app source for certified devices running Android OS and Chrome OS.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q108": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 570,
+        "end": 880,
+        "text": "Microsoft Office is a family of client software and services developed by Microsoft for Windows and macOS computers. The first release of Office was in 1988 as a bundled suite of office productivity tools consisting of the Word word processor, Excel spreadsheet, and PowerPoint graphic presentation application.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 5,
+        "start": 96,
+        "end": 169,
+        "text": "First release 1988 as a bundle which included Word, Excel, and PowerPoint.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q109": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 982,
+        "end": 1043,
+        "text": "• Microsoft Word word processor.\n◦ Microsoft Excel spreadsheet.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Microsoft Word word processor.",
+                "sub": [
+                  "Microsoft Excel spreadsheet."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 6,
+        "start": 21,
+        "end": 60,
+        "text": "Word Word Processor\n• Excel Spreadsheet",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Word Word Processor"
+          },
+          {
+            "ul": [
+              {
+                "t": "Excel Spreadsheet"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U2-Q110": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1016,
+        "end": 1099,
+        "text": "• Microsoft Excel spreadsheet.\n◦ Microsoft PowerPoint graphical presentation program.",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Microsoft Excel spreadsheet.",
+                "sub": [
+                  "Microsoft PowerPoint graphical presentation program."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 6,
+        "start": 43,
+        "end": 104,
+        "text": "Excel Spreadsheet\n• PowerPoint Graphical Presentation Program",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Excel Spreadsheet"
+          },
+          {
+            "ul": [
+              {
+                "t": "PowerPoint Graphical Presentation Program"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U2-Q111": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1048,
+        "end": 1099,
+        "text": "Microsoft PowerPoint graphical presentation program.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 6,
+        "start": 63,
+        "end": 127,
+        "text": "PowerPoint Graphical Presentation Program\n• Outlook Email Client…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "PowerPoint Graphical Presentation Program"
+          },
+          {
+            "ul": [
+              {
+                "t": "Outlook Email Client…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U2-Q112": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1104,
+        "end": 1180,
+        "text": "Microsoft Outlook personal manager, calendar, address book, and email client.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 6,
+        "start": 107,
+        "end": 169,
+        "text": "Outlook email client, calendar, address book, personal manager.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q113": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1185,
+        "end": 1222,
+        "text": "Microsoft OneNote note taking program.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 6,
+        "start": 172,
+        "end": 242,
+        "text": "OneNote Note Taking Program\n• Publisher Desktop Publishing Application",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "OneNote Note Taking Program"
+          },
+          {
+            "ul": [
+              {
+                "t": "Publisher Desktop Publishing Application"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U2-Q114": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1227,
+        "end": 1277,
+        "text": "Microsoft Publisher desktop publishing application.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q115": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1282,
+        "end": 1364,
+        "text": "• Microsoft Access database application.\n◦ Skype for Business communications client…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "ul": [
+              {
+                "t": "Microsoft Access database application.",
+                "sub": [
+                  "Skype for Business communications client…"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 7,
+        "start": 21,
+        "end": 76,
+        "text": "Access Database Application\n• Skype for Business Client…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Access Database Application"
+          },
+          {
+            "ul": [
+              {
+                "t": "Skype for Business Client…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U2-Q116": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1324,
+        "end": 1401,
+        "text": "Skype for Business communications client for real-time conferences & meetings.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 7,
+        "start": 51,
+        "end": 113,
+        "text": "Skype for Business client for real-time conferences & meetings.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q117": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1541,
+        "end": 1598,
+        "text": "Microsoft Visio diagram and flowchart creator application.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 7,
+        "start": 225,
+        "end": 264,
+        "text": "Visio diagram and flowchart application.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q118": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 22,
+        "end": 280,
+        "text": "Microsoft Share Point is a web-based collaborative platform that integrates with Microsoft Office. SharePoint is primarily a document management and storage system, but the product is highly configurable and real-world usage varies widely among organizations.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 9,
+        "start": 25,
+        "end": 95,
+        "text": "Web-based collaborative platform that integrates with Microsoft Office.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q119": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 496,
+        "end": 568,
+        "text": "Edge is a web browser by Microsoft designed to replace Internet Explorer.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 10,
+        "start": 10,
+        "end": 84,
+        "text": "Developed by Microsoft for Windows 10 as replacement for Internet Explorer.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q120": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 1089,
+        "end": 1188,
+        "text": "Internet Explorer (IE or MSIE) is a web browser by Microsoft that was first released for Windows 95.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 11,
+        "start": 23,
+        "end": 65,
+        "text": "First released by Microsoft for Windows 95.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q121": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 1607,
+        "end": 1810,
+        "text": "Chrome is a web browser from Google released on a freeware license. It is supported by many platforms including Windows, macOS, Android, iOS, and Linux and is by far the most popular browser in the world.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 12,
+        "start": 12,
+        "end": 131,
+        "text": "Freeware web browser released by Google and supported by many platforms to include Windows, mac OS, Android, iOS, Linux.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q122": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 2116,
+        "end": 2243,
+        "text": "Since the Chromium browser is free and open-source at least 20 different web browsers are based on it, including Microsoft Edge.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 12,
+        "start": 176,
+        "end": 220,
+        "text": "Chromium browser and is free and open-source.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q123": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 2341,
+        "end": 2518,
+        "text": "Adobe Acrobat is a family of application software and web services developed by Adobe Inc. to view, create, manipulate, print, and manage files in Portable Document Format (PDF).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 13,
+        "start": 18,
+        "end": 89,
+        "text": "Family of software applications and web services developed by Adobe Inc.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q124": [
+      {
+        "doc": "B2-TEXT",
+        "page": 62,
+        "start": 0,
+        "end": 50,
+        "text": "The PDF format was developed by Adobe in the 1990s.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 13,
+        "start": 93,
+        "end": 157,
+        "text": "Ability to view, create, manipulate, print, and manage PDF files.",
+        "cleaned": true
+      }
+    ],
+    "B2-U2-Q125": [
+      {
+        "doc": "B2-TEXT",
+        "page": 62,
+        "start": 1044,
+        "end": 1194,
+        "text": "The McAfee Antivirus application installed in the Standard Desktop Configuration is just one of several cyber security services provided by McAfee LLC…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 14,
+        "start": 77,
+        "end": 143,
+        "text": "Antivirus software bundled with the Standard Desktop Configuration.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q034": [
+      {
+        "doc": "B2-TEXT",
+        "page": 63,
+        "start": 881,
+        "end": 1016,
+        "text": "FDCC applied only to Windows XP and Vista and was replaced by the United States Government Configuration Baseline (USGCB) for Windows 7.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q035": [
+      {
+        "doc": "B2-TEXT",
+        "page": 63,
+        "start": 1231,
+        "end": 1460,
+        "text": "If you are a regular Unclassified but Sensitive Information Internet Protocol Router Network (NIPRNET) user, you've probably noticed the Windows 10 SDC is very \"locked down\", and that normal users have no administrator privileges.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q036": [
+      {
+        "doc": "B2-TEXT",
+        "page": 63,
+        "start": 2185,
+        "end": 2405,
+        "text": "Security pertains to protecting the system from unauthorized access, either remotely via network-based attack, or surreptitiously, i.e., a bad actor gaining physical access to the keyboard and making unauthorized changes.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q037": [
+      {
+        "doc": "B2-TEXT",
+        "page": 63,
+        "start": 1102,
+        "end": 1229,
+        "text": "Installed as a disk image, the SDC provides a single standard, enterprise-wide managed environment across the Air Force Network.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q038": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 464,
+        "end": 557,
+        "text": "A core administrator duty is to establish an update policy which applies to all user accounts.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q039": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 787,
+        "end": 930,
+        "text": "The administrator enforces the organization policy for password length, complexity, expiration, number of incorrect attempts, and timeout rules.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q040": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 1092,
+        "end": 1185,
+        "text": "Additionally, strong password rules can defend a client from brute-force and spraying attacks.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q041": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 1292,
+        "end": 1417,
+        "text": "An Administrator account gives the Administrator full control over the system as well as control over all other user accounts.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q042": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 2652,
+        "end": 2704,
+        "text": "The Child account setting is just a Standard account…",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q043": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 2851,
+        "end": 3024,
+        "text": "Guest accounts function much like Standard accounts but with no privacy: Anybody can sign in with the Guest account, and the desktop will look the way the last guest left it.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q044": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 378,
+        "end": 564,
+        "text": "A Kiosk is a special account that requires no logon credentials. The kiosk user doesn't need to sign on and can only use one application, such as a web browser, a game, or a sign-in page.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q045": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 1725,
+        "end": 1863,
+        "text": "A Windows 10 Local account doesn't require users to log on to a Microsoft account. In fact, it doesn't require a network connection at all.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q046": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 1184,
+        "end": 1316,
+        "text": "OneDrive: This is the Microsoft cloud storage service. With a Microsoft account, you get 5GB of free space and more by paying a fee.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q047": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 2687,
+        "end": 2788,
+        "text": "A virus definition is a binary pattern, like a digital fingerprint, which identifies a specific virus.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q048": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 2790,
+        "end": 2921,
+        "text": "If a file matches a definition, the antivirus program takes additional action to remove or isolate (quarantine) the suspicious file.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q049": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 930,
+        "end": 1107,
+        "text": "Heuristics analysis is more effective against new or unknown (zero-day) malware because it scans for suspicious or malicious computer activity rather than specific known viruses.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q050": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 930,
+        "end": 1107,
+        "text": "Heuristics analysis is more effective against new or unknown (zero-day) malware because it scans for suspicious or malicious computer activity rather than specific known viruses.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q051": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 1430,
+        "end": 1636,
+        "text": "Windows 10 includes a free, built-in antivirus program called Microsoft Defender which offers automatic, real-time protection as well as manual scanning capability to protect against a wide range of malware.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q052": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 2210,
+        "end": 2349,
+        "text": "A hardware firewall is installed on a piece of physical equipment, such as a network gateway, located between your computer and the network.",
+        "cleaned": true
+      }
+    ],
+    "B2-U3-Q053": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 2535,
+        "end": 2686,
+        "text": "A software firewall is a program installed on each computer which monitors ports and applications and blocks any connection which violates the rule set.",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q025": [
+      {
+        "doc": "B2-TEXT",
+        "page": 68,
+        "start": 708,
+        "end": 791,
+        "text": "Software piracy is the unauthorized copying or distribution of copyrighted software.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 5,
+        "start": 21,
+        "end": 85,
+        "text": "The unauthorized copying or distribution of copyrighted software.",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q026": [
+      {
+        "doc": "B2-TEXT",
+        "page": 69,
+        "start": 1570,
+        "end": 1774,
+        "text": "The Host or Tenant Accountable Property Officer (APO) will appoint primary and alternate Base Software License Managers (BSLM) to manage the wing and base software license programs, including tenant units.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 10,
+        "start": 219,
+        "end": 329,
+        "text": "The Host or Tenant Accountable Property Officer (APO)\nWill appoint primary and alternate Base Software License…",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q027": [
+      {
+        "doc": "B2-TEXT",
+        "page": 69,
+        "start": 2224,
+        "end": 2338,
+        "text": "However, the BSLM is responsible for practical implementation of Air Force software control and anti-piracy policy.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 12,
+        "start": 46,
+        "end": 148,
+        "text": "Base Software License Manager (BSLM)\nResponsible for practical, base-level implementation of Air Force…",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q028": [
+      {
+        "doc": "B2-TEXT",
+        "page": 70,
+        "start": 220,
+        "end": 415,
+        "text": "Ensure each organization maintains a software inventory of all non-enterprise Government off-the-shelf software/commercial off-the-shelf GOTS/COTS and associated licenses used by the organization.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 12,
+        "start": 276,
+        "end": 439,
+        "text": "Ensure each organization maintains a software inventory of all non-o enterprise Government off the shelf GOTS/COTS and associated licenses used by the organization.",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q029": [
+      {
+        "doc": "B2-TEXT",
+        "page": 70,
+        "start": 2073,
+        "end": 2195,
+        "text": "US law provides both civil and criminal penalties for software piracy which is considered a form of copyright infringement.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4A",
+        "page": 17,
+        "start": 84,
+        "end": 163,
+        "text": "You can either have civil or criminal penalties associated with software piracy.",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q030": [
+      {
+        "doc": "B2-TEXT",
+        "page": 71,
+        "start": 762,
+        "end": 917,
+        "text": "Official use includes emergency communications and communications that the DoD Component determines are necessary in the interest of the Federal Government.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4B",
+        "page": 6,
+        "start": 70,
+        "end": 136,
+        "text": "Communications necessary in the interest of the federal government.",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q031": [
+      {
+        "doc": "B2-TEXT",
+        "page": 71,
+        "start": 1159,
+        "end": 1349,
+        "text": "Authorized purposes include brief communications made by DoD employees while they are traveling on Government business to notify family members of official transportation or schedule changes.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4B",
+        "page": 7,
+        "start": 33,
+        "end": 88,
+        "text": "…brief communications by DoD employees to family members…",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q032": [
+      {
+        "doc": "B2-TEXT",
+        "page": 72,
+        "start": 12,
+        "end": 273,
+        "text": "DoD Instruction 8560.01 states that employees shall use Federal Government communications systems with the understanding that such use serves as consent to monitoring of any type of use, including incidental and personal uses, whether authorized or unauthorized.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4B",
+        "page": 11,
+        "start": 16,
+        "end": 177,
+        "text": "DoD Instruction 8560.01 states employees shall use federal government communications systems with the understanding that such use serves as consent to monitoring…",
+        "cleaned": true
+      }
+    ],
+    "B2-U4-Q033": [
+      {
+        "doc": "B2-TEXT",
+        "page": 72,
+        "start": 594,
+        "end": 810,
+        "text": "DoD employees shall not transmit classified information over any communication system unless it is transmitted using approved security procedures and practices (e.g., encryption, secure networks, secure workstations).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L4B",
+        "page": 13,
+        "start": 82,
+        "end": 202,
+        "text": "DoD employees shall not transmit classified information unless it is transmitted using approved procedures and practices…",
+        "cleaned": true
+      }
+    ],
+    "B2-U5-Q015": [
+      {
+        "doc": "B2-TEXT",
+        "page": 73,
+        "start": 1064,
+        "end": 1215,
+        "text": "In this scenario the administrator installs Windows on a single PC using DVD or USB media. This is the most time- and labor-intensive deployment method.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 6,
+        "start": 66,
+        "end": 178,
+        "text": "Clean Install\n• Install on single PC using DVD or USB media.\n• Most time and labor intensive method of installation…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Clean Install"
+          },
+          {
+            "ul": [
+              {
+                "t": "Install on single PC using DVD or USB media."
+              },
+              {
+                "t": "Most time and labor intensive method of installation…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U5-Q016": [
+      {
+        "doc": "B2-TEXT",
+        "page": 74,
+        "start": 207,
+        "end": 381,
+        "text": "Disk cloning has the advantage of copying not only the OS, but also configuration settings, desktop layout, all saved files, and all applications installed on the parent disk.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 7,
+        "start": 66,
+        "end": 148,
+        "text": "Disk Clone\n• Uses cloning software to create an exact copy of a bootable disk drive…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Disk Clone"
+          },
+          {
+            "ul": [
+              {
+                "t": "Uses cloning software to create an exact copy of a bootable disk drive…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U5-Q017": [
+      {
+        "doc": "B2-TEXT",
+        "page": 74,
+        "start": 2431,
+        "end": 2593,
+        "text": "Windows Autopilot solves this problem by allowing remote re-imaging of clients over a network connection.\nAutopilot is a paid subscription service from Microsoft.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 11,
+        "start": 66,
+        "end": 160,
+        "text": "Windows Autopilot\n• Remote re-imaging of clients over network.\n• Paid subscription from Microsoft…",
+        "cleaned": true,
+        "blocks": [
+          {
+            "p": "Windows Autopilot"
+          },
+          {
+            "ul": [
+              {
+                "t": "Remote re-imaging of clients over network."
+              },
+              {
+                "t": "Paid subscription from Microsoft…"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "B2-U5-Q018": [
+      {
+        "doc": "B2-TEXT",
+        "page": 75,
+        "start": 1106,
+        "end": 1270,
+        "text": "Windows Activation Key\nThe activation key supplied with your purchased DVD or Flash media o The activation key already associated with or printed on your computer…",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 14,
+        "start": 23,
+        "end": 86,
+        "text": "Windows 10 activation key, can be from any of the below methods.",
+        "cleaned": true
+      }
+    ],
+    "B2-U5-Q019": [
+      {
+        "doc": "B2-TEXT",
+        "page": 76,
+        "start": 98,
+        "end": 249,
+        "text": "Digital entitlement means that a valid activation key is already associated with the PC due to an older Windows OS installation (Windows 7 for example).",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L5A",
+        "page": 14,
+        "start": 164,
+        "end": 416,
+        "text": "Digital entitlement (free upgrade of existing OS, ex Win 7 to Win 10 upgrade if entitled to free upgrade to newer Windows version, activation key can be reused, I.E. valid activation key already associated with your PC due to already having Windows OS).",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q070": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 1030,
+        "end": 1121,
+        "text": "A single beep that repeats indefinitely indicates bad or missing RAM (Random Access Memory).",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q071": [
+      {
+        "doc": "B2-TEXT",
+        "page": 4,
+        "start": 2943,
+        "end": 3011,
+        "text": "…your monitor will display the error message: “boot device not found”…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q072": [
+      {
+        "doc": "B2-TEXT",
+        "page": 5,
+        "start": 579,
+        "end": 642,
+        "text": "Nearly every computer manufactured since 2014 is UEFI compliant.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q073": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 516,
+        "end": 632,
+        "text": "DRAM is made up of a transistor and a capacitor paired to create a memory cell which represents a single bit of data.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q074": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 1749,
+        "end": 1862,
+        "text": "A flip-flop for a memory cell takes four to six transistors along with some wiring, but never has to be refreshed…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q075": [
+      {
+        "doc": "B2-TEXT",
+        "page": 6,
+        "start": 2591,
+        "end": 2697,
+        "text": "Some systems use a Dual Memory Channel which requires memory to be installed two at a time in paired slots.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q076": [
+      {
+        "doc": "B2-TEXT",
+        "page": 8,
+        "start": 0,
+        "end": 128,
+        "text": "The various revisions of DDR SDRAM can be identified by sight if you pay attention to the location of the notch on the RAM stick…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q077": [
+      {
+        "doc": "B2-TEXT",
+        "page": 9,
+        "start": 317,
+        "end": 406,
+        "text": "The most common cause of a GPF is two applications trying to use the same block of memory…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q079": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 10,
+        "end": 137,
+        "text": "The ITX form factor comes in three different sizes: Mini (6.7 x 6.7 inches) Nano (4.7 x 4.7 inches) and Pico (3.8 x 2.8 inches).",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q080": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 1059,
+        "end": 1137,
+        "text": "In modern computers the Northbridge function is integrated into the CPU itself.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q081": [
+      {
+        "doc": "B2-TEXT",
+        "page": 12,
+        "start": 1547,
+        "end": 1666,
+        "text": "For example, it is called the Input/Output Controller Hub in Intel systems and the Fusion Controller Hub in AMD systems.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q082": [
+      {
+        "doc": "B2-TEXT",
+        "page": 13,
+        "start": 783,
+        "end": 879,
+        "text": "However, ROM can be updated by a specific operation called flashing the ROM or flashing the BIOS.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q083": [
+      {
+        "doc": "B2-TEXT",
+        "page": 13,
+        "start": 1623,
+        "end": 1844,
+        "text": "In many modern computers the user hardware settings are stored on nonvolatile flash memory and the only purpose of the CMOS battery is to maintain the motherboard clock & calendar settings while the computer is turned off.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q084": [
+      {
+        "doc": "B2-TEXT",
+        "page": 16,
+        "start": 2488,
+        "end": 2614,
+        "text": "A Trusted Platform Module (TPM) is often incorporated into the BIOS to allow special encryption capabilities such as DriveLock.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q085": [
+      {
+        "doc": "B2-TEXT",
+        "page": 17,
+        "start": 1671,
+        "end": 1753,
+        "text": "The data bus is a bi-directional communication route through which data can travel…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q086": [
+      {
+        "doc": "B2-TEXT",
+        "page": 18,
+        "start": 71,
+        "end": 173,
+        "text": "Intel is credited with bringing the first commercially available CPU to market in 1971, the Intel 4004.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q087": [
+      {
+        "doc": "B2-TEXT",
+        "page": 19,
+        "start": 561,
+        "end": 689,
+        "text": "A register must be large enough to hold an instruction - for example, in a 64-bit computer, a register must be 64 bits in length.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q088": [
+      {
+        "doc": "B2-TEXT",
+        "page": 20,
+        "start": 542,
+        "end": 743,
+        "text": "In 2004, Intel began manufacturing CPUs with flat contact points instead of pins. The contact pins are now built into the socket on the motherboard. This configuration is known as Land Grid Array (LGA).",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q090": [
+      {
+        "doc": "B2-TEXT",
+        "page": 21,
+        "start": 1227,
+        "end": 1329,
+        "text": "PATA is the older standard and uses 40 or 80 pin ribbon cables plus hardware jumpers for configuration.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q091": [
+      {
+        "doc": "B2-TEXT",
+        "page": 25,
+        "start": 1186,
+        "end": 1256,
+        "text": "Therefore, a HDD must have at least one partition in order to function.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q092": [
+      {
+        "doc": "B2-TEXT",
+        "page": 26,
+        "start": 82,
+        "end": 130,
+        "text": "Windows must be installed on a primary partition…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q093": [
+      {
+        "doc": "B2-TEXT",
+        "page": 28,
+        "start": 13,
+        "end": 184,
+        "text": "NTFS allows the user to compress files to save disk space. However, the compression/decompression process may impose a performance penalty in the form of slower processing.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q094": [
+      {
+        "doc": "B2-TEXT",
+        "page": 29,
+        "start": 854,
+        "end": 963,
+        "text": "Hybrid drives are storage devices that combine flash memory and platter based hard drives into a single drive.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q095": [
+      {
+        "doc": "B2-TEXT",
+        "page": 31,
+        "start": 2,
+        "end": 176,
+        "text": "A Layer of Clear Polycarbonate Plastic: Unlike the top layer of acrylic, which is usually opaque, the bottom layer is crystal-clear to enable the laser light to pass through.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q096": [
+      {
+        "doc": "B2-TEXT",
+        "page": 32,
+        "start": 634,
+        "end": 727,
+        "text": "A single layer Blu-ray Disc can store 25GB, over 5 times the size of a single layer 4.7GB DVD.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q097": [
+      {
+        "doc": "B2-TEXT",
+        "page": 35,
+        "start": 380,
+        "end": 573,
+        "text": "First, flash memory costs about twice as much (in 2020) per GB than a hard disk drive and second, there are a limited number of read/write operations that can be performed depending on the type…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q099": [
+      {
+        "doc": "B2-TEXT",
+        "page": 37,
+        "start": 1399,
+        "end": 1579,
+        "text": "Ethernet cable connects each network interface card to a central device called a switch. The switch acts like a relay, passing information between computers using the MAC addresses…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q101": [
+      {
+        "doc": "B2-TEXT",
+        "page": 44,
+        "start": 0,
+        "end": 140,
+        "text": "The usual color code for a computer is black wire is ground (0v), the orange wire is +3.3V, the red wire is +5V, and the yellow wire is +12V.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q102": [
+      {
+        "doc": "B2-TEXT",
+        "page": 47,
+        "start": 904,
+        "end": 1092,
+        "text": "High performance computer cases may have a fan mounted in front of the drive bay to keep the hard drives cool. For all this to work properly, all open slots must have their covers in place.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U1-Q104": [
+      {
+        "doc": "B2-TEXT",
+        "page": 51,
+        "start": 520,
+        "end": 554,
+        "text": "…process that can take 13-15 months.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q044": [
+      {
+        "doc": "B2-TEXT",
+        "page": 53,
+        "start": 1623,
+        "end": 1705,
+        "text": "The primary responsibility of the kernel is computer resource management including.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q045": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 836,
+        "end": 1026,
+        "text": "The fundamental purpose of BIOS is to turn the computer over to an operating system as soon as it is capable of booting. To accomplish this, BIOS uses small software programs called firmware.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q046": [
+      {
+        "doc": "B2-TEXT",
+        "page": 54,
+        "start": 2518,
+        "end": 2671,
+        "text": "Windows 10 and Windows 11 (and every version since Windows 2000) are based on the NT (New Technology) kernel and as such, is no longer dependent on MSDOS.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q047": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 84,
+        "end": 225,
+        "text": "Restrictive licensing and legally binding end-user license agreements (EULA) make it illegal to modify, improve, or even view the source code.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2A",
+        "page": 14,
+        "start": 116,
+        "end": 192,
+        "text": "Protected by restrictive & legally-binding EULA (End User License Agreement).",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q048": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 1475,
+        "end": 1620,
+        "text": "UNIX is rarely used on personal computers, but it is still popular for its original purpose as a development environment for computer programmers.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q049": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 2266,
+        "end": 2399,
+        "text": "However, the GUI, window manager, and other desktop tools that give MacOS its distinctive look & feel are closed source & proprietary.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q050": [
+      {
+        "doc": "B2-TEXT",
+        "page": 55,
+        "start": 2507,
+        "end": 2559,
+        "text": "Strictly speaking, Linux is only a kernel, not an OS.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q051": [
+      {
+        "doc": "B2-TEXT",
+        "page": 56,
+        "start": 1455,
+        "end": 1547,
+        "text": "In 2018, Chrome OS gained the ability to run Linux applications without the need for Crouton.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q052": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 166,
+        "end": 223,
+        "text": "…business model sometimes referred to as a “walled garden”.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q053": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 2127,
+        "end": 2267,
+        "text": "…unofficial third-party app stores to an Android device or even user-directed individual applications; a process referred to as “sideloading”.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q054": [
+      {
+        "doc": "B2-TEXT",
+        "page": 58,
+        "start": 2409,
+        "end": 2501,
+        "text": "Due to their small size mobile phones are more frequently lost or stolen than larger devices.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q056": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 1453,
+        "end": 1596,
+        "text": "However, Microsoft Edge browser still features an MSIE compatibility mode for legacy applications and web pages which require Internet Explorer.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q057": [
+      {
+        "doc": "B2-TEXT",
+        "page": 61,
+        "start": 2116,
+        "end": 2243,
+        "text": "Since the Chromium browser is free and open-source at least 20 different web browsers are based on it, including Microsoft Edge.",
+        "cleaned": true
+      },
+      {
+        "doc": "B2-L2C",
+        "page": 12,
+        "start": 176,
+        "end": 220,
+        "text": "Chromium browser and is free and open-source.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q058": [
+      {
+        "doc": "B2-TEXT",
+        "page": 62,
+        "start": 1209,
+        "end": 1372,
+        "text": "Continuous Diagnostics and Mitigation: enables government organizations to identify cybersecurity risks and prioritize these risks based on their potential impact.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q059": [
+      {
+        "doc": "B2-TEXT",
+        "page": 62,
+        "start": 285,
+        "end": 381,
+        "text": "The basic Acrobat Reader is freeware; it supports viewing, printing, and annotating of PDF files.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U2-Q060": [
+      {
+        "doc": "B2-TEXT",
+        "page": 60,
+        "start": 1104,
+        "end": 1180,
+        "text": "Microsoft Outlook personal manager, calendar, address book, and email client.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q017": [
+      {
+        "doc": "B2-TEXT",
+        "page": 63,
+        "start": 881,
+        "end": 1016,
+        "text": "FDCC applied only to Windows XP and Vista and was replaced by the United States Government Configuration Baseline (USGCB) for Windows 7.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q018": [
+      {
+        "doc": "B2-TEXT",
+        "page": 63,
+        "start": 1508,
+        "end": 1572,
+        "text": "The SDC is a necessary compromise between security and usability.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q019": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 640,
+        "end": 767,
+        "text": "Likewise, if a client falls too far behind on security updates it may be denied access to the network until it can be re-imaged.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q021": [
+      {
+        "doc": "B2-TEXT",
+        "page": 64,
+        "start": 2652,
+        "end": 2704,
+        "text": "The Child account setting is just a Standard account…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q022": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 378,
+        "end": 564,
+        "text": "A Kiosk is a special account that requires no logon credentials. The kiosk user doesn't need to sign on and can only use one application, such as a web browser, a game, or a sign-in page.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q023": [
+      {
+        "doc": "B2-TEXT",
+        "page": 65,
+        "start": 1184,
+        "end": 1316,
+        "text": "OneDrive: This is the Microsoft cloud storage service. With a Microsoft account, you get 5GB of free space and more by paying a fee.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q025": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 1175,
+        "end": 1427,
+        "text": "Antivirus programs are not perfect and may not detect every infection. For this reason, an antivirus program is not a stand-alone defense for a client device but is part of a multilayered strategy which includes access control and one or more firewalls.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U3-Q026": [
+      {
+        "doc": "B2-TEXT",
+        "page": 66,
+        "start": 1430,
+        "end": 1861,
+        "text": "Windows 10 includes a free, built-in antivirus program called Microsoft Defender which offers automatic, real-time protection as well as manual scanning capability to protect against a wide range of malware. Microsoft Defender integrates with Microsoft Internet Explorer and Microsoft Edge web browsers to scan files as they are being downloaded. Integration with the Google Chrome browser is also available via a browser extension.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U4-Q014": [
+      {
+        "doc": "B2-TEXT",
+        "page": 68,
+        "start": 980,
+        "end": 1071,
+        "text": "…when you purchase software, you are purchasing a license to use it, not the actual software.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U4-Q015": [
+      {
+        "doc": "B2-TEXT",
+        "page": 70,
+        "start": 0,
+        "end": 82,
+        "text": "Prevents software piracy primarily through careful management of software licenses.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U4-Q018": [
+      {
+        "doc": "B2-TEXT",
+        "page": 71,
+        "start": 1877,
+        "end": 2100,
+        "text": "Do not put Federal Government communications systems to uses that would reflect adversely on the DoD. For example, posting or circulating inappropriate material such as:\nPornography o chain letters o unofficial advertising…",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U4-Q019": [
+      {
+        "doc": "B2-TEXT",
+        "page": 72,
+        "start": 326,
+        "end": 515,
+        "text": "For example, for each use of the internet over Federal Government systems, the name and computer address of the DoD employee user is recorded by the Government and by the locations searched.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U5-Q007": [
+      {
+        "doc": "B2-TEXT",
+        "page": 73,
+        "start": 1064,
+        "end": 1361,
+        "text": "In this scenario the administrator installs Windows on a single PC using DVD or USB media. This is the most time- and labor-intensive deployment method. Since it must be accomplished on-premises for each individual PC, clean install is impractical if the network contains more than a few computers.",
+        "cleaned": true
+      }
+    ],
+    "B2-X-U5-Q008": [
+      {
+        "doc": "B2-TEXT",
+        "page": 74,
+        "start": 818,
+        "end": 974,
+        "text": "Additionally, Windows and all the licensed software applications installed on the cloned disk or disks will require software licenses for each additional PC.",
+        "cleaned": true
+      }
+    ]
+  }
+}
