@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { onRequest } from '../functions/_middleware.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEXT_EXTS = new Set(['.json', '.mjs', '.js', '.css', '.html', '.yml', '.yaml', '.md', '.txt']);
@@ -210,4 +211,61 @@ test('9. README.md opens with the Purpose line and links to HANDOVER.md', () => 
     'README.md must open with the exact Purpose line',
   );
   assert.ok(readme.includes('HANDOVER.md'), 'README.md must link to HANDOVER.md');
+});
+
+test('10. functions/_middleware.js blocks non-dist source paths with 404 and passes served app paths through', async () => {
+  const blockedPaths = [
+    '/HANDOVER.md',
+    '/handover.md',
+    '/README.md',
+    '/content',
+    '/content/glossary.json',
+    '/config',
+    '/config/site.json',
+    '/scripts/build.mjs',
+    '/styles/00-head.css',
+    '/tests/sw.test.mjs',
+    '/package.json',
+    '/.assetsignore',
+    '/.agents/notes.txt',
+    '/.github/workflows/build.yml',
+    '/functions/_middleware.js',
+  ];
+
+  for (const p of blockedPaths) {
+    let nextCalled = false;
+    const res = await onRequest({
+      request: new Request(`https://icf-companion.pages.dev${p}`),
+      next: async () => {
+        nextCalled = true;
+        return new Response('OK', { status: 200 });
+      },
+    });
+    assert.equal(res.status, 404, `Expected 404 for blocked path ${p}, got ${res.status}`);
+    assert.equal(nextCalled, false, `Expected context.next() NOT to be called for blocked path ${p}`);
+  }
+
+  const allowedPaths = [
+    '/',
+    '/index.html',
+    '/styles.css',
+    '/questions.json',
+    '/questions-B1.json',
+    '/glossary.json',
+    '/sw.js',
+  ];
+
+  for (const p of allowedPaths) {
+    let nextCalled = false;
+    const sentinel = new Response(`served:${p}`, { status: 200 });
+    const res = await onRequest({
+      request: new Request(`https://icf-companion.pages.dev${p}`),
+      next: async () => {
+        nextCalled = true;
+        return sentinel;
+      },
+    });
+    assert.equal(nextCalled, true, `Expected context.next() to be called for served path ${p}`);
+    assert.equal(res, sentinel, `Expected response passthrough for served path ${p}`);
+  }
 });
