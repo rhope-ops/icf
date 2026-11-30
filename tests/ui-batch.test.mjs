@@ -100,7 +100,7 @@ test('marked review has no Latest session results button', () => {
   assert.doesNotMatch(html, /last-results|Latest session results/);
 });
 
-test('Tyler decision 9a (2026-11-11): saved ids of the three restored Block 5 card terms keep their cards', async () => {
+test('Administrator decision 9a (2026-11-11): saved ids of the three restored Block 5 card terms keep their cards', async () => {
   const {restoreBookmarks, entryForCard} = await import('../glossary.mjs');
   const g = restoreGlossary(JSON.parse(readFileSync(new URL('glossary.json', dist), 'utf8')));
   const served = loadBank().questions;

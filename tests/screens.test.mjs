@@ -80,7 +80,7 @@ test('pool chips: a short selection shows its own count in gold; larger sizes ar
  assert.doesNotMatch(screens.poolSeg('pool-size',30,80),/pool-note|disabled/);
 });
 
-test('no unit selected: the note sits at the right of the pool chips, not under the units (Tyler, 2026-11-08)',()=>{
+test('no unit selected: the note sits at the right of the pool chips, not under the units (Administrator, 2026-11-08)',()=>{
  assert.match(screens.poolSeg('pool-size',30,0,screens.NO_UNITS),/<\/div><p class="pool-note">You must select at least 1 unit\.<\/p><\/div>$/);
  assert.doesNotMatch(screens.poolSeg('pool-size',30,0),/pool-note/);
  assert.doesNotMatch(screens.poolSeg('pool-size',30,80,screens.NO_UNITS),/pool-note/);
@@ -260,7 +260,7 @@ test('2.1.8: wide-screen Next centres the sheet and its navigation row under the
 
 // 2.1.24 (the owner, 2026-11-10, option C): the Blocks screen has one "For Review" box with two labelled groups.
 // 2.1.28 (the owner, 2026-11-10): the box shows the open block only; no open block leaves it with its title and one line.
-test('Blocks: For Review box holds Marked questions and Past results; Previous Attempts reads History (Tyler, 2026-11-10)',()=>{
+test('Blocks: For Review box holds Marked questions and Past results; Previous Attempts reads History (Administrator, 2026-11-10)',()=>{
  const bank=loadBank();
  const q=bank.questions.find(x=>!x.studyMode);
  const stats={questions:{[q.id]:{asked:1}}};
