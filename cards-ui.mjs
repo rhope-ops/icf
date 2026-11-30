@@ -138,14 +138,26 @@ export function renderFlashCards() {
   const move = event => { shared.flashMessage='';shared.flashPreview = moveCards(shared.flashPreview,event); if(event==='flip')shared.flashPreview.cards[shared.flashPreview.index].seenBack=true; render(); if(['next','previous'].includes(event)){resetNavigationView();centreSheet('#flash-card','.question-actions');} };
   $('#flash-exit').onclick = () => navigate(shared.flashSetId ? 'saved-card-sets' : 'cards-setup');
   if (shared.flipIn) { shared.flipIn = false; $('#flash-card').classList?.add('flip-in'); }
+  if (shared.flipReveal) { shared.flipReveal = false; $('.flash-study')?.classList?.add('is-flipping'); }
   bindSave(card);
   if ($('#flag-card')) $('#flag-card').onclick = () => flagCard(source, screens.cardFlagContext(card));
   $('#flash-card').onclick = () => {
     const el = $('#flash-card'), still = typeof window.matchMedia !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still || !el.classList?.contains) { move('flip'); $('#flash-card').focus({preventScroll:true}); return; }
     if (el.classList.contains('flip-out')) return;
+    const firstFlip = !card.seenBack;
     el.classList.add('flip-out');
-    setTimeout(() => { shared.flipIn = true; move('flip'); const card = $('#flash-card'); card?.focus({preventScroll:true}); requestAnimationFrame(() => requestAnimationFrame(() => card?.classList.remove('flip-in'))); }, 180);
+    setTimeout(() => {
+      shared.flipIn = true;
+      if (firstFlip) shared.flipReveal = true;
+      move('flip');
+      const nextCard = $('#flash-card');
+      nextCard?.focus({preventScroll:true});
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        nextCard?.classList.remove('flip-in');
+        if (firstFlip) setTimeout(() => $('.flash-study')?.classList?.remove('is-flipping'), 180);
+      }));
+    }, 180);
   };
   $('#flash-hint').onclick = () => { move('hint'); $('#flash-card').focus({preventScroll:true}); };
   $('#flash-previous').onclick = () => { move('previous'); $('#flash-card').focus({preventScroll:true}); };

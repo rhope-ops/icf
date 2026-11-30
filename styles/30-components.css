@@ -89,7 +89,7 @@ select{-webkit-appearance:none;appearance:none;width:100%;min-height:44px;font:6
     & em{display:block;flex-basis:100%;color:var(--muted);font-size:var(--t2);font-style:normal}}}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:10px;& .card{justify-items:center;text-align:center}}
 .modes{display:grid;gap:10px}
-.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:6px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:6px;& .card.row>span .unit-number{flex-basis:100%;margin-right:0;line-height:1.2}}
 .all-row{margin-bottom:6px}
 .unit-number{font-size:var(--t2);font-weight:500;color:var(--muted);margin-right:8px;letter-spacing:.03em}
 .is-dimmed :is(.units,.all-row){opacity:.55}

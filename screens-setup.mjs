@@ -58,7 +58,7 @@ export const REPLACING_NOTE = '<p class="muted replacing-note">Starting replaces
 // Questions setup: help level, units, question pool (Random / Smart and size), Dynamic Flash Cards.
 // counts: {all: 'label', units: {unitId: n}}; pool: {kind, size, n, empty}.
 export function questionsSetupHtml({block, mode, units, counts, pool, dynamic, replacing = false}) {
-  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · Quiz</p><h1>Quiz</h1></div>
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Quiz</h1></div>
     <fieldset class="modes mode-options"><legend class="sr-only">Help level</legend>${modeCards('mode',mode)}</fieldset>
     <section class="panel unit-panel"><div class="step-head"><span class="num">${LABEL.Group} ${block.id}</span><h2>${escape(block.title)}</h2></div><fieldset><legend class="sr-only">${LABEL.Sections}</legend>${unitChoices(block,units,'unit',counts)}</fieldset></section>
     <section class="panel pool-panel" aria-labelledby="pool-title"><div class="step-head"><span class="num">Pool</span><h2 id="pool-title">Questions</h2></div>${poolKindControl({kind:pool.kind})}<fieldset id="pool-size" class="pool-size"><legend class="sr-only">Number of questions</legend>${poolSeg('pool-size',pool.size,pool.n,pool.empty||'')}</fieldset></section>
@@ -69,7 +69,7 @@ export function questionsSetupHtml({block, mode, units, counts, pool, dynamic, r
 // Flash card setup: saved sets (for this block) and units; with no saved card in this block the sets panel is one line.
 export function cardsSetupHtml({block, library, pickSetId, catalog, units, counts}) {
   const setRows = library.sets.map(set => { const n = cardsInSet(set,catalog,block.id).length; return `<label class="card row"><input type="radio" name="card-set" value="${escape(set.id)}" ${set.id===pickSetId?'checked':''} ${n?'':'disabled'}><span><strong>${escape(set.name)}</strong>${set.id===MISSED_ID?' <span class="tag">Auto</span>':''}</span><span class="set-pick-count mono">${plural(n,'card')}</span></label>`; }).join('');
-  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · Flash cards</p><h1>Flash cards</h1></div>
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Flash cards</h1></div>
       ${library.sets.every(set => !cardsInSet(set, catalog, block.id).length) ? `<section class="panel card-set-pick card-set-none"><p class="muted">No saved cards yet. Missed questions and cards you SAVE show up here.</p><button class="small" id="manage-sets">Manage sets</button></section>` : `<section class="panel card-set-pick"><div class="step-head"><span class="num">Saved</span><h2>Card sets</h2><button class="small" id="manage-sets">Manage sets</button></div><div class="setlist" role="radiogroup" aria-label="Saved card sets">${setRows}</div></section>`}
       <section class="panel unit-panel${pickSetId?' is-dimmed':''}"><div class="step-head"><span class="num">${LABEL.Group} ${block.id}</span><h2>${escape(block.title)}</h2></div><fieldset><legend class="sr-only">${LABEL.Sections}</legend>${unitChoices(block,pickSetId?[]:units,'unit',counts)}</fieldset><p id="eligible-count" class="status count" role="status"></p></section>
       <div class="navrow actions"><button id="back">${backLabel('Mode')}</button><button class="primary" id="units-next">${nextLabel('Study')}</button></div>`;

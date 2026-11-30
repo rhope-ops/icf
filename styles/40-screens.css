@@ -71,7 +71,7 @@ html[data-pin-question="true"]:not([data-exam="live"]) .q-sheet > .question-focu
 .correction-note{font-size:var(--t2);color:var(--muted)}
 section.source-excerpt{color:var(--muted);font-size:var(--t3);border:1px solid var(--rule);border-radius:var(--r2);padding:12px 14px}
 /* Flash cards */
-.flash-study{display:grid;gap:16px}
+.flash-study{display:grid;gap:16px;& :is(.card-back,#card-open-gloss,#card-open-scholar){transition:opacity .18s ease-out}&.is-flipping :is(.card-back,#card-open-gloss,#card-open-scholar){opacity:0;pointer-events:none}}
 .flash-card{position:relative;width:100%;min-height:15rem;display:grid;grid-template-rows:auto 1fr auto;align-content:stretch;justify-content:stretch;gap:12px;text-align:left;padding:24px;border:2px solid var(--control);border-radius:var(--r3);background:var(--sheet);font:inherit;letter-spacing:0;text-transform:none;white-space:normal;color:var(--ink);transform:perspective(1200px) rotateY(0);transition:transform .18s ease-out;
   &.flip-out{transform:perspective(1200px) rotateY(90deg);transition-timing-function:ease-in}&.flip-in{transform:perspective(1200px) rotateY(-90deg);transition:none}
   &[data-side="definition"] .flash-content{font-weight:500;font-size:var(--t5);line-height:1.4;text-transform:none}}
@@ -90,9 +90,8 @@ section.source-excerpt{color:var(--muted);font-size:var(--t3);border:1px solid v
 .flash-cue{&:empty{display:none}&:not(:empty){padding:12px 14px;border-radius:var(--r2);background:var(--paper);border-left:4px solid var(--ink)}& p{margin:2px 0 0}}
 .flash-message:empty{display:none}
 .card-back{display:grid;gap:10px}
-/* Card sets head: Manage sets spans the label and title rows (a 44 px button in the title row pushed the label
-   11 px away); other step-heads keep their layout. */
-.card-set-pick .step-head>button{grid-row:1/span 2;align-self:center}
+/* Card sets head: Saved + Card sets stay in col 1 while Manage sets spans rows 1-2 in col 2 (no blank top row). */
+.card-set-pick{& .step-head{& .num{grid-column:1}& >button{grid-row:1/span 2;align-self:center}}& .card.row .tag{translate:none}}
 /* Saved sets by block: the block filter and one heading per block in a set's card list. */
 .sets-block{margin-bottom:12px}.sets-filter .sets-block{margin:0}
 .set-block{margin:12px 0 4px}
@@ -113,6 +112,7 @@ section.source-excerpt{color:var(--muted);font-size:var(--t3);border:1px solid v
 .gloss-letter{& h2{font-size:var(--t5);color:var(--muted);margin-bottom:6px;scroll-margin-top:calc(var(--header-cover) + 12px)}& ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}& .card{padding:10px 14px;& >strong{font-size:var(--t4);text-transform:none;letter-spacing:0}& >span{font-size:var(--t2)}}}
 .gloss-unit h2{display:flex;align-items:center;gap:8px;color:var(--ink)}
 .gloss-short{font-size:var(--t4)}
+.gloss-scholar{justify-content:flex-end}
 /* Exam: setup, live screen, submit check, results. Violet is the exam's tone; blue stays "your answer". */
 .exam-form{display:grid;gap:8px}
 .form-status{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;& li{display:flex;align-items:center;gap:8px;font-size:var(--t3)}}

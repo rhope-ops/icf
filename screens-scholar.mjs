@@ -36,7 +36,7 @@ export function scholarListHtml({block, units, unit, items, done = {}, todo = nu
     <p class="muted scholar-unit-complete">${LABEL.Section} ${unit} done.</p>${nextUnit ? `<div class="actions scholar-todo"><button type="button" id="scholar-next-unit" class="primary" data-tone="scholar" data-unit="${nextUnit}">${nextLabel(`Next ${LABEL.section}: ${LABEL.Section} ${nextUnit}`)}</button></div>` : ''}` : ''}${todo ? `
     <div class="actions scholar-todo"><button type="button" id="scholar-todo" class="primary" data-tone="scholar" data-scholar-next="${escape(todo.id)}">${nextLabel(`Study next: ${todo.term}`)}</button></div>` : ''}${review ? `
     <div class="actions scholar-review-start"><button type="button" id="scholar-review" data-tone="scholar">Review this ${LABEL.section}</button></div>` : ''}`;
-  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · Scholar</p><h1>Scholar</h1></div>
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Scholar</h1></div>
     <section class="panel scholar-units" data-tone="scholar"><fieldset><legend class="label">${LABEL.Section}</legend><div class="seg scholar-unit-seg">${seg}</div></fieldset>
       <div class="step-head"><span class="num">${LABEL.Section} ${unit}</span><h2>${title}</h2></div></section>
     <div class="panel gloss-tools scholar-find"><label class="field" for="scholar-search">Find a term<input id="scholar-search" type="search" value="${escape(query)}" placeholder="Term or words, all ${LABEL.sections}" autocomplete="off"></label></div>
