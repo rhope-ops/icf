@@ -60,7 +60,13 @@ export function renderGroups() {
   cards.forEach(card => card.addEventListener('toggle', () => {
     if (card.open) cards.forEach(other => { if (other !== card && other.open) other.open = false; });
     const openCard = cards.find(c => c.open), id = openCard ? Number(openCard.querySelector('[data-block]').dataset.block) : null;
-    if (id && !blockQuestionsLoaded(id)) loadBlockQuestions(id).then(ok => { if (ok && shared.step === 'blocks') renderGroups(); });
+    if (id && !blockQuestionsLoaded(id)) loadBlockQuestions(id).then(ok => {
+      if (!ok || shared.step !== 'blocks') return;
+      const stillOpen = [...main.querySelectorAll('details.block-card')].find(c => c.open);
+      const keep = stillOpen ? Number(stillOpen.querySelector('[data-block]')?.dataset.block) : id;
+      renderGroups();
+      if (keep) main.querySelectorAll('details.block-card').forEach(c => { c.open = Number(c.querySelector('[data-block]')?.dataset.block) === keep; });
+    });
     const box = main.querySelector('.for-review');
     if (!box || (box.dataset.reviewFor ?? '') === String(id ?? '')) return;
     box.outerHTML = screens.forReviewHtml({bank:shared.bank, block:id, understanding:shared.understanding, stats:shared.stats, examBlock:shared.exam?.submitted ? shared.exam.block : null});
