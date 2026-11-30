@@ -49,10 +49,11 @@ export const setsBlockHtml = (blocks, block, id = 'sets-block') => `<label class
 // Read the value of the block filter: ALL_BLOCKS stays as it is, anything else becomes a number.
 export const setsBlockValue = value => value === ALL_BLOCKS ? ALL_BLOCKS : Number(value);
 
-// The two sets: study either one, or remove cards from it. No create, rename or delete. blocks/block: the block filter.
-export function savedSetsHtml(library, catalog, { blocks = [], block = ALL_BLOCKS } = {}) {
+// The two sets: study either one, or remove cards from it. No create, rename or delete. block: the current block.
+export function savedSetsHtml(library, catalog, { block = ALL_BLOCKS } = {}) {
   const scope = block === ALL_BLOCKS ? `all ${LABEL.groups}` : `${LABEL.Group} ${block}`;
-  return `<div class="page-head"><p class="label">Flash cards</p><h1>Saved card sets</h1></div><div class="panel sets-filter">${setsBlockHtml(blocks, block)}</div>${library.sets.map(set => {
+  const label = block === ALL_BLOCKS ? 'Flash cards' : `${LABEL.Group} ${block} · Flash cards`;
+  return `<div class="page-head"><p class="label">${label}</p><h1>Saved card sets</h1></div>${library.sets.map(set => {
     const count = cardsInSet(set,catalog,block).length, unavailable = setEntries(set,catalog,block).filter(e => !e.term).length, auto = set.id === MISSED_ID;
     return `<section class="panel set-panel"><h2>${escape(set.name)}${auto ? ' <span class="tag">Auto</span>' : ''}</h2><p class="muted">${plural(count, 'card')} in ${scope}${unavailable ? ` · ${unavailable} unavailable` : ''}${auto ? ' · fills from missed questions' : ''}</p>
       <div class="actions"><button class="primary" data-open-set="${escape(set.id)}" ${count ? '' : 'disabled'}>Study set</button></div>${setCardsHtml(set, catalog, block)}</section>`;
