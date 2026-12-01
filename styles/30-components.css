@@ -30,8 +30,8 @@ html:has(header.nav-only){--header-cover:calc(var(--header-height) - var(--top-r
 .mark-eps{fill:var(--mark-letter);stroke:var(--mark-letter);stroke-width:18.8;stroke-linejoin:round}
 .screens{display:flex;align-items:center;gap:2px;
   @media (max-width:640px){order:9;flex:1 0 100%;margin-top:6px;border-top:1px solid var(--rule);html[data-exam="live"] &{display:none}}
-  & button{flex:none;min-height:44px;padding:0 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:var(--t3);
-    @media (max-width:640px){flex:1 1 0;min-width:0;padding:0 4px;font-size:var(--t2)}
+  & button{flex:none;min-height:44px;padding:3px 10px 0;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:var(--t3);
+    @media (max-width:640px){flex:1 1 0;min-width:0;padding:3px 4px 0;font-size:var(--t2)}
     &:hover:not([aria-disabled="true"]){color:var(--ink);border-bottom-color:var(--control)}}}
 [data-screen-link]{&[aria-current="page"]{color:var(--blue);border-color:var(--blue)}&[aria-disabled="true"]{opacity:.4}html[data-exam="live"] &{display:none}}
 .track-sw{position:relative;display:block;width:42px;height:22px;flex:0 0 42px;border-radius:var(--rp);border:2px solid var(--muted);background:var(--paper);transition:background .2s,border-color .2s}
