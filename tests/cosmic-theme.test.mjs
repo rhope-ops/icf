@@ -68,12 +68,12 @@ test('header mark: the ICF/SEC app logo tile (letter-only Epsilon on a rounded s
 });
 
 // PARTS: each part's paint rule of styles.css, exactly (the two header-mark tests below).
-const PARTS=['.mark-tile{fill:var(--mark-tile)}',
+const PARTS=['.mark-tile{fill:var(--mark-tile);stroke:var(--mark-edge);stroke-width:12}',
  '.mark-eps{fill:var(--mark-letter);stroke:var(--mark-letter);stroke-width:18.8;stroke-linejoin:round}'];
 // The header mark is the ICF/SEC app logo (the Administrator, 2026-11-29, Logo Studies standard v2.13; ICF 2.14.4): the letter-only Epsilon
-// tile of docs/brand/epsilon-app-light.svg (white letter on USAF blue) in the light theme and docs/brand/epsilon-app-dark.svg (cream
-// letter on ink) in the dark theme. The header draws their shapes in the same order, and each theme gives each part its file's colour.
-test('header mark is the app logo tile: USAF blue tile in light, ink tile in dark',()=>{
+// tile of the kit tile epsilon-app-white.svg (blue letter on a white tile with a grey edge) in the light theme and epsilon-app-blue.svg (white
+// letter on a blue tile) in the dark theme (epsilon-app-hc-black.svg in forced colours). The header draws their shapes in the same order, and each theme gives each part its file's colour.
+test('header mark is the app logo tile: white tile in light, blue tile in dark',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const at=html.indexOf('<svg class="mark" id="mark"'),svg=html.slice(at,html.indexOf('</svg>',at)+6);
  const SKIP=/^(fill|stroke|fill-opacity|class|aria-[a-z]+|data-key|role|id)$/i;
@@ -86,8 +86,8 @@ test('header mark is the app logo tile: USAF blue tile in light, ink tile in dar
  assert.ok(shapes(svg,'header mark').length>=2,'header mark contains tile and letter paths');
  const vars=block=>Object.fromEntries([...block.matchAll(/--mark-([a-z-]+):([^;}]+)/g)].map(([,k,v])=>[k,v.trim().toUpperCase()]));
  const light=vars(css.slice(css.indexOf('.mark{'),css.indexOf('}',css.indexOf('.mark{')))),dark=vars(css.slice(css.indexOf(':root[data-theme="dark"] .mark{')).split('}')[0]);
- assert.deepEqual(light,{tile:'#00308F',letter:'#FFFFFF'},'light theme USAF blue tile and white letter');
- assert.deepEqual(dark,{tile:'#15171D',letter:'#F3EEE4'},'dark theme ink tile and cream letter');
+ assert.deepEqual(light,{tile:'#FFFFFF',letter:'#00308F',edge:'#C9D2DD'},'light theme white tile, blue letter, grey edge (epsilon-app-white)');
+ assert.deepEqual(dark,{tile:'#00308F',letter:'#FFFFFF',edge:'NONE'},'dark theme blue tile and white letter (epsilon-app-blue)');
  // Each part's paint, exactly: each .mark-* rule must equal its line here, so a changed width (stroke-width:80 for 8) or
  // an added declaration (a transform) fails. The line groups keep each line's own width on the line (20 and 12): their rule
  // sets the colour only.
@@ -102,10 +102,10 @@ test('header mark is the app logo tile: USAF blue tile in light, ink tile in dar
  assert.equal(noVars(darkRule),':root[data-theme="dark"] .mark{}','dark .mark: colours only');
  const forcedRules=[...forced.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
  assert.equal(forcedRules.map(([all])=>all).join(''),forced,'forced colours: plain rules');
- assert.equal(forced,'.mark-tile{fill:CanvasText}.mark-eps{fill:Canvas;stroke:Canvas}','forced colours: the tile in CanvasText, the letter in Canvas');
+ assert.equal(forced,'.mark-tile{fill:CanvasText;stroke:Canvas;stroke-width:20}.mark-eps{fill:Canvas;stroke:Canvas}','forced colours: the tile in CanvasText, the letter in Canvas');
  for(const [,sel,decls] of forcedRules){
   assert.match(sel,/^\.mark-[a-z-]+(,\.mark-[a-z-]+)*$/,'forced colours: mark parts only');
-  for(const decl of decls.split(';'))assert.match(decl,/^(fill|stroke):(Canvas|CanvasText)$/,'forced colours: '+sel+' '+decl);
+  for(const decl of decls.split(';'))assert.match(decl,/^(fill|stroke):(Canvas|CanvasText)$|^stroke-width:20$/,'forced colours: '+sel+' '+decl);
  }
 });
 // Nothing else may restyle the header mark (fresh review of PR 229, 2026-11-20: CSS that styles the mark without naming it,
@@ -293,7 +293,7 @@ test('nothing else restyles the header mark: only its own CSS rules, no inline s
   if(sel==='.mark'&&!media.length)return box.join(';')==='display:block;width:44px;height:44px;flex:0 0 44px';
   if(sel==='.mark'&&media.join()==='@media (max-width:640px)')return box.join(';')==='width:38px;height:38px;flex-basis:38px';
   if(sel===':root[data-theme="dark"] .mark'&&!media.length)return colours(rule.decls);
-  if(media.join()===forced.join())return rule.sel.every(s=>/^\.mark-[a-z-]+$/.test(s))&&rule.decls.every(d=>/^(fill|stroke):(Canvas|CanvasText)$/.test(d));
+  if(media.join()===forced.join())return rule.sel.every(s=>/^\.mark-[a-z-]+$/.test(s))&&rule.decls.every(d=>/^(fill|stroke):(Canvas|CanvasText)$|^stroke-width:20$/.test(d));
   return rule.decls.every(d=>HARMLESS.includes(d));};
  const reach=cssRules(css).filter(rule=>rule.sel.some(s=>elements.some(e=>canSelect(s,e))));
  assert.ok(reach.length>=PARTS.length+4,'the reader finds the mark rules: '+reach.length);
