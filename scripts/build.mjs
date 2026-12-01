@@ -45,6 +45,13 @@ export const BASE_ALLOWED = new Set([
 // Files never cached in #release-files (network-first entry, service worker, recovery page, host headers).
 const NOT_STORED = new Set(['index.html', 'sw.js', 'refresh.html', '_headers']);
 
+const SECURITY_HEADERS = [
+  ['Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"],
+  ['X-Content-Type-Options', 'nosniff'],
+  ['Referrer-Policy', 'no-referrer'],
+  ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'],
+];
+
 const HEADERS = [
   ['/', 'no-cache, must-revalidate'],
   ['/index.html', 'no-cache, must-revalidate'],
@@ -471,7 +478,8 @@ export function buildAssets(distDir = ROOT, configPath = path.join(ROOT, 'config
   html = html.replace(anchor, tags + anchor);
   writeIfChanged(indexPath, html);
 
-  const headersText = HEADERS.map(([p, v]) => `${p}\n  Cache-Control: ${v}\n`).join('');
+  const securityBlock = `/*\n${SECURITY_HEADERS.map(([k, v]) => `  ${k}: ${v}\n`).join('')}`;
+  const headersText = securityBlock + HEADERS.map(([p, v]) => `${p}\n  Cache-Control: ${v}\n`).join('');
   writeIfChanged(path.join(distDir, '_headers'), headersText);
 
   return {
