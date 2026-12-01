@@ -58,8 +58,10 @@ test('header mark: the ICF/SEC app logo tile (letter-only Epsilon on a rounded s
  const svg=html.slice(html.indexOf('<svg class="mark" id="mark"'),html.indexOf('</svg>',html.indexOf('<svg class="mark" id="mark"'))+6);
  assert.ok(svg.startsWith('<svg class="mark" id="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">'),'same slot; the home link carries the name');
  assert.match(html,/<a href="#" id="home" aria-label="ICF Companion home">/);
- for(const part of ['mark-tile','mark-eps'])assert.ok(svg.includes(`class="${part}"`),part);
- assert.equal((svg.match(/<path\b/g)||[]).length,2,'the tile path and the letter path only: no disc, ring, dots, accent or phrase');
+ for(const part of ['mark-tile','mark-halo','mark-halo-arc','mark-compass','mark-compass-arc','mark-letter-halo','mark-eps'])assert.ok(svg.includes(`class="${part}"`),part);
+ assert.equal((svg.match(/<path\b/g)||[]).length,9,'the element tile of the kit: tile, halo (2), halo arc, compass (2), compass arc, letter halo, letter');
+ assert.equal((svg.match(/<(circle|rect)\b/g)||[]).length,4,'the compass ball and cap, twice (halo and colour)');
+ assert.ok(svg.includes('transform="translate(256 256) scale(1.13) translate(-256 -256)"')&&svg.includes('M 243.67 95.01 L 145.53 303.09')&&svg.includes('M 271.78 126.36 A 36 36 0 0 1 240.22 126.36'),'the geometry of epsilon-app-element-white.svg and epsilon-app-element-blue.svg');
  assert.doesNotMatch(svg,/fill="#|stroke="#|<title>/,'colours come from the stylesheet (forced colours can replace them)');
  assert.doesNotMatch(svg,/<text\b/,'no live text: the epsilon is an outline');
  assert.match(css,/\.mark\{--mark-tile:[^}]*display:block;width:44px;height:44px;flex:0 0 44px;/);
@@ -69,10 +71,12 @@ test('header mark: the ICF/SEC app logo tile (letter-only Epsilon on a rounded s
 
 // PARTS: each part's paint rule of styles.css, exactly (the two header-mark tests below).
 const PARTS=['.mark-tile{fill:var(--mark-tile);stroke:var(--mark-edge);stroke-width:12}',
+ '.mark-halo,.mark-letter-halo{fill:var(--mark-tile);stroke:var(--mark-tile)}','.mark-halo-arc{fill:none;stroke:var(--mark-tile)}',
+ '.mark-compass{fill:var(--mark-compass)}','.mark-compass-arc{fill:none;stroke:var(--mark-compass)}',
  '.mark-eps{fill:var(--mark-letter);stroke:var(--mark-letter);stroke-width:18.8;stroke-linejoin:round}'];
 // The header mark is the ICF/SEC app logo (the Administrator, 2026-11-29, Logo Studies standard v2.13; ICF 2.14.4): the letter-only Epsilon
-// tile of the kit tile epsilon-app-white.svg (blue letter on a white tile with a grey edge) in the light theme and epsilon-app-blue.svg (white
-// letter on a blue tile) in the dark theme (epsilon-app-hc-black.svg in forced colours). The header draws their shapes in the same order, and each theme gives each part its file's colour.
+// element tile epsilon-app-element-white.svg (blue letter and compass on a white tile with a grey edge) in the light theme and
+// epsilon-app-element-blue.svg (white letter, yellow compass, blue tile) in the dark theme (a plain tile in forced colours). The header draws their shapes in the same order, and each theme gives each part its file's colour.
 test('header mark is the app logo tile: white tile in light, blue tile in dark',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const at=html.indexOf('<svg class="mark" id="mark"'),svg=html.slice(at,html.indexOf('</svg>',at)+6);
@@ -86,8 +90,8 @@ test('header mark is the app logo tile: white tile in light, blue tile in dark',
  assert.ok(shapes(svg,'header mark').length>=2,'header mark contains tile and letter paths');
  const vars=block=>Object.fromEntries([...block.matchAll(/--mark-([a-z-]+):([^;}]+)/g)].map(([,k,v])=>[k,v.trim().toUpperCase()]));
  const light=vars(css.slice(css.indexOf('.mark{'),css.indexOf('}',css.indexOf('.mark{')))),dark=vars(css.slice(css.indexOf(':root[data-theme="dark"] .mark{')).split('}')[0]);
- assert.deepEqual(light,{tile:'#FFFFFF',letter:'#00308F',edge:'#C9D2DD'},'light theme white tile, blue letter, grey edge (epsilon-app-white)');
- assert.deepEqual(dark,{tile:'#00308F',letter:'#FFFFFF',edge:'NONE'},'dark theme blue tile and white letter (epsilon-app-blue)');
+ assert.deepEqual(light,{tile:'#FFFFFF',letter:'#00308F',compass:'#00539F',edge:'#C9D2DD'},'light theme: white tile, blue letter and compass, grey edge (epsilon-app-element-white)');
+ assert.deepEqual(dark,{tile:'#00308F',letter:'#FFFFFF',compass:'#FFCD00',edge:'NONE'},'dark theme: blue tile, white letter, yellow compass (epsilon-app-element-blue)');
  // Each part's paint, exactly: each .mark-* rule must equal its line here, so a changed width (stroke-width:80 for 8) or
  // an added declaration (a transform) fails. The line groups keep each line's own width on the line (20 and 12): their rule
  // sets the colour only.
@@ -96,12 +100,13 @@ test('header mark is the app logo tile: white tile in light, blue tile in dark',
  // The other lines that name the mark: the two colour rules (.mark and its dark theme) and the forced-colours line.
  // .mark: only --mark-* colours and its box; dark .mark: only colours; forced colours: only fill and stroke, in system colours.
  const others=marked.filter(line=>!PARTS.includes(line));
- assert.equal(others.length,3,'no other CSS line names the mark: '+others.map(line=>line.slice(0,40)).join(' | '));
- const [own,darkRule,forced]=others,noVars=rule=>rule.replace(/--mark-[a-z-]+:[^;}]+;?/g,'');
+ assert.equal(others.length,4,'no other CSS line names the mark: '+others.map(line=>line.slice(0,40)).join(' | '));
+ const [own,darkRule,forced,hide]=others,noVars=rule=>rule.replace(/--mark-[a-z-]+:[^;}]+;?/g,'');
  assert.equal(noVars(own),'.mark{display:block;width:44px;height:44px;flex:0 0 44px;@media (max-width:640px){width:38px;height:38px;flex-basis:38px}}','.mark box');
  assert.equal(noVars(darkRule),':root[data-theme="dark"] .mark{}','dark .mark: colours only');
  const forcedRules=[...forced.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
  assert.equal(forcedRules.map(([all])=>all).join(''),forced,'forced colours: plain rules');
+ assert.equal(hide,'.mark-halo,.mark-halo-arc,.mark-compass,.mark-compass-arc,.mark-letter-halo{display:none}','forced colours: the halo and compass parts are not drawn (a plain tile)');
  assert.equal(forced,'.mark-tile{fill:Canvas;stroke:CanvasText;stroke-width:20}.mark-eps{fill:CanvasText;stroke:CanvasText}','forced colours: the tile in Canvas, the edge and the letter in CanvasText (epsilon-app-hc-black.svg on a light contrast theme)');
  for(const [,sel,decls] of forcedRules){
   assert.match(sel,/^\.mark-[a-z-]+(,\.mark-[a-z-]+)*$/,'forced colours: mark parts only');
@@ -261,18 +266,18 @@ function markElements(html) {
 test('nothing else restyles the header mark: only its own CSS rules, no inline style, no app code (fresh review of PR 229)',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const elements=markElements(html);
- assert.equal(elements.length,4,'the svg, the tile path, the group and the letter path');
+ assert.equal(elements.length,19,'the svg, the tile path, the group, and the element parts (halo, compass and letter) of the kit tile');
  assert.deepEqual(elements[0].up.map(e=>e.tag),['a','header','body','html'],'the mark sits in the home link of the header');
  assert.doesNotMatch(html,/<style\b|\sstyle\s*=/i,'no inline style block or style attribute in the page');
  // Inside the svg: no paint attribute (the style sheet paints), and each part class once, on its own element.
  const svgText=html.slice(html.indexOf('<svg class="mark" id="mark"'),html.indexOf('</svg>',html.indexOf('<svg class="mark" id="mark"')));
  assert.doesNotMatch(svgText,/\s(fill|stroke|fill-opacity|stroke-opacity|opacity|color|visibility|display|filter|mask|clip-path|marker[\w-]*|paint-order)\s*=/i,'no paint attribute in the mark');
- assert.deepEqual(elements.map(e=>e.attrs.class).filter(Boolean),['mark','mark-tile','mark-eps'],'the part classes, once each, in drawing order');
+ assert.deepEqual(elements.map(e=>e.attrs.class).filter(Boolean),['mark','mark-tile','mark-halo','mark-halo-arc','mark-compass','mark-compass-arc','mark-letter-halo','mark-eps'],'the part classes, once each, in drawing order');
  const links=[...html.matchAll(/<link\b([^>]*)>/gi)].map(([,a])=>attributesOf(a));
  assert.deepEqual(links.filter(l=>/(^|\s)stylesheet(\s|$)/i.test(l.rel||'')).map(l=>l.href.split('?')[0]),['./styles.css'],'one style sheet');
  assert.doesNotMatch(css,/@import\b/i,'no imported style sheet');
  const app=APP;
- assert.doesNotMatch(app,/#mark\b|getElementById\(\s*['"]mark['"]|\bmark-(tile|eps)\b|['"]\.mark\b/,'no app code names the mark');
+ assert.doesNotMatch(app,/#mark\b|getElementById\(\s*['"]mark['"]|\bmark-(tile|halo|halo-arc|compass|compass-arc|letter-halo|eps)\b|['"]\.mark\b/,'no app code names the mark');
  // App selectors on the whole page ($, $$ and document.*, also after a first argument such as the namespace of
  // getElementsByTagNameNS; written out, also in backticks without ${}: a computed
  // selector, one built with + or ${}, or one run on another element is not seen) must not select a part of the mark.
@@ -293,7 +298,7 @@ test('nothing else restyles the header mark: only its own CSS rules, no inline s
   if(sel==='.mark'&&!media.length)return box.join(';')==='display:block;width:44px;height:44px;flex:0 0 44px';
   if(sel==='.mark'&&media.join()==='@media (max-width:640px)')return box.join(';')==='width:38px;height:38px;flex-basis:38px';
   if(sel===':root[data-theme="dark"] .mark'&&!media.length)return colours(rule.decls);
-  if(media.join()===forced.join())return rule.sel.every(s=>/^\.mark-[a-z-]+$/.test(s))&&rule.decls.every(d=>/^(fill|stroke):(Canvas|CanvasText)$|^stroke-width:20$/.test(d));
+  if(media.join()===forced.join())return rule.sel.every(s=>/^\.mark-[a-z-]+$/.test(s))&&rule.decls.every(d=>/^(fill|stroke):(Canvas|CanvasText)$|^stroke-width:20$|^display:none$/.test(d));
   return rule.decls.every(d=>HARMLESS.includes(d));};
  const reach=cssRules(css).filter(rule=>rule.sel.some(s=>elements.some(e=>canSelect(s,e))));
  assert.ok(reach.length>=PARTS.length+4,'the reader finds the mark rules: '+reach.length);

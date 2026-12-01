@@ -17,12 +17,16 @@ html:has(header.nav-only){--header-cover:calc(var(--header-height) - var(--top-r
 #home{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;text-decoration:none;color:inherit;
   & strong{font-weight:700;font-size:var(--t5);letter-spacing:.04em;& span{color:var(--muted);font-weight:500}}
   html[data-exam="live"] &{pointer-events:none}}
-/* Header mark: the ICF/SEC app logo, the letter-only Epsilon tile (kit tiles v3, the Administrator, 2026-11-30 and 2026-12-01):
-   epsilon-app-white (a blue letter on a white tile with a grey edge) in the light theme, epsilon-app-blue (a white letter on a blue tile) in the dark theme;
-   epsilon-app-hc-black in a Windows contrast theme (styles/50-utilities.css). */
-.mark{--mark-tile:#FFFFFF;--mark-letter:#00308F;--mark-edge:#C9D2DD;display:block;width:44px;height:44px;flex:0 0 44px;@media (max-width:640px){width:38px;height:38px;flex-basis:38px}}
-:root[data-theme="dark"] .mark{--mark-tile:#00308F;--mark-letter:#FFFFFF;--mark-edge:none}
+/* Header mark: the ICF/SEC app logo, the Epsilon element tile (kit tiles v3, the Administrator, 2026-12-01): epsilon-app-element-white in the
+   light theme (blue letter and compass on a white tile with a grey edge), epsilon-app-element-blue in the dark theme (white letter, yellow
+   compass, blue tile). The halo parts are in the tile colour. A Windows contrast theme draws a plain tile (styles/50-utilities.css). */
+.mark{--mark-tile:#FFFFFF;--mark-letter:#00308F;--mark-compass:#00539F;--mark-edge:#C9D2DD;display:block;width:44px;height:44px;flex:0 0 44px;@media (max-width:640px){width:38px;height:38px;flex-basis:38px}}
+:root[data-theme="dark"] .mark{--mark-tile:#00308F;--mark-letter:#FFFFFF;--mark-compass:#FFCD00;--mark-edge:none}
 .mark-tile{fill:var(--mark-tile);stroke:var(--mark-edge);stroke-width:12}
+.mark-halo,.mark-letter-halo{fill:var(--mark-tile);stroke:var(--mark-tile)}
+.mark-halo-arc{fill:none;stroke:var(--mark-tile)}
+.mark-compass{fill:var(--mark-compass)}
+.mark-compass-arc{fill:none;stroke:var(--mark-compass)}
 .mark-eps{fill:var(--mark-letter);stroke:var(--mark-letter);stroke-width:18.8;stroke-linejoin:round}
 .screens{display:flex;align-items:center;gap:2px;
   @media (max-width:640px){order:9;flex:1 0 100%;margin-top:6px;border-top:1px solid var(--rule);html[data-exam="live"] &{display:none}}

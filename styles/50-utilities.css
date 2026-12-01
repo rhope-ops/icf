@@ -19,6 +19,7 @@
    GrayText = not yet, queued for retry, or a track outline; Mark = warning; a corner notch = flagged. */
 @media (forced-colors:active){
 .mark-tile{fill:Canvas;stroke:CanvasText;stroke-width:20}.mark-eps{fill:CanvasText;stroke:CanvasText}
+.mark-halo,.mark-halo-arc,.mark-compass,.mark-compass-arc,.mark-letter-halo{display:none}
 .comm-badge{background:CanvasText}
 /* Text on a system-color fill: no backplate (the OS paints Canvas behind text otherwise). */
 :is(.seg label:has(input:checked),.item.picked .letter,.exam-cell.answered,.exam-clock.low){forced-color-adjust:none}
