@@ -37,9 +37,8 @@ ICF Companion is a study game for new USAF IT personnel. It runs in the browser 
 
 ### 🔺 Limitations
 
-- The repository requires Node 20 or Node 22.
 - Build and test use no third-party npm packages and no Python scripts.
-- Only the Administrator changes content, `config/site.json`, and releases. The procedures are in `HANDOVER.md`.
+- The procedures for content, `config/site.json` and releases are in `HANDOVER.md`.
 
 ---
 

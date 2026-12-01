@@ -383,7 +383,7 @@ section.source-excerpt{color:var(--muted);font-size:var(--t3);border:1px solid v
   @media (prefers-reduced-motion:reduce){animation:none;background-size:100% 100%}}
 @keyframes prism{to{background-position:300% 0}}
 @media (forced-colors:active){
-.mark-tile{fill:CanvasText;stroke:Canvas;stroke-width:20}.mark-eps{fill:Canvas;stroke:Canvas}
+.mark-tile{fill:Canvas;stroke:CanvasText;stroke-width:20}.mark-eps{fill:CanvasText;stroke:CanvasText}
 .comm-badge{background:CanvasText}
 :is(.seg label:has(input:checked),.item.picked .letter,.exam-cell.answered,.exam-clock.low){forced-color-adjust:none}
 [data-screen-link]{border-color:Canvas;&[aria-current="page"]{color:Highlight;border-color:Highlight}}

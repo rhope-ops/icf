@@ -18,7 +18,7 @@
    CanvasText solid = done, correct, passed or elapsed; thick CanvasText outline, hollow = missed or failed;
    GrayText = not yet, queued for retry, or a track outline; Mark = warning; a corner notch = flagged. */
 @media (forced-colors:active){
-.mark-tile{fill:CanvasText;stroke:Canvas;stroke-width:20}.mark-eps{fill:Canvas;stroke:Canvas}
+.mark-tile{fill:Canvas;stroke:CanvasText;stroke-width:20}.mark-eps{fill:CanvasText;stroke:CanvasText}
 .comm-badge{background:CanvasText}
 /* Text on a system-color fill: no backplate (the OS paints Canvas behind text otherwise). */
 :is(.seg label:has(input:checked),.item.picked .letter,.exam-cell.answered,.exam-clock.low){forced-color-adjust:none}

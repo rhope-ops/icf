@@ -102,7 +102,7 @@ test('header mark is the app logo tile: white tile in light, blue tile in dark',
  assert.equal(noVars(darkRule),':root[data-theme="dark"] .mark{}','dark .mark: colours only');
  const forcedRules=[...forced.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
  assert.equal(forcedRules.map(([all])=>all).join(''),forced,'forced colours: plain rules');
- assert.equal(forced,'.mark-tile{fill:CanvasText;stroke:Canvas;stroke-width:20}.mark-eps{fill:Canvas;stroke:Canvas}','forced colours: the tile in CanvasText, the letter in Canvas');
+ assert.equal(forced,'.mark-tile{fill:Canvas;stroke:CanvasText;stroke-width:20}.mark-eps{fill:CanvasText;stroke:CanvasText}','forced colours: the tile in Canvas, the edge and the letter in CanvasText (epsilon-app-hc-black.svg on a light contrast theme)');
  for(const [,sel,decls] of forcedRules){
   assert.match(sel,/^\.mark-[a-z-]+(,\.mark-[a-z-]+)*$/,'forced colours: mark parts only');
   for(const decl of decls.split(';'))assert.match(decl,/^(fill|stroke):(Canvas|CanvasText)$|^stroke-width:20$/,'forced colours: '+sel+' '+decl);
