@@ -3,6 +3,7 @@
 .github/
 config/
 content/
+docs/
 scripts/
 styles/
 tests/

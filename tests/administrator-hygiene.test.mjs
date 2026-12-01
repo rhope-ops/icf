@@ -207,8 +207,10 @@ test('9. README.md opens with the Purpose line and links to HANDOVER.md', () => 
   const purpose = 'Source of the ICF Companion, a browser-local study game for new USAF IT personnel, published to the public Site rhope-ops/icf.';
   const nonEmptyLines = readme.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   assert.ok(
-    nonEmptyLines[0] === purpose || nonEmptyLines[1] === purpose,
-    'README.md must open with the exact Purpose line',
+    nonEmptyLines[0] === purpose || nonEmptyLines[1] === purpose
+      // The Ion layout (the Administrator, 2026-12-01): the card image, then the title, then the Purpose line.
+      || (nonEmptyLines[0].startsWith('![') && nonEmptyLines[1].startsWith('# ') && nonEmptyLines[2] === purpose),
+    'README.md must open with the exact Purpose line (after the card and the title in the Ion layout)',
   );
   assert.ok(readme.includes('HANDOVER.md'), 'README.md must link to HANDOVER.md');
 });
