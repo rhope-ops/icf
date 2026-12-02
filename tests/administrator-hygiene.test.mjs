@@ -222,6 +222,8 @@ test('10. functions/_middleware.js blocks non-dist source paths with 404 and pas
     '/README.md',
     '/content',
     '/content/glossary.json',
+    '/docs',
+    '/docs/assets/icf-social-preview.png',
     '/config',
     '/config/site.json',
     '/scripts/build.mjs',

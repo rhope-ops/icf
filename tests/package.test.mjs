@@ -73,13 +73,29 @@ test('entry modules load through the import map, never by a module src URL',asyn
  assert.ok(html.indexOf('type="importmap"')<html.indexOf("import './app.mjs'"),'import map precedes the entry import');
 });
 
-// Delivery headers: Cache-Control only, one rule per path. A year-long immutable cache is safe only for files that
-// are always requested with their content hash: every .mjs, .css and .json file must be tagged in the page (script and
-// link tags, the import map) or in the release list that data-load.fetchJson reads.
-test('_headers sets Cache-Control only, and every immutable file is always requested with its hash',async()=>{
- const rules=(await readFile(new URL('_headers',root),'utf8')).trim().split('\n');
+// Delivery headers: security headers on /* plus Cache-Control rules per path. A year-long immutable cache is safe only for
+// files that are always requested with their content hash: every .mjs, .css and .json file must be tagged in the page
+// (script and link tags, the import map) or in the release list that data-load.fetchJson reads.
+test('_headers sets security headers and Cache-Control, and every immutable file is always requested with its hash',async()=>{
+ const lines=(await readFile(new URL('_headers',root),'utf8')).trim().split('\n');
+ const blocks=[];
+ for(const line of lines){
+  if(!line.startsWith('  '))blocks.push({path:line,headers:[]});
+  else blocks.at(-1).headers.push(line.slice(2));
+ }
+ assert.equal(blocks[0].path,'/*');
+ const secMap=Object.fromEntries(blocks[0].headers.map(h=>{const idx=h.indexOf(': ');return [h.slice(0,idx),h.slice(idx+2)];}));
+ assert.equal(secMap['X-Content-Type-Options'],'nosniff');
+ assert.equal(secMap['Referrer-Policy'],'no-referrer');
+ assert.match(secMap['Content-Security-Policy'],/frame-ancestors 'none'/);
+ assert.match(secMap['Content-Security-Policy'],/https:\/\/static\.cloudflareinsights\.com/);
+ assert.match(secMap['Permissions-Policy'],/camera=\(\)/);
  const pairs=[];
- for(let i=0;i<rules.length;i+=2){assert.match(rules[i+1],/^  Cache-Control: /,rules[i+1]);pairs.push([rules[i],rules[i+1].slice(17)]);}
+ for(const b of blocks.slice(1)){
+  assert.equal(b.headers.length,1,b.path);
+  assert.match(b.headers[0],/^Cache-Control: /,b.headers[0]);
+  pairs.push([b.path,b.headers[0].slice(15)]);
+ }
  const fresh='no-cache, must-revalidate',year='public, max-age=31536000, immutable';
  assert.deepEqual(pairs,[['/',fresh],['/index.html',fresh],['/refresh.html',fresh],['/refresh',fresh],['/sw.js',fresh],['/*.mjs',year],['/*.css',year],['/*.json',year]]);
  const html=await readFile(new URL('index.html',root),'utf8');

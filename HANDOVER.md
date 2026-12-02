@@ -164,6 +164,7 @@ Cloudflare Pages watches the `main` branch of `rhope-ops/icf` and publishes the 
 - `.github/`
 - `config/`
 - `content/`
+- `docs/`
 - `scripts/`
 - `styles/`
 - `tests/`

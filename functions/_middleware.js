@@ -7,6 +7,7 @@ const BLOCKED_DIRS = [
   '/.github',
   '/config',
   '/content',
+  '/docs',
   '/functions',
   '/scripts',
   '/styles',
