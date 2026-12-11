@@ -20,6 +20,8 @@ import { openScholar } from './scholar-ui.mjs';
 import { unitsOf } from './scholar.mjs';
 import * as screens from './screens.mjs';
 import { allSections, beginReview, bindDynamic, bindPoolKind, currentGroup, noteGroup, resumeStudy, selectQuestions, sessionOpen, startSession, syncPool } from './session.mjs';
+import { buildDrillQueue, drillScreenHtml, applyDrillRating } from './drill-ui.mjs';
+import { getMasterySummary, loadSrs } from './srs.mjs';
 
 /** Bind a unit checkbox list and its All units box: the checked units become the selection, then onChange runs.
  * @param {string} name the name of the unit checkboxes
@@ -130,19 +132,48 @@ export function renderMode() {
   };
   bindSectionChoices('unit',update);
   // Hard: the Study button takes the gold tone.
-  main.querySelectorAll('[name=mode]').forEach(e=>e.onchange=()=>{shared.mode=e.value;if(shared.mode==='Hard')$('#mode-next').dataset.tone='gold';else delete $('#mode-next').dataset.tone;update();});
+  main.querySelectorAll('[name=mode]').forEach(e=>e.onchange=()=>{shared.mode=e.value;main.querySelectorAll('.unit-panel,.pool-panel,#dynamic-choice,#mode-next').forEach(el=>{if(shared.mode==='Hard')el.dataset.tone='gold';else delete el.dataset.tone;});update();});
   bindPoolKind();bindDynamic();
   $('#mode-next').onclick=()=>{const pool=selectQuestions(available(),shared.poolSize,shared.poolKind);if(!pool.length)return;startSession(pool,{version:shared.bank.version,mode:shared.mode},shared.poolKind);navigate('study');};
   $('#back').onclick=()=>navigate('units');
 }
-// Study hub: Questions, Cards, Glossary, and the separate Take exam.
+// Study hub: Questions, Cards, SRS Drill, Glossary, and the separate Take exam.
 export function renderHub() {
-  main.innerHTML=screens.studyHubHtml({block:currentGroup(),scholar:unitsOf(shared.scholar,shared.groupId).length>0});
-  const go={questions:'mode',cards:'cards-setup',glossary:'glossary'};
+  const block = currentGroup();
+  const srsDueCount = shared.glossary?.entries ? buildDrillQueue(shared.glossary.entries, block.id, { includeAll: false }).length : 0;
+  main.innerHTML=screens.studyHubHtml({block,scholar:unitsOf(shared.scholar,shared.groupId).length>0,srsDueCount});
+  const go={questions:'mode',cards:'cards-setup',drill:'drill',glossary:'glossary'};
   main.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{if(b.dataset.study==='glossary'){shared.glossEntry=null;shared.glossReturn=null;}navigate(go[b.dataset.study]);});
-  if(!shared.glossary)main.querySelector('[data-study="glossary"]')?.setAttribute('disabled','');
+  if(!shared.glossary){main.querySelector('[data-study="glossary"]')?.setAttribute('disabled','');main.querySelector('[data-study="drill"]')?.setAttribute('disabled','');}
   $('#exam-open').onclick=()=>navigate('exam-setup');
   if($('#scholar-open'))$('#scholar-open').onclick=()=>openScholar(null,null,shared.groupId,null,null,true);  // Open Scholar shows the term list, never the last term
+}
+// SRS Drill screen scoped to the current block's glossary entries.
+export function renderDrill() {
+  const block = currentGroup();
+  const entries = (shared.glossary?.entries || []).filter(e => e.block === block.id);
+  const srsMap = loadSrs();
+  const summary = getMasterySummary(entries.map(e => ({ id: e.id })), Date.now(), srsMap);
+  const includeAll = Boolean(shared.drillIncludeAll);
+  const queue = buildDrillQueue(entries, block.id, { includeAll });
+  const index = Math.min(shared.drillIndex || 0, Math.max(0, queue.length - 1));
+  const flipped = Boolean(shared.drillFlipped);
+  main.innerHTML = drillScreenHtml({ block, queue, index, flipped, summary, srsMap, includeAll });
+  if ($('#drill-back')) $('#drill-back').onclick = () => { shared.drillIndex = 0; shared.drillFlipped = false; shared.drillIncludeAll = false; navigate('units'); };
+  if ($('#drill-all')) $('#drill-all').onclick = () => { shared.drillIncludeAll = true; shared.drillIndex = 0; shared.drillFlipped = false; renderDrill(); };
+  if ($('#drill-flip')) $('#drill-flip').onclick = () => { shared.drillFlipped = true; renderDrill(); main.querySelector('[data-srs-rate="good"]')?.focus({ preventScroll: true }); };
+  main.querySelectorAll('[data-srs-rate]').forEach(btn => {
+    btn.onclick = () => {
+      const card = queue[index];
+      if (!card) return;
+      applyDrillRating(card.id, btn.dataset.srsRate);
+      shared.drillFlipped = false;
+      shared.drillIndex = includeAll ? index + 1 : 0;
+      announce(`Rated ${btn.dataset.srsRate}.`);
+      renderDrill();
+      ($('#drill-flip') || $('#drill-back') || main.querySelector('h1'))?.focus({ preventScroll: true });
+    };
+  });
 }
 /** Draw the card setup (units or a saved set) and bind it: set choice, unit choice, Manage sets, Study and Back. */
 export function renderCardsSetup() {

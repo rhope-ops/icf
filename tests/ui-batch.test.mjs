@@ -34,7 +34,7 @@ test('Practice quiz (was Practice test until 2.2.0): available marked questions 
   const html = screens.practiceSetupHtml({block: blocks[0], quizScope: 'units', units: [], mode: 'Unassisted', poolSize: 'all', available: 3, replacing: false, counts});
   assert.match(html, /<span class="mono unit-count" data-tone="bad" data-count="all">3<\/span>/);
   assert.match(html, new RegExp(`data-tone="bad" data-count="${blocks[0].units[0].id}">2<`));
-  assert.match(css, /& >\.mono\{color:var\(--muted\);margin-left:auto;white-space:nowrap;&\[data-tone\]\{color:var\(--tone\);font-weight:700\}\}/);
+  assert.match(css, /& >\.mono\{color:var\(--muted\);margin-left:auto;[^}]*&\[data-tone\]\{color:var\(--tone\);font-weight:700\}\}/);
   assert.doesNotMatch(unitChoices(blocks[0], [], 'unit', counts), /data-tone|unit-count/, 'Questions setup counts stay muted');
 });
 

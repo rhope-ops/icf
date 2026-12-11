@@ -20,7 +20,7 @@ import { renderScholar } from './scholar-ui.mjs';
 import { contextTarget } from './scholar.mjs';
 import * as screens from './screens.mjs';
 import { allSections, resumeStudy, selectQuestions, send, sessionDone, sessionOpen, startSession, viewed } from './session.mjs';
-import { renderGroups, renderCardsSetup, renderExamSetup, renderHub, renderMode, renderNotUnderstoodSetup } from './setup-ui.mjs';
+import { renderGroups, renderCardsSetup, renderDrill, renderExamSetup, renderHub, renderMode, renderNotUnderstoodSetup } from './setup-ui.mjs';
 import { positionStudyQuestion, renderMissedReview, renderPreviousAttempts, renderResults, renderStudy } from './study-ui.mjs';
 
 // True on a phone-width window.
@@ -67,14 +67,16 @@ export const available = (selectedMode=shared.mode) => eligible(questionsForMode
  * @param {boolean} [options.closeFirst] put Close at the left and the action at the right
  * @param {string} [options.tone] a tone name set on the dialog
  */
-export function showDialog(title, body, bind = () => {}, {label = '', closeFirst = false, tone = ''} = {}) {
+export function showDialog(title, body, bind = () => {}, {label = '', closeFirst = false, headerClose = false, tone = ''} = {}) {
   shared.modalWasRunning = shared.modalWasRunning || shared.step === 'study' && shared.session && !shared.session.paused;
   if (shared.modalWasRunning) send({type:'pause'}, false);
   dialog.dataset.tone = tone;
-  dialog.innerHTML = `<div class="step-head dialog-head">${label ? `<span class="num">${escape(label)}</span>` : ''}<h2 id="dialog-title">${escape(title)}</h2></div>${body}`;
-  const last = dialog.lastElementChild, row = last?.classList.contains('actions') ? last : dialog.appendChild(Object.assign(document.createElement('div'), {className:'actions'}));
-  // closeFirst: Close at the left and the action at the right (the exam submit check).
-  row.insertAdjacentHTML(closeFirst ? 'afterbegin' : 'beforeend', '<button id="close-dialog" class="dialog-close">Close</button>');
+  dialog.innerHTML = `<div class="step-head dialog-head">${label ? `<span class="num">${escape(label)}</span>` : ''}<h2 id="dialog-title">${escape(title)}</h2>${headerClose ? '<button type="button" id="close-dialog" class="small dialog-close">Close</button>' : ''}</div>${body}`;
+  if (!headerClose) {
+    const last = dialog.lastElementChild, row = last?.classList.contains('actions') ? last : dialog.appendChild(Object.assign(document.createElement('div'), {className:'actions'}));
+    // closeFirst: Close at the left and the action at the right (the exam submit check).
+    row.insertAdjacentHTML(closeFirst ? 'afterbegin' : 'beforeend', '<button id="close-dialog" class="dialog-close">Close</button>');
+  }
   $('#close-dialog').onclick = () => dialog.close(); bind();
   // A content swap in an open dialog (Diagnostics -> Edit) moves focus to its first field; a fresh dialog lets showModal choose.
   if (!dialog.open) { opener = document.activeElement; dialog.showModal(); } else (dialog.querySelector('input,textarea,select') || $('#close-dialog')).focus();
@@ -88,8 +90,7 @@ export function returnDialogFocus() {
   // A dialog action that already moved focus (for example an exam jump to the question) keeps it there.
   const now = document.activeElement;
   if (now && now !== document.body && now.isConnected && !dialog.contains(now)) return;
-  const inClosedMenu = from?.closest?.('#tools-panel')?.hidden;
-  const target = inClosedMenu ? $('#tools-toggle') : from?.isConnected && from !== document.body ? from : main.querySelector('h1');
+  const target = from?.isConnected && from !== document.body ? from : $('#settings-btn') || main.querySelector('h1');
   if (target) { if (target === main.querySelector('h1')) focusHeading(target); else target.focus({preventScroll:true}); }
 }
 // Says a short line to screen readers in #answer-status (polite). The line is cleared first, so the same text is read again.

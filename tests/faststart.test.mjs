@@ -56,7 +56,7 @@ test('the app starts Fast start only from Welcome and keys only on a live questi
   assert.match(app, /const visited=shared\.profile\.visited; keepName\(\); navigate\(firstRun\(\{visited,answered:Object\.keys\(shared\.stats\.questions\)\.length,session:shared\.session,exams:shared\.examHistory\.length,lastBlock:shared\.lastGroup\}\)\?'first-block':'blocks'\)/);
   assert.match(app, /if\(!pool\.length\)return navigate\('blocks'\);startSession\(pool,/, 'an empty block opens Blocks, not a broken session');
   assert.equal(app.match(/'first-block'/g).length, 3, 'the Welcome exit, the render branch and the nav section');
-  assert.match(app, /installStudyKeys\(\(\)=>shared\.step==='study'&&sessionOpen\(\)&&!shared\.session\.paused&&shared\.session\.viewIndex==null&&!dialog\.open&&!tools\.isOpen\(\)/);
+  assert.match(app, /installStudyKeys\(\(\)=>shared\.step==='study'&&sessionOpen\(\)&&!shared\.session\.paused&&shared\.session\.viewIndex==null&&!dialog\.open/);
 });
 
 test('silent study shortcuts map H, S, F, ArrowLeft, ArrowRight to enabled controls only', () => {

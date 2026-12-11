@@ -53,11 +53,19 @@ test('retry spacing uses five intervening questions or farthest available',()=>{
   assert.ok(s.queue.indexOf(id)>=Math.min(5,remaining));assert.ok(s.queue.indexOf(id)<=remaining);
  }
 });
-test('unlimited final-item misses exceed 30 attempts/appearances without adding pool items',()=>{
- let s=startN(1,'Unassisted');
- for(let i=0;i<65;i++){s=answer(s,false);s=move(s,{type:'next'});assert.equal(s.finished,false);assert.equal(s.pool.length,1);}
- assert.equal(s.attempts.length,65);assert.equal(s.appearances,66);
- s=next(answer(s,true));assert.equal(results(s).complete,true);assert.equal(results(s).incorrect,65);
+test('final-item misses cap at 2 total attempts (1st try + 1 retry) without adding pool items', () => {
+  const qs = [makeQuestion(1)];
+  let s = start(qs, { version: 'v1', mode: 'Unassisted', random: () => 0 });
+  const wrong = s.current.order.find(id => id !== qs[0].correctAnswerId);
+  s = move(s, { type: 'answer', id: wrong }, () => 0);
+  assert.equal(s.current.retryScheduled, true, '1st miss queues 1 retry');
+  s = move(s, { type: 'next' }, () => 0);
+  const wrong2 = s.current.order.find(id => id !== qs[0].correctAnswerId);
+  s = move(s, { type: 'answer', id: wrong2 }, () => 0);
+  assert.equal(s.current.retryScheduled, false, '2nd miss (2nd total attempt) caps retries as full miss');
+  s = move(s, { type: 'next' }, () => 0);
+  assert.equal(s.finished, true);
+  assert.equal(s.attempts.length, 2);
 });
 test('correct selection cancels all stage actions and rejects rapid duplicate taps',()=>{
  let s=answer(startN(2),true);s=answer(s,true);assert.equal(s.attempts.length,1);
@@ -73,11 +81,15 @@ test('mode selector changes unresolved mode without losing state and queues chan
  s=next(s);assert.equal(s.mode,'Unassisted');assert.equal(s.current.mode,'Unassisted');assert.equal(s.nextMode,null);
  s=move(s,{type:'tick',ms:80000});assert.equal(s.current.assistedMs,0);assert.equal(s.independentIds.length,0);
 });
-test('stable answer identity survives independent retry shuffles',()=>{
- let s=startN(1,'Unassisted'),orders=new Set();
- const rng=seeded(42);
- for(let i=0;i<12;i++){orders.add(s.current.order.join());s=move(s,{type:'answer',id:'TEST-1-A2'},rng);s=move(s,{type:'next'},rng);}
- assert.ok(orders.size>1);s=move(s,{type:'answer',id:'TEST-1-A1'},rng);assert.equal(s.attempts.at(-1).correct,true);
+test('stable answer identity survives independent retry shuffles', () => {
+  const qs = [makeQuestion(1)];
+  let s = start(qs, { version: 'v1', mode: 'Unassisted', random: () => 0.1 });
+  const wrong = s.current.order.find(id => id !== qs[0].correctAnswerId);
+  s = move(s, { type: 'answer', id: wrong }, () => 0.9);
+  s = move(s, { type: 'next' }, () => 0.9);
+  assert.deepEqual([...s.current.order].sort(), qs[0].answers.map(a => a.id).sort());
+  s = move(s, { type: 'answer', id: qs[0].correctAnswerId }, () => 0.5);
+  assert.equal(s.current.resolved, 'correct');
 });
 test('results use active time, distinct-pool denominator and manual-attempt accuracy',()=>{
  let s=startN(1);assert.equal(results(s).accuracy,null);s=move(s,{type:'tick',ms:2000});s=answer(s,false);s=answer(s,true);

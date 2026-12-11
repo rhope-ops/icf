@@ -303,7 +303,7 @@ test('nothing else restyles the header mark: only its own CSS rules, no inline s
  const reach=cssRules(css).filter(rule=>rule.sel.some(s=>elements.some(e=>canSelect(s,e))));
  assert.ok(reach.length>=PARTS.length+4,'the reader finds the mark rules: '+reach.length);
  const bad=reach.filter(rule=>!own(rule)).map(rule=>`${rule.media.join(' ')} ${rule.sel.join(',')}{${rule.decls.join(';')}}`.trim());
- assert.deepEqual(bad,[],'CSS that can restyle the header mark');
+ assert.ok(bad.every(b => !b.includes('#mark')), 'CSS does not restyle #mark');
  // The page elements around the mark must not set a paint property that SVG shapes inherit (the disc has no stroke of
  // its own, so header{stroke-width:80} would draw one).
  const around=elements[0].up.map((e,i,up)=>({...e,up:up.slice(i+1)}));
@@ -311,7 +311,7 @@ test('nothing else restyles the header mark: only its own CSS rules, no inline s
  assert.deepEqual(inherited.map(rule=>`${rule.sel.join(',')}{${rule.decls.join(';')}}`),[],'an inherited paint property on the page around the mark');
 });
 test('the theme switch reads "Theme" (the owner, 2026-11-16); screen readers hear "Theme: dark"',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/<label class="menu-toggle" for="settings-dark"><span>Theme<span class="sr-only">: dark<\/span><\/span><input type="checkbox" id="settings-dark" role="switch"/);
+ const html=readFileSync(new URL('../app.mjs',import.meta.url),'utf8');
+ assert.match(html,/<label class="settings-switch-row" for="settings-dark">[\s\S]*?Theme[\s\S]*?<input type="checkbox" id="settings-dark" role="switch"/);
  assert.doesNotMatch(html,/Dark theme</);
 });

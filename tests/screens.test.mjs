@@ -44,7 +44,7 @@ test('welcome, blocks, setup and mode keep their forms, units, mode restrictions
  // Exam entry. the 1.2 Scholar tile was removed in 1.2.3, so no fourth tile may come back; the 2.2.0 Scholar is an entry under the tiles (scholar.test.mjs).
  html=screens.studyHubHtml({block:blocks[0]});
  assert.match(html,/<h1>Mode<\/h1>/);
- assert.deepEqual([...html.matchAll(/data-study="(\w+)"/g)].map(m=>m[1]),['questions','cards','glossary']);
+ assert.deepEqual([...html.matchAll(/data-study="(\w+)"/g)].map(m=>m[1]),['questions','cards','drill','glossary']);
  assert.doesNotMatch(html,/[Ss]cholar|name="study-type"/);assert.match(html,/id="exam-open"[^>]*><span class="lbl">Take exam<svg/);
  // Questions setup: help level, units, pool and Dynamic Flash Cards on one screen (the old Mode step folded in).
  const counts={all:'3 questions',units:{1:3}};
@@ -280,7 +280,7 @@ test('How to use lists every feature in plain lines, and Settings opens it', () 
   const html=screens.helpHtml();
   for(const t of ['Start','Modes','Random or Smart','After you answer','Flash cards','Marked for review','Exam','Scholar','Flag','Your data'])assert.ok(html.includes(`<strong>${t}</strong>`),t);
   assert.match(html,/30 questions in 60 minutes, no pause\. 21 correct \(70%\) passes\./,'the Exam line matches exam.mjs EXAM');
-  const index=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  assert.ok(index.indexOf('id="help"')>0&&index.indexOf('id="help"')<index.indexOf('id="reviews"'),'How to use sits above Diagnostics in the Settings menu');
-  assert.ok(index.indexOf('id="reviews"')<index.indexOf('id="offline-status"')&&index.indexOf('id="offline-status"')<index.indexOf('id="offline-fill"')&&index.indexOf('id="offline-fill"')<index.indexOf('id="refresh-app"')&&index.indexOf('id="refresh-app"')<index.indexOf('id="reset"'),'offline controls sit between Diagnostics and Delete Local Data');
+  const index=readFileSync(new URL('../app.mjs',import.meta.url),'utf8');
+  assert.ok(index.indexOf('id="dlg-help"')>0&&index.indexOf('id="dlg-help"')<index.indexOf('id="dlg-reviews"'),'How to use sits above Diagnostics in the Settings menu');
+  assert.ok(index.indexOf('id="dlg-reviews"')<index.indexOf('id="offline-status"')&&index.indexOf('id="offline-status"')<index.indexOf('id="offline-fill"')&&index.indexOf('id="refresh-app"')<index.indexOf('id="offline-status"')&&index.indexOf('id="offline-fill"')<index.indexOf('id="dlg-reset"'),'offline controls sit between Diagnostics and Delete Local Data');
 });

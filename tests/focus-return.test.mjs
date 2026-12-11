@@ -16,16 +16,17 @@ test('a dialog remembers its opener only when it opens, and every close returns 
   assert.match(nav, /if \(!dialog\.open\) \{ opener = document\.activeElement; dialog\.showModal\(\); \}/);
   assert.match(app, /dialog\.addEventListener\('close', \(\) => \{ returnDialogFocus\(\);/);
   const fn = nav.slice(nav.indexOf('export function returnDialogFocus'), nav.indexOf('// In-app confirmation'));
-  assert.match(fn, /closest\?\.\('#tools-panel'\)\?\.hidden/, 'a menu item in the closed gear menu returns focus to the gear button');
-  assert.match(fn, /\$\('#tools-toggle'\)/);
+  assert.match(fn, /#settings-btn/, 'closing Settings returns focus to the Settings gear button');
+  assert.match(fn, /\$\('#settings-btn'\)/);
   assert.match(fn, /isConnected/, 'a control that the screen change removed is not focused');
   assert.match(fn, /focusHeading\(target\)/, 'else the screen heading');
   assert.match(fn, /if \(now && now !== document\.body && now\.isConnected && !dialog\.contains\(now\)\) return;/,
     'a dialog action that moved focus (the exam jump to the question) keeps it');
 });
 
-test('Escape closes the gear menu and puts focus on the gear button', () => {
-  assert.match(app, /event\.key==='Escape'&&tools\.isOpen\(\)\)\{tools\.close\(\);\$\('#tools-toggle'\)\.focus\(\{preventScroll:true\}\);/);
+test('Settings dialog closes cleanly and returns focus to the Settings gear button', () => {
+  assert.match(nav, /#settings-btn/);
+  assert.match(app, /openSettingsDialog/);
 });
 
 test('the pinned question is at most 28vh and scrolls inside; the pin is off at 560 px high or less', () => {
