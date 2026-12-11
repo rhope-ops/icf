@@ -1,7 +1,6 @@
-// 2.1.19: the Claude artifact page wraps the app in an unlayered host style
+// An embedded host page can wrap the app in an unlayered host style
 // (:root{color-scheme:light} body{margin:0;padding:0;font:14px ...;background:#fff;color:#000}).
-// Unlayered rules beat every @layer rule, so a layered body rule lost: the phone artifact showed a white page
-// with black headings on dark cards (the owner, 2026-11-10 screenshot). The body rule must stay outside the layers
+// Unlayered rules beat every @layer rule, so a layered body rule would lose. The body rule must stay outside the layers
 // and set every property the host sets; the theme bootstrap sets color-scheme inline, which beats :root.
 // Inputs: site/dist styles.css and index.html, read as text.
 // Run: node --test site/tests/host-wrapper.test.mjs (all tests: node --test site/tests/*.test.mjs).

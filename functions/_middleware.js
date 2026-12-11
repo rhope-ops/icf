@@ -3,7 +3,6 @@
 // script, test, or documentation files alongside the static app.
 
 const BLOCKED_DIRS = [
-  '/.agents',
   '/.github',
   '/config',
   '/content',

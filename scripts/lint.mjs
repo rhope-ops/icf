@@ -327,7 +327,6 @@ const FORBIDDEN_PATTERNS = [
   { name: 'Blackboard URL', rx: /blackboard\./i },
   { name: 'raw PDF reference', rx: /\.pdf\b/i },
   { name: '7z archive reference', rx: /\.7z\b/i },
-  { name: 'Claude artifact URL', rx: /claude\.ai\/artifact/i },
   { name: 'PII_DENYLIST reference', rx: /\bPII_DENYLIST\b/ },
   { name: 'icf-source reference', rx: /\bicf-source\b/ },
 ];

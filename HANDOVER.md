@@ -160,7 +160,6 @@ Three questions reference `icf-companion.pages.dev` as an example URL. When the 
 Cloudflare Pages watches the `main` branch of `rhope-ops/icf` and publishes the repository root automatically.
 
 `.assetsignore` prevents source and tooling files from reaching the public CDN. It excludes:
-- `.agents/`
 - `.github/`
 - `config/`
 - `content/`
@@ -202,3 +201,43 @@ Cloudflare Pages watches the `main` branch of `rhope-ops/icf` and publishes the 
    git push -u origin rollback-release
    ```
 5. Wait until Cloudflare Pages finishes the deployment, then reload the live site to confirm the rollback.
+
+## 8. Developer & Code Map
+
+Use this map when modifying UI, styling, or application logic.
+
+### Edit vs. Generated Files
+
+- **Hand-edit these source paths:** `content/**`, `config/site.json`, `styles/*.css`, root `*.mjs` app modules, `scripts/*.mjs`, `functions/_middleware.js`, and `tests/*.test.mjs`.
+- **Never hand-edit generated outputs** (run `npm run build` to regenerate them): `styles.css`, `questions.json`, `questions-B1.json`–`B5.json`, `excerpts-B1.json`–`B5.json`, `scholar.json`, `scholar-B1.json`–`B5.json`, `glossary.json`, `source-links.json`, `diagnostics.mjs`, `sw.js`, and the `#release-files` / `importmap` blocks in `index.html`.
+
+### Application Modules (`*.mjs`)
+
+| Module | Owns |
+|---|---|
+| `app.mjs` | Startup, localStorage restore, global header/Settings/keyboard bindings |
+| `nav.mjs` | 4-pillar navigation (`Home` / `Practice` / `Learn` / `Exam`), screen router, modal dialogs |
+| `screens.mjs` | Welcome, Home block cards, For Review, Question sheet, Results, and Settings modal HTML |
+| `screens-setup.mjs` | Practice, Learn, and Exam pillar hubs; Quiz, Flash cards, and Exam setup markup |
+| `setup-ui.mjs` | Event bindings for Home, Practice/Learn/Exam hubs, Quiz setup, Card setup, and SRS Drill |
+| `study-ui.mjs` & `engine.mjs` | Live quiz UI, 2-attempt retry cap, Assisted timer, Unassisted/Hard scoring logic |
+| `srs.mjs` & `drill-ui.mjs` | Spaced-repetition scheduling (`Again` / `Hard` / `Good` / `Easy`) and SRS Drill UI |
+| `exam.mjs`, `exam-draw.mjs`, `exam-ui.mjs`, `screens-exam.mjs` | Timed 30-question block exam state machine, form selection, and results |
+| `scholar.mjs`, `scholar-data.mjs`, `scholar-ui.mjs`, `screens-scholar.mjs`, `pictures*.mjs` | Interactive Scholar lessons, term search, and animated SVG diagrams |
+| `glossary.mjs`, `glossary-ui.mjs`, `screens-glossary.mjs` | Glossary search, filters, and inline term popovers |
+| `flashcards.mjs`, `flashcards-sets.mjs`, `cards-ui.mjs` | Flash card flip UI and saved/missed card sets |
+| `presentation.mjs` | Shared SVG icons, scientific notation formatting, escaping, and labels |
+| `storage.mjs`, `session.mjs`, `analytics.mjs`, `readiness.mjs`, `learning.mjs` | Browser-local persistence (`schema: 2`), session state, accuracy stats, and readiness |
+
+### Stylesheets (`styles/*.css` → compiled to `styles.css`)
+
+| Partial | Owns |
+|---|---|
+| `00-head.css` | Color tokens (light & dark), typography, radii (`14px`/`10px`/`1px`), and base reset |
+| `10-chrome.css` | Sticky header, 4-pillar nav bar, footer, and mobile top-bar scroll behavior |
+| `20-controls.css` | Buttons, segmented controls (`.seg`), custom checkboxes, switches, and tags |
+| `30-dialog.css` | Settings `<dialog>`, confirmations, and term popovers |
+| `40-screens.css` | Welcome, Home block cards, Practice/Learn/Exam hubs, Quiz sheet, and Results |
+| `50-utilities.css` | Accessibility helpers, reduced-motion, and forced-colors overrides |
+| `60-glossary.css` | Glossary search bar, A–Z jump bar, and definition cards |
+| `70-scholar.css` & `80-pictures.css` | Scholar accordions, guided questions, and animated SVG diagrams |

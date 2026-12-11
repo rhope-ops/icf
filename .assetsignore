@@ -1,5 +1,4 @@
 # Cloudflare Pages .assetsignore — keep source, build, test, and CI files off the public CDN.
-.agents/
 .github/
 config/
 content/
