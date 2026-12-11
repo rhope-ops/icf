@@ -140,7 +140,7 @@ export function renderMode() {
 // Study hub: Questions, Cards, SRS Drill, Glossary, and the separate Take exam.
 export function renderHub() {
   const block = currentGroup();
-  const srsDueCount = shared.glossary?.entries ? buildDrillQueue(shared.glossary.entries, block.id, { includeAll: false }).length : 0;
+  const srsDueCount = shared.glossary?.entries ? buildDrillQueue(shared.glossary.entries, block.id, { includeAll: false }).queue.length : 0;
   main.innerHTML=screens.studyHubHtml({block,scholar:unitsOf(shared.scholar,shared.groupId).length>0,srsDueCount});
   const go={questions:'mode',cards:'cards-setup',drill:'drill',glossary:'glossary'};
   main.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{if(b.dataset.study==='glossary'){shared.glossEntry=null;shared.glossReturn=null;}navigate(go[b.dataset.study]);});
@@ -152,10 +152,8 @@ export function renderHub() {
 export function renderDrill() {
   const block = currentGroup();
   const entries = (shared.glossary?.entries || []).filter(e => e.block === block.id);
-  const srsMap = loadSrs();
-  const summary = getMasterySummary(entries.map(e => ({ id: e.id })), Date.now(), srsMap);
   const includeAll = Boolean(shared.drillIncludeAll);
-  const queue = buildDrillQueue(entries, block.id, { includeAll });
+  const { queue, summary, srsMap } = buildDrillQueue(entries, block.id, { includeAll });
   const index = Math.min(shared.drillIndex || 0, Math.max(0, queue.length - 1));
   const flipped = Boolean(shared.drillFlipped);
   main.innerHTML = drillScreenHtml({ block, queue, index, flipped, summary, srsMap, includeAll });

@@ -118,7 +118,7 @@ export function confirmDialog(title, text, action, run, label = '') {
 // Nav bar: Blocks · Mode · Study · Results. Unavailable items stay visible and disabled. Study is one link for Questions,
 // Cards and Glossary: it opens the one used last. A lit item on a sub-screen (a setup, Saved card sets, Previous
 // Attempts) opens its section's main screen; only on the main screen itself does a tap do nothing.
-const SCREEN_OF={blocks:'blocks','first-block':'blocks','saved-card-sets':'blocks',units:'units','not-understood-setup':'units',mode:'units','cards-setup':'units','exam-setup':'units',exam:'units',scholar:'units',glossary:'study',study:'study','flash-card':'study','missed-review':'results',results:'results','exam-results':'results','previous-attempts':'results'};
+const SCREEN_OF={blocks:'blocks','first-block':'blocks','saved-card-sets':'blocks',units:'units','not-understood-setup':'units',mode:'units','cards-setup':'units','exam-setup':'units',exam:'units',scholar:'units',glossary:'study',study:'study','flash-card':'study',drill:'study','missed-review':'results',results:'results','exam-results':'results','previous-attempts':'results'};
 // Saved card sets belongs to the section it was opened from (Blocks, or Mode through the Cards setup).
 const sectionOf = at => at === 'saved-card-sets' ? (shared.setsReturn === 'units' ? 'units' : 'blocks') : SCREEN_OF[at];
 export const MAIN_SCREEN = {blocks:['blocks'], units:['units'], results:['results','exam-results']};
@@ -216,6 +216,7 @@ export function render() {if(['study','flash-card','glossary'].includes(shared.s
   else if (shared.step === 'exam') renderExam();
   else if (shared.step === 'exam-results') renderExamResults();
   else if (shared.step === 'flash-card') renderFlashCards();
+  else if (shared.step === 'drill') renderDrill();
   else if (shared.step === 'saved-card-sets') renderSavedCardSets();
   else if (shared.step === 'results') renderResults();
   else if (shared.step === 'previous-attempts') renderPreviousAttempts();
