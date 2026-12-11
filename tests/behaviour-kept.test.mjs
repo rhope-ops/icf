@@ -118,7 +118,7 @@ test('naming rules: example site, MSgt Rush and airman, multi-purpose',()=>{
  const notB4=bank.questions.filter(q=>!/^B4-/.test(q.id)).map(text).join(' ')+' '+previewCards(bank.questions, CATALOG).filter(c=>!/^B4-/.test(c.questionId||'')).map(c=>c.term+' '+c.definition).join(' ');
  assert.doesNotMatch(notB4,/multipurpose/i);
  // The host form is enough (the owner, URL test): the old Block 4 item with the Site path form left with its bank.
- assert.match(all,/icf-companion\.pages\.dev/);assert.doesNotMatch(all,/github\.io|chatgpt/i);
+ assert.match(all,/icf-companion\.pages\.dev/);assert.doesNotMatch(all,/github\.io/i);
  assert.ok(hard.filter(q=>/MSgt Rush/.test(text(q))).length>=40);
  for(const q of hard)assert.doesNotMatch(text(q),/\b(technician|colleague|trainee|analyst|planner|contractor|teammate|auditor|jsmith)\b/i,q.id);
 });

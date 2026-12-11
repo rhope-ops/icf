@@ -35,9 +35,9 @@ test('only the public Site is counted', () => {
   assert.equal(countsHere({hostname: SITE_HOST, pathname: SITE_PATH}), true);
   assert.equal(countsHere({hostname: SITE_HOST, pathname: '/index.html'}), true);
   assert.equal(countsHere({hostname: SITE_HOST, pathname: '/refresh'}), true);
-  // The former Site, a preview deploy, the test artifact, a local copy and a look-alike host are not counted.
+  // A former host, a preview deploy, a third-party host, a local copy and a look-alike host are not counted.
   for (const address of [{hostname: 'rhope-ops.github.io', pathname: '/icf/'}, {hostname: `a1b2c3d4.${SITE_HOST}`, pathname: '/'},
-    {hostname: 'claude.ai', pathname: '/'}, {hostname: 'localhost', pathname: '/'}, {hostname: '', pathname: '/'},
+    {hostname: 'preview.example.com', pathname: '/'}, {hostname: 'localhost', pathname: '/'}, {hostname: '', pathname: '/'},
     {hostname: `${SITE_HOST}.example.com`, pathname: '/'}]) assert.equal(countsHere(address), false, JSON.stringify(address));
 });
 

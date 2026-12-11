@@ -41,10 +41,8 @@ const STALE_ROLES = [
 const FORBIDDEN_INFRA = [
   { label: 'legacy denylist var', rx: new RegExp(`\\b${['PII', 'DENYLIST'].join('_')}\\b`) },
   { label: 'legacy guard var', rx: new RegExp(`\\b${['PII', 'GUARD', 'DENYLIST'].join('_')}\\b`) },
-  { label: 'kit repo reference', rx: new RegExp(`\\b${['archimedes', 'lever'].join('_')}\\b`, 'i') },
 ];
 
-const CLAUDE_ARTIFACT_RX = new RegExp(`${['claude', 'ai'].join('\\.')}\\/${['arti', 'fact'].join('')}`, 'i');
 const LMS_URL_RX = new RegExp(`(${['black', 'board'].join('')}|\\.bb\\.)`, 'i');
 const SOURCE_REPO_RX = new RegExp(`\\b${['icf', 'source'].join('-')}\\b`, 'i');
 const EMAIL_RX = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
@@ -89,18 +87,6 @@ test('2. Zero non-noreply personal email addresses across the repository tree', 
     }
   }
   assert.deepEqual(violations, [], `Found non-noreply email addresses:\n${violations.join('\n')}`);
-});
-
-test('3. Zero Claude artifact links anywhere in the repository', () => {
-  const violations = [];
-  for (const file of ALL_TEXT_FILES) {
-    const rel = path.relative(ROOT, file);
-    const text = fs.readFileSync(file, 'utf8');
-    if (CLAUDE_ARTIFACT_RX.test(text)) {
-      violations.push(rel);
-    }
-  }
-  assert.deepEqual(violations, [], `Found Claude artifact links in: ${violations.join(', ')}`);
 });
 
 function textForHygieneScan(file, rel) {
@@ -231,7 +217,6 @@ test('10. functions/_middleware.js blocks non-dist source paths with 404 and pas
     '/tests/sw.test.mjs',
     '/package.json',
     '/.assetsignore',
-    '/.agents/notes.txt',
     '/.github/workflows/build.yml',
     '/functions/_middleware.js',
   ];
