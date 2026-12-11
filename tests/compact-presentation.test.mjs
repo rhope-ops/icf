@@ -25,7 +25,7 @@ test('compact UI retains accessible timer, theme choice, sticky question and nat
  const app=appSource();
  const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');
  assert.doesNotMatch(app,/reserveAnswerSpace|answer-measure/);
- assert.doesNotMatch(app,/Session Metrics|Question Data|\$\{assessment\(/);assert.doesNotMatch(app,/settings-theme|showDialog\('On this device'/);assert.match(app,/persist\('theme',shared\.theme\)/);
+ assert.doesNotMatch(app,/Session Metrics|Question Data|\$\{assessment\(/);assert.doesNotMatch(app,/settings-theme|showDialog\('On this device'/);assert.match(app,/persist\('theme',\s*shared\.theme\)/);
  // 2.0.0: the pin switch makes the question sticky; light is the :root token set and dark overrides it.
  assert.match(css,/html\[data-pin-question="true"\]:not\(\[data-exam="live"\]\) \.q-sheet > \.question-focus\{position:sticky/);assert.match(css,/:root\{--paper:/);assert.match(css,/:root\[data-theme="dark"\]\{/);
 });

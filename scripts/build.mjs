@@ -37,7 +37,7 @@ export const BASE_ALLOWED = new Set([
   'pagecount.mjs', 'presentation.mjs', 'questions.json', 'reader.mjs', 'readiness.mjs', 'pictures.mjs',
   'pictures-svg.mjs', 'refresh.html', 'scholar.json', 'scholar.mjs', 'scholar-data.mjs', 'screens.mjs',
   'screens-exam.mjs', 'screens-glossary.mjs', 'screens-scholar.mjs', 'screens-setup.mjs', 'source-links.json',
-  'sources.mjs', 'storage.mjs', 'styles.css', 'sw.js', 'usaf-comm-badge.webp',
+  'sources.mjs', 'srs.mjs', 'drill-ui.mjs', 'storage.mjs', 'styles.css', 'sw.js', 'usaf-comm-badge.webp',
   'font-display-500.woff2', 'font-display-italic-500.woff2', 'font-display-600.woff2', 'font-display-700.woff2',
   'font-body-400.woff2', 'font-body-500.woff2', 'font-body-600.woff2', 'font-body-700.woff2', 'font-body-italic-400.woff2',
 ]);

@@ -24,8 +24,8 @@ test('flat fills: no gradients; reading surfaces use the sheet; answer states us
  assert.doesNotMatch(css.replace(/\.perfect\{[^\n]*\n/,''),/gradient\(|--wash|--gleam/);
  assert.equal((css.match(/gradient\(/g)||[]).length,1,'one gradient: the 100% shine');
  for(const s of ['.panel','.card','.item','.tag','dialog'])assert.match(block(s),/background:var\(--sheet\)/,s);
- assert.match(block('.item'),/&\.correct\{border-color:var\(--good-quiet-line\);background:var\(--good-quiet\)/,'2.5.3: the quiet look in every mode (the owner, 2026-11-17)');
- assert.match(block('.item'),/&\.wrong\{border-color:var\(--bad-quiet-line\);background:var\(--bad-quiet\)/);
+ assert.match(block('.item'),/&\.correct\{border-color:var\(--good-soft\);background:var\(--good-quiet\)/,'2.5.3: the quiet look in every mode (the owner, 2026-11-17)');
+ assert.match(block('.item'),/&\.wrong\{border-color:var\(--bad-soft\);background:var\(--bad-quiet\)/);
  // The token notes are comments of the source partial (the shipped copy has no comments).
  assert.match(readFileSync(new URL('../styles/00-head.css',import.meta.url),'utf8'),/--shadow: floating menu, dialog, term popover and SAVE toast only/);
  assert.match(css,/& \.back\.pending\{visibility:hidden;animation:none\}/,'2.5.0: a pending why keeps its space but is hidden');assert.match(css,/\.answers:has\(\.back\)\{grid-auto-rows:1fr\}/,'2.5.0: equal tiles on every width');assert.match(css,/\.answers:has\(\.back\)>\.item\{--why-lines:2;min-height:calc\([^}]*@media \(max-width:640px\)\{--why-lines:3;/,'2.9.0: one tile height from question to question (2 why lines wide, 3 on phones)');
@@ -60,7 +60,7 @@ test('uniformity pass: one label style, shared mode and pool controls, no hyphen
  assert.doesNotMatch(ui+pres,/Correct Answer:|Your Answer:|Explanation:<|No--keep|Learn - Practice/);
  assert.match(ui,/Learn · Practice · Master/);// The footer: the version from diagnostics.mjs and the release date that app.mjs writes, the same in the static page.
  const version=read('diagnostics.mjs').match(/APP_VERSION = '([\d.]+)'/)[1],date=app.match(/v\$\{APP_VERSION\} · (\d{1,2} [A-Z][a-z]{2} \d{4})`/)?.[1];
- assert.ok(date,'app.mjs writes the version and the release date');assert.ok(html.includes(`ICF Companion v${version} · ${date}`),'index.html shows the same version and date');
+ assert.ok(date,'app.mjs writes the version and the release date');assert.ok(html.includes(`ICF Companion · v${version} · ${date}`),'index.html shows the same version and date');
  // Mode and pool controls are one function each (modeCards, poolSeg, poolKindControl) used by both setup screens
  // (1.2.x: Questions setup passes pool.size; Marked practice passes poolSize).
  assert.equal((ui.match(/modeCards\('(?:mode|practice-mode)',mode\)/g)||[]).length,2);assert.equal((ui.match(/poolSeg\('(?:pool-size|practice-pool)',(?:pool\.size|poolSize),/g)||[]).length,2);

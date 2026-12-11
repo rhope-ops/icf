@@ -45,12 +45,8 @@ export function clearTransientNotice() { if (transientNotice) notice(''); }
 // Write one saved value. A failed write shows a transient storage notice and returns false; success clears a transient notice.
 export function persist(key, value) { const error = store.write(key, value); if (error) notice(error, true); else clearTransientNotice(); return !error; }
 shared.theme=window.icfTheme.choice;
-// Dark theme switch: a row of the gear menu (the light/dark toggle sits with the other settings).
-const themeSwitch=document.querySelector('#settings-dark');
-// Set the dark theme switch in the gear menu to match the theme that is active on the page.
-export const syncThemeSwitch=()=>{if(themeSwitch)themeSwitch.checked=document.documentElement.dataset.theme==='dark';};
-if(themeSwitch){syncThemeSwitch();themeSwitch.onchange=()=>{shared.theme=themeSwitch.checked?'dark':'light';window.icfTheme.set(shared.theme);syncThemeSwitch();persist('theme',shared.theme);};
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>setTimeout(syncThemeSwitch));}
+export const syncThemeSwitch=()=>{const sw=document.querySelector('#settings-dark');if(sw)sw.checked=document.documentElement.dataset.theme==='dark';};
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>setTimeout(syncThemeSwitch));
 shared.pinQuestion=savedBoolean(read('pinQuestion',true),true);
 document.documentElement.dataset.pinQuestion=String(shared.pinQuestion);
 // Copy the current header height into the --header-height CSS variable so the page layout can use it.
@@ -159,42 +155,11 @@ function requestOfflineStatus() {
   if (!('serviceWorker' in navigator)) { row.textContent = 'Offline copy: unavailable'; btn.disabled = true; return; }
   askOfflineWorker('offline-status');
 }
-export const tools=toolsMenu({toggle:$('#tools-toggle'),panel:$('#tools-panel'),onChange:open=>{
-  if(open)requestOfflineStatus();
-  if(open&&!shared.menuWasRunning&&shared.step==='study'&&shared.session&&!shared.session.paused){shared.menuWasRunning=true;send({type:'pause'},false);}
-  else if(!open&&shared.menuWasRunning){shared.menuWasRunning=false;if(shared.step==='study'&&shared.session&&!shared.session.ended)send({type:'resume'},false);}
-}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&tools.isOpen()){tools.close();$('#tools-toggle').focus({preventScroll:true});}});
-// Exam keys (exam screen only, never while typing, in a dialog or the gear menu): 1–4 answer, F flag, Left/Right move.
-document.addEventListener('keydown',event=>{
-  if(shared.step!=='exam'||!examLive(shared.exam)||dialog.open||tools.isOpen()||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.repeat&&!/^Arrow/.test(event.key))return;
-  if(event.target?.closest?.('input,textarea,select,[contenteditable=""],[contenteditable="true"]'))return;
-  let ev=null;
-  if(/^[1-9]$/.test(event.key)){const id=shared.exam.orders[shared.exam.pool[shared.exam.index]][Number(event.key)-1];if(!id)return;ev={type:'answer',id};}
-  else if(event.key==='f'||event.key==='F')ev={type:'flag'};
-  else if(event.key==='ArrowLeft')ev={type:'previous'};
-  else if(event.key==='ArrowRight')ev={type:'next'};
-  else return;
-  event.preventDefault();
-  const index=shared.exam.index;sendExam(ev);
-  if(shared.step==='exam'&&shared.exam.index!==index){$('#exam-stem')?.focus({preventScroll:true});showExamQuestion();}
-});
-document.addEventListener('pointerdown',event=>{if(tools.isOpen()&&!event.target.closest('header'))tools.close();}); installStudyKeys(()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&shared.session.viewIndex==null&&!dialog.open&&!tools.isOpen(),()=>main.querySelectorAll('[data-answer]'),{active:()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&!dialog.open&&!tools.isOpen()&&!shared.termPop,root:main});  // study keys 1-4 and silent shortcuts
-$('#tools-panel').addEventListener('click',event=>{if(event.target.closest('button:not(#offline-fill)'))tools.close();});
-// Close the gear menu when keyboard focus leaves both the panel and its toggle button.
-const closeMenuOnBlur=event=>{const next=event.relatedTarget;if(tools.isOpen()&&next&&!$('#tools-panel').contains(next)&&next!==$('#tools-toggle'))tools.close();};
-$('#tools-panel').addEventListener('focusout',closeMenuOnBlur);$('#tools-toggle').addEventListener('focusout',closeMenuOnBlur);
-if($('#offline-fill'))$('#offline-fill').onclick=()=>{if(!('serviceWorker' in navigator))return;const row=$('#offline-status');if(row)row.textContent='Offline copy: downloading…';askOfflineWorker('fill-all');};
-// An empty section choice the reader made survives one Random/Smart redraw of the Mode screen (setup-ui.renderMode).
-shared.keepEmptySections=false;
-// Card writes go through this store (see flashcards.mjs, Saving cards).
-export const cardStore={library:()=>shared.cardSets,commit:next=>persistCardSets(next),fail:notice};
-// SAVE: the button toggles the card in Manual. The polite status line announces the change; a short
-// viewport toast shows it (aria-hidden, fixed near the bottom, so it covers no content beside the button) and hides after 2 s.
-shared.saveNoteTimer=0;
-dialog.addEventListener('close', () => { returnDialogFocus(); if (shared.modalWasRunning && shared.step === 'study' && !shared.session.ended) send({type:'resume'}); shared.modalWasRunning = false; });
-$('#help').onclick = () => showDialog('How to use', screens.helpHtml());
-$('#reviews').onclick = () => {
+export const tools = {
+  isOpen: () => dialog.open,
+  close: () => { if (dialog.open) dialog.close(); },
+};
+function openDiagnosticsDialog() {
   if (!shared.bank) { notice('Diagnostics needs the study content. Reload the page.'); return; }
   const n = Object.keys(shared.flags).length;
   showDialog('Diagnostics', screens.diagnosticsHtml(shared.flags, shared.bank), () => {
@@ -206,11 +171,90 @@ $('#reviews').onclick = () => {
       else showDialog('Saved diagnostic note',screens.oldNoteHtml(f),()=>{$('#clear-old-note').onclick=()=>{if(writeFlags(b.dataset.edit,null))dialog.close();};},{label:f.questionId});
     });
   }, {label:`${n} saved ${n===1?'note':'notes'}`});
-};
-// Settings live in the gear menu: the pin switch saves when toggled; Delete Local Data asks first.
-$('#settings-pin-question').checked=shared.pinQuestion;
-$('#settings-pin-question').onchange=event=>{shared.pinQuestion=event.target.checked;document.documentElement.dataset.pinQuestion=String(shared.pinQuestion);persist('pinQuestion',shared.pinQuestion);};
-$('#reset').onclick = () => { tools.close(); confirmDialog('Delete local data', 'Deletes your nickname, sessions, exams and exam history, scores, settings, saved card sets and review notes on this device. Export notes first: Diagnostics, then Download.', 'Delete', resetLocalData, 'This device'); };
+}
+function openSettingsDialog() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const body = `
+    <div class="settings-modal">
+      <section class="settings-group" aria-label="Preferences">
+        <p class="label">Preferences</p>
+        <label class="settings-switch-row" for="settings-dark">
+          <span class="settings-switch-label">Theme</span>
+          <input type="checkbox" id="settings-dark" role="switch" class="sw-input"${dark ? ' checked' : ''}>
+          <span class="track-sw" aria-hidden="true"><span class="knob"><svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span></span>
+        </label>
+        <label class="settings-switch-row" for="settings-pin-question">
+          <span class="settings-switch-label">Pin question while scrolling</span>
+          <input type="checkbox" id="settings-pin-question" role="switch" class="sw-input"${shared.pinQuestion ? ' checked' : ''}>
+          <span class="track-sw" aria-hidden="true"><span class="knob"></span></span>
+        </label>
+      </section>
+      <section class="settings-group" aria-label="Tools and offline">
+        <p class="label">Tools &amp; Offline</p>
+        <div class="settings-btn-grid">
+          <button type="button" class="small" id="dlg-help">How to use</button>
+          <button type="button" class="small" id="dlg-reviews">Diagnostics</button>
+          <a id="refresh-app" class="settings-link-btn" href="./refresh.html">Refresh app</a>
+        </div>
+        <div class="settings-offline-row">
+          <p id="offline-status" class="muted settings-offline-text" role="status">Checking offline copy…</p>
+          <button type="button" class="small" id="offline-fill">Download all</button>
+        </div>
+      </section>
+      <section class="settings-group settings-danger-zone" aria-label="Local data">
+        <p class="muted settings-danger-note">Progress, flags, and SRS history stay on this device.</p>
+        <button type="button" id="dlg-reset" class="small danger">Delete local data</button>
+      </section>
+    </div>`;
+  showDialog('Settings', body, () => {
+    requestOfflineStatus();
+    $('#settings-dark').onchange = e => {
+      shared.theme = e.target.checked ? 'dark' : 'light';
+      window.icfTheme.set(shared.theme);
+      syncThemeSwitch();
+      persist('theme', shared.theme);
+    };
+    $('#settings-pin-question').onchange = e => {
+      shared.pinQuestion = e.target.checked;
+      document.documentElement.dataset.pinQuestion = String(shared.pinQuestion);
+      persist('pinQuestion', shared.pinQuestion);
+    };
+    $('#dlg-help').onclick = () => showDialog('How to use', screens.helpHtml());
+    $('#dlg-reviews').onclick = openDiagnosticsDialog;
+    $('#offline-fill').onclick = () => { if (!('serviceWorker' in navigator)) return; const row = $('#offline-status'); if (row) row.textContent = 'Offline copy: downloading…'; askOfflineWorker('fill-all'); };
+    $('#dlg-reset').onclick = () => confirmDialog('Delete local data', 'Deletes your nickname, sessions, exams and exam history, scores, SRS intervals, settings, saved card sets and review notes on this device. Export notes first: Diagnostics, then Download.', 'Delete', resetLocalData, 'This device');
+  }, { headerClose: true });
+}
+if ($('#settings-btn')) $('#settings-btn').onclick = openSettingsDialog;
+// Exam and Drill keys (never while typing or in a dialog): Drill Space/Enter/1–4; Exam 1–4 answer, F flag, Left/Right move.
+document.addEventListener('keydown',event=>{
+  if(dialog.open||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
+  if(event.target?.closest?.('input,textarea,select,[contenteditable=""],[contenteditable="true"]'))return;
+  if(shared.step==='drill'){
+    if(event.key===' '||event.key==='Enter'){const flip=$('#drill-flip');if(flip){event.preventDefault();flip.click();}}
+    else if(/^[1-4]$/.test(event.key)){const map=['again','hard','good','easy'];const btn=main.querySelector(`[data-srs-rate="${map[Number(event.key)-1]}"]`);if(btn){event.preventDefault();btn.click();}}
+    return;
+  }
+  if(shared.step!=='exam'||!examLive(shared.exam)||event.repeat&&!/^Arrow/.test(event.key))return;
+  let ev=null;
+  if(/^[1-9]$/.test(event.key)){const id=shared.exam.orders[shared.exam.pool[shared.exam.index]][Number(event.key)-1];if(!id)return;ev={type:'answer',id};}
+  else if(event.key==='f'||event.key==='F')ev={type:'flag'};
+  else if(event.key==='ArrowLeft')ev={type:'previous'};
+  else if(event.key==='ArrowRight')ev={type:'next'};
+  else return;
+  event.preventDefault();
+  const index=shared.exam.index;sendExam(ev);
+  if(shared.step==='exam'&&shared.exam.index!==index){$('#exam-stem')?.focus({preventScroll:true});showExamQuestion();}
+});
+installStudyKeys(()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&shared.session.viewIndex==null&&!dialog.open,()=>main.querySelectorAll('[data-answer]'),{active:()=>shared.step==='study'&&sessionOpen()&&!shared.session.paused&&!dialog.open&&!shared.termPop,root:main});  // study keys 1-4 and silent shortcuts
+// An empty section choice the reader made survives one Random/Smart redraw of the Mode screen (setup-ui.renderMode).
+shared.keepEmptySections=false;
+// Card writes go through this store (see flashcards.mjs, Saving cards).
+export const cardStore={library:()=>shared.cardSets,commit:next=>persistCardSets(next),fail:notice};
+// SAVE: the button toggles the card in Manual. The polite status line announces the change; a short
+// viewport toast shows it (aria-hidden, fixed near the bottom, so it covers no content beside the button) and hides after 2 s.
+shared.saveNoteTimer=0;
+dialog.addEventListener('close', () => { returnDialogFocus(); if (shared.modalWasRunning && shared.step === 'study' && !shared.session.ended) send({type:'resume'}); shared.modalWasRunning = false; });
 $('#home').onclick = e => { e.preventDefault(); tools.close(); if(examLive(shared.exam)){if(shared.step!=='exam')navigate('exam');return;} pauseStudy(); navigate('welcome'); };
 $('#context-link')?.addEventListener('click',()=>{
   const to=$('#context-link').dataset.context;if(!shared.bank||!to||examLive(shared.exam))return;tools.close();
@@ -331,7 +375,7 @@ try {
     if(shared.exam.submitted){finalizeExam();shared.resultsKind=sessionDone()&&!wasLive?'study':'exam';if(wasLive){shared.step='exam-results';shared.examFilter='missed';shared.groupId=shared.exam.block;shared.sections=allSections();}}
     else{shared.step='exam';shared.groupId=shared.exam.block;shared.sections=allSections();}
   }
-  $('#app-version').textContent=`${APP.name} v${APP_VERSION} · 29 Nov 2026`;
+  $('#app-version').textContent=`${APP.name} · v${APP_VERSION} · 11 Dec 2026`;
   render();loadExtras().catch(()=>{});  // optional data never stops the app
 } catch (error) {
   // Offline is the likely cause only when the browser reports it; Diagnostics needs a bank.

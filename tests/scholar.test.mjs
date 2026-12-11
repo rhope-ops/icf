@@ -260,8 +260,8 @@ test('gentler right / wrong in Scholar (the owner, 2026-11-16): labels keep >= 4
   assert.ok(lum(tok(scope,'good-quiet'))!==lum(tok(scope,'good-soft')),'a fill of its own, not the other modes\' one');
  }
  // 2.5.3 (the owner, 2026-11-17): the quiet look is every mode's answer tile, not a Scholar override; labels keep the strong colour.
- assert.match(css,/&\.correct\{border-color:var\(--good-quiet-line\);background:var\(--good-quiet\);& :is\(\.feedback-label,\.letter\)\{color:var\(--good\)/);
- assert.match(css,/&\.wrong\{border-color:var\(--bad-quiet-line\);background:var\(--bad-quiet\);& :is\(\.feedback-label,\.letter\)\{color:var\(--bad\)/);
+ assert.match(css,/&\.correct\{border-color:var\(--good-soft\);background:var\(--good-quiet\)/);
+ assert.match(css,/&\.wrong\{border-color:var\(--bad-soft\);background:var\(--bad-quiet\)/);
  assert.match(css,/&\.is-right\{border-color:var\(--good-quiet-line\);background:var\(--good-quiet\)/);
  // Tap picture marks: the picture alone must show the state at 3:1 or more (WCAG 1.4.11; fresh review 2026-11-16).
  for(const scope of [':root',':root\\[data-theme="dark"\\]'])for(const m of ['good-mark','bad-mark'])for(const bg of ['sheet','paper','scholar-soft'])

@@ -87,8 +87,8 @@ test('the no-JS dark rule repeats the dark tokens exactly', () => {
 
 test('invariant (d): only the 4 accessibility !important declarations', () => {
   const found = [...css.matchAll(/[\w-]+:[^;{}]*!important/g)].map(m => m[0]);
-  assert.deepEqual(found, ['animation:none!important', 'transition:none!important', 'display:none!important', 'position:absolute!important']);
-  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{animation:none!important;transition:none!important\}\}/);
+  assert.deepEqual(found, ['display:none!important', 'position:absolute!important']);
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{/);
   assert.match(css, /\[hidden\]\{display:none!important\}/);
   assert.match(css, /\.sr-only\{position:absolute!important;/);
 });

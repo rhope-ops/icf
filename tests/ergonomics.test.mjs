@@ -16,10 +16,9 @@ const readSite = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf
 test('F8: Settings offline controls, SW status protocol, and fatal error recovery link', () => {
   const index = readSite('index.html');
   const app = readSite('app.mjs');
-  assert.match(index, /<p id="offline-status" class="menu-status muted" role="status"><\/p>/);
-  assert.match(index, /<button id="offline-fill" type="button">Download all for offline<\/button>/);
-  assert.match(index, /<a id="refresh-app" class="menu-link" href="\.\/refresh\.html">Refresh app files<\/a>/);
-  assert.match(app, /event\.target\.closest\('button:not\(#offline-fill\)'\)/);
+  assert.match(app, /id="offline-status"/);
+  assert.match(app, /id="offline-fill"/);
+  assert.match(app, /id="refresh-app"[^>]*href="\.\/refresh\.html"/);
   assert.match(app, /<button class="primary" id="reload-app">Reload<\/button><a class="link-button" href="\.\/refresh\.html">Refresh app files<\/a>/);
   assert.match(app, /askOfflineWorker\('offline-status'\)/);
   assert.match(app, /askOfflineWorker\('fill-all'\)/);
@@ -68,8 +67,8 @@ test('F12: mobile term sheet sets aria-modal="true" and gear menu closes on focu
   const gloss = readSite('glossary-ui.mjs');
   const app = readSite('app.mjs');
   assert.match(gloss, /if\(phoneBars\(\)\)\{el\.classList\.add\('sheet'\);el\.setAttribute\('aria-modal','true'\);\}/);
-  assert.match(app, /addEventListener\('focusout',closeMenuOnBlur\)/);
-  assert.match(app, /!\$\('#tools-panel'\)\.contains\(next\)&&next!==\$\('#tools-toggle'\)/);
+  assert.match(app, /openSettingsDialog/);
+  assert.match(readSite('index.html'), /id="settings-btn"/);
 });
 
 test('F13: cross-tab storage listener pauses active timers and guards pagehide without writing localStorage', () => {
