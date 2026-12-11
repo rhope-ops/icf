@@ -10,7 +10,7 @@ import { APP, DEFAULTS, FEATURES } from './settings.mjs';
 import { shared } from './app-state.mjs';
 import { POOL_KINDS, inspectStats, toPoolKind } from './analytics.mjs';
 import { persistCardSets } from './cards-ui.mjs';
-import { fetchJson, loadBlockQuestions, loadExtras } from './data-load.mjs';
+import { blockQuestionsLoaded, fetchJson, loadBlockQuestions, loadExtras } from './data-load.mjs';
 import { APP_VERSION } from './diagnostics.mjs';
 import { transition } from './engine.mjs';
 import { examTick, finalizeExam, sendExam, showExamQuestion } from './exam-ui.mjs';
@@ -261,15 +261,15 @@ $('#context-link')?.addEventListener('click',()=>{
   if(to==='quiz'&&sessionOpen()){resumeStudy();positionStudyQuestion();return;}
   if(to==='scholar'&&shared.scholarState)openScholar(null,shared.scholarReturn,shared.scholarState.block,pauseStudy);  // loads the place's block file first
 });
-document.querySelectorAll('[data-screen-link]').forEach(link => link.addEventListener('click', () => {
+document.querySelectorAll('[data-screen-link]').forEach(link => link.addEventListener('click', async () => {
   const id = link.dataset.screenLink;
   if (!shared.bank || !screenAvailable(id) || MAIN_SCREEN[id]?.includes(shared.step) || examLive(shared.exam)) return;
-  if (id === 'study') { const to = studyTarget(); if (!to || shared.step === to) return; tools.close(); pauseStudy();
-    if (to === 'study') { resumeStudy(); positionStudyQuestion(); } else navigate(to); return; }
   tools.close();
   pauseStudy();
-  if (id === 'results' && (shared.exam?.submitted && (shared.resultsKind === 'exam' || !sessionDone()))) { if (shared.step !== 'exam-results') navigate('exam-results'); return; }
-  if (!shared.groupId) shared.groupId = shared.bank.blocks[0].id;
+  if (!shared.groupId) shared.groupId = shared.lastGroup || shared.bank.blocks[0].id;
+  if ((id === 'units' || id === 'exam-hub') && !blockQuestionsLoaded(shared.groupId)) {
+    await loadBlockQuestions(shared.groupId);
+  }
   navigate(id);
 }));
 shared.lastScrollY=0;shared.upRun=0;shared.intentUpAt=0;shared.touchY=null;

@@ -101,12 +101,12 @@ function bindScholarListResults(root,st,items,open){
   if(reviewBtn)reviewBtn.onclick=()=>{shared.scholarReview={block:st.block,unit:st.unit,deck:reviewDeck(items),k:0,picks:{}};reviewHints.clear();reviewDraft.clear();render();window.scrollTo({top:0,behavior:'instant'});focusHeading($('#scholar-review-title'));};
   root.querySelectorAll('[data-scholar-item]').forEach(b=>b.onclick=()=>open(b.dataset.scholarItem));
   const backBtn=root.querySelector('#back');
-  if(backBtn)backBtn.onclick=()=>navigate('units');
+  if(backBtn)backBtn.onclick=()=>navigate('learn');
 }
 // Draw the Scholar term list or a term page (or the unit review) into the page and bind its controls.
 export function renderScholar(){
   clearTimeout(shared.picTimer);
-  if(!shared.scholar||!shared.scholarState){navigate('units');return;}
+  if(!shared.scholar||!shared.scholarState){navigate('learn');return;}
   if(shared.scholarReturn?.to==='flash-card'&&!shared.flashPreview)shared.scholarReturn=null;
   const st=shared.scholarState,block=shared.bank.blocks.find(b=>b.id===st.block)||currentGroup(),item=itemById(shared.scholar,st.item);
   // Open the term with this id and move focus to its heading.

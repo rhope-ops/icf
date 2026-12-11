@@ -36,21 +36,37 @@ export const poolSeg=(name,current,n=Infinity,empty='')=>{
   return `<div class="pool-row"><div class="seg">${[...POOL_SIZES,'all'].map(chip).join('')}</div>${short&&n&&shown!=='all'?`<p class="pool-note">${poolShortfall(n,POOL_SIZES[0])}</p>`:!n&&empty?`<p class="pool-note">${escape(empty)}</p>`:''}</div>`;
 };
 
-// ---- Study hub and setups ----
-// Study hub: three tiles (Questions, Flash cards, Glossary; on phones Glossary takes the full second row), then the
-// Scholar entry and the Exam entry, each after an "Or" divider. Scholar is term study. scholar: the
-// block has Scholar content (a block without it shows no Scholar entry).
-const TILES=[['questions','Quiz','Answer, score and retry.'],['cards','Flash cards','Terms and definitions.'],['drill','SRS Drill','Spaced repetition with Again / Hard / Good / Easy intervals.'],['glossary','Glossary','Course terms with their sources.']];
-// The Mode screen. scholar: the block has Scholar.
-export function studyHubHtml({block, scholar = false, srsDueCount = 0}) {
+// ---- Practice, Learn, and Exam pillar hubs and setups ----
+const TILES = [
+  ['questions', 'Quiz', 'Assisted, Unassisted, or Hard Mode practice.'],
+  ['cards', 'Flash cards', 'Browse key terms and definitions.'],
+  ['drill', 'SRS Drill', 'Spaced repetition with Again / Hard / Good / Easy intervals.'],
+  ['sets', 'Saved card sets', 'Study and manage your saved flash card sets.'],
+];
+// The Practice pillar hub screen.
+export function studyHubHtml({block, srsDueCount = 0}) {
   const badge = v => v === 'drill' && srsDueCount ? ` <span class="tag due">${srsDueCount} due</span>` : '';
-  const tile = ([v,t,d]) => `<button type="button" class="card" data-study="${v}"><strong>${t}${badge(v)}</strong><span>${d}</span></button>`;
-  const divider = '<div class="exam-divider" aria-hidden="true"><span>Or</span></div>';
-  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Mode</h1></div>
-    <div class="type-grid study-tiles" role="group" aria-label="Study type">${TILES.filter(([v])=>(v!=='cards'&&v!=='drill')||FEATURES.cardCatalog).map(tile).join('')}</div>
-    ${scholar ? `${divider}<section class="card exam-entry scholar-entry" data-tone="scholar" aria-labelledby="scholar-entry-title"><div class="exam-entry-text"><h2 id="scholar-entry-title">Scholar</h2><p class="exam-entry-sub">Go deeper with interactive lessons.</p></div><button id="scholar-open" class="primary" data-tone="scholar">${nextLabel('Open Scholar')}</button></section>` : ''}
-    ${divider}
-    <section class="card exam-entry" data-tone="violet" aria-labelledby="exam-entry-title"><div class="exam-entry-text"><h2 id="exam-entry-title">Exam</h2><p class="exam-entry-sub">Prove your mastery of the material.</p></div><button id="exam-open" class="primary" data-tone="violet">${nextLabel('Take exam')}</button></section>`;
+  const tile = ([v, t, d]) => `<button type="button" class="card" data-study="${v}"><strong>${t}${badge(v)}</strong><span>${d}</span></button>`;
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Practice</h1></div>
+    <div class="type-grid study-tiles" role="group" aria-label="Practice modes">${TILES.filter(([v]) => (v !== 'cards' && v !== 'drill' && v !== 'sets') || FEATURES.cardCatalog).map(tile).join('')}</div>`;
+}
+
+// The Learn pillar hub screen (Scholar lessons + Glossary).
+export function learnHubHtml({block, scholar = false, glossaryCount = 0}) {
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Learn</h1></div>
+    ${scholar ? `<section class="card exam-entry scholar-entry" data-tone="scholar" aria-labelledby="scholar-entry-title"><div class="exam-entry-text"><h2 id="scholar-entry-title">Scholar</h2><p class="exam-entry-sub">Go deeper with interactive lessons.</p></div><button id="scholar-open" class="primary" data-tone="scholar">${nextLabel('Open Scholar')}</button></section>` : ''}
+    <section class="card exam-entry" data-tone="blue" aria-labelledby="glossary-entry-title"><div class="exam-entry-text"><h2 id="glossary-entry-title">Glossary</h2><p class="exam-entry-sub">${glossaryCount ? `${glossaryCount} searchable terms with definitions and sources.` : 'Course terms with their sources.'}</p></div><button id="glossary-open" class="primary" data-tone="blue">${nextLabel('Open Glossary')}</button></section>`;
+}
+
+// The Exam pillar hub screen (Forms setup + Last exam results).
+export function examHubHtml({block, examSetup, hasExamResults = false}) {
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Exam</h1></div>
+    ${examSetup}
+    <p id="mode-availability" class="status" role="status"></p>
+    <div class="navrow actions">
+      ${hasExamResults ? '<button type="button" id="exam-last-results">Last exam results</button>' : ''}
+      <button class="primary" data-tone="violet" id="mode-next">${nextLabel('Start exam')}</button>
+    </div>`;
 }
 
 // One note on every path that starts a new Questions session over a paused one.
@@ -64,7 +80,7 @@ export function questionsSetupHtml({block, mode, units, counts, pool, dynamic, r
     <section class="panel unit-panel"${tone}><div class="step-head"><span class="num">${LABEL.Group} ${block.id}</span><h2>${escape(block.title)}</h2></div><fieldset><legend class="sr-only">${LABEL.Sections}</legend>${unitChoices(block,units,'unit',counts)}</fieldset></section>
     <section class="panel pool-panel"${tone} aria-labelledby="pool-title"><div class="step-head"><span class="num">Pool</span><h2 id="pool-title">Questions</h2></div>${poolKindControl({kind:pool.kind})}<fieldset id="pool-size" class="pool-size"><legend class="sr-only">Number of questions</legend>${poolSeg('pool-size',pool.size,pool.n,pool.empty||'')}</fieldset></section>
     ${FEATURES.cardCatalog?dynamicControl(dynamic).replace('id="dynamic-choice"',`id="dynamic-choice"${tone}`):''}<p id="mode-availability" class="status" role="status"></p>${replacing ? REPLACING_NOTE : ''}
-    <div class="navrow actions"><button id="back">${backLabel('Mode')}</button><button class="primary"${mode==='Hard'?' data-tone="gold"':''} id="mode-next">${nextLabel('Study')}</button></div>`;
+    <div class="navrow actions"><button id="back">${backLabel('Practice')}</button><button class="primary"${mode==='Hard'?' data-tone="gold"':''} id="mode-next">${nextLabel('Study')}</button></div>`;
 }
 
 // Flash card setup: saved sets (for this block) and units; with no saved card in this block the sets panel is one line.
@@ -73,7 +89,7 @@ export function cardsSetupHtml({block, library, pickSetId, catalog, units, count
   return `<div class="page-head"><p class="label">${LABEL.Group} ${block.id} · ${escape(block.title)}</p><h1>Flash cards</h1></div>
       ${library.sets.every(set => !cardsInSet(set, catalog, block.id).length) ? `<section class="panel card-set-pick card-set-none"><p class="muted">No saved cards yet. Missed questions and cards you SAVE show up here.</p><button class="small" id="manage-sets">Manage sets</button></section>` : `<section class="panel card-set-pick"><div class="step-head"><span class="num">Saved</span><h2>Card sets</h2><button class="small" id="manage-sets">Manage sets</button></div><div class="setlist" role="radiogroup" aria-label="Saved card sets">${setRows}</div></section>`}
       <section class="panel unit-panel${pickSetId?' is-dimmed':''}"><div class="step-head"><span class="num">${LABEL.Group} ${block.id}</span><h2>${escape(block.title)}</h2></div><fieldset><legend class="sr-only">${LABEL.Sections}</legend>${unitChoices(block,pickSetId?[]:units,'unit',counts)}</fieldset><p id="eligible-count" class="status count" role="status"></p></section>
-      <div class="navrow actions"><button id="back">${backLabel('Mode')}</button><button class="primary" id="units-next">${nextLabel('Study')}</button></div>`;
+      <div class="navrow actions"><button id="back">${backLabel('Practice')}</button><button class="primary" id="units-next">${nextLabel('Study')}</button></div>`;
 }
 
 // Status line under the units: the card count or the saved set in use.
@@ -81,9 +97,9 @@ export function cardCountText({pickName, n}) {
   return pickName ? `Using saved set “${pickName}”. Choose a ${LABEL.section} to switch back.` : n ? `${plural(n,'card')} in this selection.` : `No cards match these ${LABEL.sections}.`;
 }
 
-// Exam setup (from the hub's Take exam): the Exam panel, Back to study, Start exam.
+// Exam setup (from the hub's Take exam): the Exam panel, Back to Practice, Start exam.
 export function examSetupScreenHtml({blockId, examSetup}) {
-  return `<div class="page-head"><p class="label">${LABEL.Group} ${blockId} · Exam</p><h1>Take exam</h1></div>${examSetup}<p id="mode-availability" class="status" role="status"></p><div class="navrow actions"><button id="back">${backLabel('Mode')}</button><button class="primary" data-tone="violet" id="mode-next">${nextLabel('Start exam')}</button></div>`;
+  return `<div class="page-head"><p class="label">${LABEL.Group} ${blockId} · Exam</p><h1>Take exam</h1></div>${examSetup}<p id="mode-availability" class="status" role="status"></p><div class="navrow actions"><button id="back">${backLabel('Practice')}</button><button class="primary" data-tone="violet" id="mode-next">${nextLabel('Start exam')}</button></div>`;
 }
 
 // The line under the mode cards: only Hard can lack questions for these units.

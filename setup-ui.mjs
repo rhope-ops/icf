@@ -137,16 +137,46 @@ export function renderMode() {
   $('#mode-next').onclick=()=>{const pool=selectQuestions(available(),shared.poolSize,shared.poolKind);if(!pool.length)return;startSession(pool,{version:shared.bank.version,mode:shared.mode},shared.poolKind);navigate('study');};
   $('#back').onclick=()=>navigate('units');
 }
-// Study hub: Questions, Cards, SRS Drill, Glossary, and the separate Take exam.
+// Practice pillar hub: Quiz, Flash cards, SRS Drill, Saved card sets.
 export function renderHub() {
   const block = currentGroup();
   const srsDueCount = shared.glossary?.entries ? buildDrillQueue(shared.glossary.entries, block.id, { includeAll: false }).queue.length : 0;
-  main.innerHTML=screens.studyHubHtml({block,scholar:unitsOf(shared.scholar,shared.groupId).length>0,srsDueCount});
-  const go={questions:'mode',cards:'cards-setup',drill:'drill',glossary:'glossary'};
-  main.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{if(b.dataset.study==='glossary'){shared.glossEntry=null;shared.glossReturn=null;}navigate(go[b.dataset.study]);});
-  if(!shared.glossary){main.querySelector('[data-study="glossary"]')?.setAttribute('disabled','');main.querySelector('[data-study="drill"]')?.setAttribute('disabled','');}
-  $('#exam-open').onclick=()=>navigate('exam-setup');
-  if($('#scholar-open'))$('#scholar-open').onclick=()=>openScholar(null,null,shared.groupId,null,null,true);  // Open Scholar shows the term list, never the last term
+  main.innerHTML = screens.studyHubHtml({ block, srsDueCount });
+  const go = { questions: 'mode', cards: 'cards-setup', drill: 'drill', sets: 'saved-card-sets' };
+  main.querySelectorAll('[data-study]').forEach(b => b.onclick = async () => {
+    const dest = go[b.dataset.study];
+    if (!dest) return;
+    if (dest === 'saved-card-sets') shared.setsReturn = 'units';
+    if ((dest === 'mode' || dest === 'cards-setup') && !blockQuestionsLoaded(block.id)) {
+      await loadBlockQuestions(block.id);
+    }
+    navigate(dest);
+  });
+  if (!shared.glossary) main.querySelector('[data-study="drill"]')?.setAttribute('disabled', '');
+}
+// Learn pillar hub: Scholar lessons + Glossary.
+export function renderLearnHub() {
+  const block = currentGroup();
+  const hasScholar = unitsOf(shared.scholar, block.id).length > 0;
+  const glossaryCount = (shared.glossary?.entries || []).filter(e => e.block === block.id).length;
+  main.innerHTML = screens.learnHubHtml({ block, scholar: hasScholar, glossaryCount });
+  if ($('#scholar-open')) $('#scholar-open').onclick = () => openScholar(null, null, block.id, null, null, true);
+  if ($('#glossary-open')) {
+    if (!shared.glossary) $('#glossary-open').setAttribute('disabled', '');
+    $('#glossary-open').onclick = () => { shared.glossEntry = null; shared.glossReturn = null; navigate('glossary'); };
+  }
+}
+// Exam pillar hub: Forms setup + Last exam results.
+export function renderExamHub() {
+  const block = currentGroup();
+  const hasExamResults = Boolean(shared.exam?.submitted && shared.exam.block === block.id);
+  main.innerHTML = screens.examHubHtml({ block, examSetup: examSetupMarkup(), hasExamResults });
+  const next = formStatus(shared.examCycles, formsFor(shared.bank, block.id), block.id).next;
+  const enough = next || standardPool(shared.bank.questions, block.id).length >= EXAM.size;
+  $('#mode-next').disabled = !enough;
+  $('#mode-availability').textContent = enough ? '' : 'Not enough questions for an exam.';
+  $('#mode-next').onclick = beginExam;
+  if ($('#exam-last-results')) $('#exam-last-results').onclick = () => navigate('exam-results');
 }
 // SRS Drill screen scoped to the current block's glossary entries.
 export function renderDrill() {

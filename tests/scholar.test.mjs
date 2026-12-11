@@ -89,12 +89,13 @@ test('nav context button: the place left last, never the screen it returns to',(
  assert.equal(t({quiz:false,scholar:false,last:'quiz',here:null}),null);
 });
 
-test('Mode hub: Scholar sits between the tiles and Exam, each after an Or divider, only for a block with Scholar content',()=>{
+test('Learn hub: Scholar sits above Glossary only for a block with Scholar content',()=>{
  const block=bank.blocks[0];
- const withS=screens.studyHubHtml({block,scholar:true}),without=screens.studyHubHtml({block});
- assert.equal((withS.match(/class="exam-divider"/g)||[]).length,2);assert.equal((without.match(/class="exam-divider"/g)||[]).length,1);
- assert.ok(withS.indexOf('study-tiles')<withS.indexOf('scholar-entry')&&withS.indexOf('scholar-entry')<withS.indexOf('id="exam-open"'));
+ const withS=screens.learnHubHtml({block,scholar:true,glossaryCount:42}),without=screens.learnHubHtml({block,scholar:false,glossaryCount:42});
+ assert.match(withS,/<h1>Learn<\/h1>/);
+ assert.ok(withS.indexOf('scholar-entry')<withS.indexOf('id="glossary-open"'));
  assert.match(withS,/data-tone="scholar"/);assert.ok(!without.includes('scholar'));
+ assert.match(without,/id="glossary-open"/);
 });
 
 test('term page: one accordion, the question screen\'s guided question, hint / look again / takeaway, Next always right',()=>{

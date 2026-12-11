@@ -20,7 +20,7 @@ import { renderScholar } from './scholar-ui.mjs';
 import { contextTarget } from './scholar.mjs';
 import * as screens from './screens.mjs';
 import { allSections, resumeStudy, selectQuestions, send, sessionDone, sessionOpen, startSession, viewed } from './session.mjs';
-import { renderGroups, renderCardsSetup, renderDrill, renderExamSetup, renderHub, renderMode, renderNotUnderstoodSetup } from './setup-ui.mjs';
+import { renderGroups, renderCardsSetup, renderDrill, renderExamHub, renderExamSetup, renderHub, renderLearnHub, renderMode, renderNotUnderstoodSetup } from './setup-ui.mjs';
 import { positionStudyQuestion, renderMissedReview, renderPreviousAttempts, renderResults, renderStudy } from './study-ui.mjs';
 
 // True on a phone-width window.
@@ -115,19 +115,23 @@ export function confirmDialog(title, text, action, run, label = '') {
   showDialog(title, `<p>${text}</p><div class="actions"><button class="danger fill" id="confirm-action">${escape(action)}</button></div>`, () => { $('#confirm-action').onclick = () => { dialog.close(); run(); }; }, {label});
   $('#close-dialog').focus();
 }
-// Nav bar: Blocks · Mode · Study · Results. Unavailable items stay visible and disabled. Study is one link for Questions,
-// Cards and Glossary: it opens the one used last. A lit item on a sub-screen (a setup, Saved card sets, Previous
-// Attempts) opens its section's main screen; only on the main screen itself does a tap do nothing.
-const SCREEN_OF={blocks:'blocks','first-block':'blocks','saved-card-sets':'blocks',units:'units','not-understood-setup':'units',mode:'units','cards-setup':'units','exam-setup':'units',exam:'units',scholar:'units',glossary:'study',study:'study','flash-card':'study',drill:'study','missed-review':'results',results:'results','exam-results':'results','previous-attempts':'results'};
-// Saved card sets belongs to the section it was opened from (Blocks, or Mode through the Cards setup).
-const sectionOf = at => at === 'saved-card-sets' ? (shared.setsReturn === 'units' ? 'units' : 'blocks') : SCREEN_OF[at];
-export const MAIN_SCREEN = {blocks:['blocks'], units:['units'], results:['results','exam-results']};
+// Four-pillar navigation mapping (Home -> blocks, Practice -> units, Learn -> learn, Exam -> exam-hub).
+const SCREEN_OF = {
+  welcome: 'blocks', blocks: 'blocks', 'first-block': 'blocks',
+  results: 'blocks', 'exam-results': 'blocks', 'previous-attempts': 'blocks',
+  'missed-review': 'units', 'saved-card-sets': 'units',
+  units: 'units', 'not-understood-setup': 'units', mode: 'units', 'cards-setup': 'units',
+  study: 'units', 'flash-card': 'units', drill: 'units',
+  learn: 'learn', scholar: 'learn', glossary: 'learn',
+  'exam-hub': 'exam-hub', 'exam-setup': 'exam-hub', exam: 'exam-hub',
+};
+const sectionOf = at => at === 'saved-card-sets' ? (shared.setsReturn === 'units' ? 'units' : 'blocks') : (SCREEN_OF[at] || 'blocks');
+export const MAIN_SCREEN = { blocks: ['blocks'], units: ['units'], learn: ['learn'], 'exam-hub': ['exam-hub'] };
 // The screen the Study link opens: the one used last if it is open, else the first open one, else null.
 export const studyTarget=()=>{const ok={study:sessionOpen(),'flash-card':Boolean(shared.flashPreview),glossary:Boolean(shared.glossary&&shared.groupId)};if(shared.lastStudy&&ok[shared.lastStudy])return shared.lastStudy;return ['study','flash-card','glossary'].find(k=>ok[k])||null;};
 // True when the header link for this screen can be used now.
 export function screenAvailable(id) {
-  if (id === 'study') return Boolean(studyTarget());
-  if (id === 'results') return sessionDone() || Boolean(shared.exam?.submitted);
+  if (!shared.bank) return id === 'blocks';
   return true;
 }
 /**
@@ -139,7 +143,8 @@ export function syncScreens() {
   document.querySelectorAll('[data-screen-link]').forEach(link => {
     const id = link.dataset.screenLink, here = sectionOf(shared.step) === id, open = screenAvailable(id);
     if (here) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
-    link.setAttribute('aria-disabled',String(!open));link.title=open?'':({study:'Choose Questions, Cards or Glossary in Mode',results:'No finished session'})[id]||'';
+    link.setAttribute('aria-disabled',String(!open));
+    link.title = open ? '' : 'Loading study bank…';
   });
   // Context button: Resume Quiz / Resume Scholar, whichever was left last.
   const ctx=$('#context-link');if(!ctx)return;
@@ -205,6 +210,8 @@ export function render() {if(['study','flash-card','glossary'].includes(shared.s
   } else if (shared.step === 'first-block') renderFirstBlock(main,{blocks:shared.bank.blocks,nickname:shared.profile.nickname,setup:()=>navigate('blocks'),help:()=>$('#help').click(),start:async b=>{if(!blockQuestionsLoaded(b)&&!await loadBlockQuestions(b))return navigate('blocks');shared.groupId=b;shared.sections=allSections();shared.mode=FIRST_SESSION_MODE;const pool=selectQuestions(available(),FIRST_SESSION_SIZE,FIRST_SESSION_ORDER);if(!pool.length)return navigate('blocks');startSession(pool,{version:shared.bank.version,mode:shared.mode},FIRST_SESSION_ORDER);navigate('study');}}); else if (shared.step === 'blocks') {
     renderGroups();
   } else if (shared.step === 'units') renderHub();
+  else if (shared.step === 'learn') renderLearnHub();
+  else if (shared.step === 'exam-hub') renderExamHub();
   else if (shared.step === 'cards-setup') renderCardsSetup();
   else if (shared.step === 'exam-setup') renderExamSetup();
   else if (shared.step === 'glossary') renderGlossary();
