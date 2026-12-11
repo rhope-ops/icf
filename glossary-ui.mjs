@@ -31,7 +31,7 @@ const glossQuestions=e=>e.questionIds.map(id=>shared.bank.questions.find(q=>q.id
  * Draw the Glossary: the entry list with search and filters, or one entry with its Save, Flag, Questions and Scholar actions.
  */
 export function renderGlossary() {
-  if(!shared.glossary){navigate('units');return;}
+  if(!shared.glossary){navigate('learn');return;}
   const entry=shared.glossEntry?shared.glossary.byId.get(shared.glossEntry):null;
   const card=entry&&cardForQuestion(catalogCards(),entry.sourceId);
   const save=card?saveButton({id:'gloss-save',key:cardKey(card),saved:manualHas(shared.cardSets,card)}):'';
@@ -69,7 +69,7 @@ export function renderGlossary() {
     const az=main.querySelector('nav.az'),tAz=tpl.content.querySelector('nav.az');if(az&&tAz)az.innerHTML=tAz.innerHTML;};
   main.querySelectorAll('[name="gloss-unit"]').forEach(r=>r.onchange=()=>{shared.glossSection=Number(r.value);keepScroll(render);main.querySelector(`[name="gloss-unit"][value="${shared.glossSection}"]`)?.focus({preventScroll:true});});
   main.querySelectorAll('[name="gloss-group"]').forEach(r=>r.onchange=()=>{shared.glossGroup=r.value;keepScroll(render);main.querySelector(`[name="gloss-group"][value="${shared.glossGroup}"]`)?.focus({preventScroll:true});});
-  if($('#back'))$('#back').onclick=()=>navigate('units');
+  if($('#back'))$('#back').onclick=()=>navigate('learn');
 }
 // Reviews (Quiz review, Exam review): every part is resolved, so stems, answers and rationales link in full.
 export function reviewGloss(){

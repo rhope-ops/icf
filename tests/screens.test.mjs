@@ -39,14 +39,15 @@ test('welcome, blocks, setup and mode keep their forms, units, mode restrictions
  assert.match(html,/block-card/);assert.match(html,/Welcome, &lt;test&gt;/);assert.doesNotMatch(html,/<test>/);assert.match(html,/data-block="4"/);
  assert.match(html,/class="page-head hub-head">[^]*<h1>Choose a block<\/h1><span class="comm-badge" role="img"/,'COMM badge at the right of the Blocks head');
  assert.doesNotMatch(html,/id="resume"|hub-actions/);
- assert.match(html,/data-block="4" class="primary" ><span class="lbl">Mode<svg/,'a block opens the Mode screen');
- // 1.2.x: the old Units step (unitsHtml, study-type radios) became the Mode screen: three study tiles and a separate
- // Exam entry. the 1.2 Scholar tile was removed in 1.2.3, so no fourth tile may come back; the 2.2.0 Scholar is an entry under the tiles (scholar.test.mjs).
+ assert.match(html,/data-block="4" class="primary" ><span class="lbl">Practice<svg/,'a block opens the Practice screen');
+ // 4-pillar navigation: Practice (studyHubHtml), Learn (learnHubHtml), Exam (examHubHtml).
  html=screens.studyHubHtml({block:blocks[0]});
- assert.match(html,/<h1>Mode<\/h1>/);
- assert.deepEqual([...html.matchAll(/data-study="(\w+)"/g)].map(m=>m[1]),['questions','cards','drill','glossary']);
- assert.doesNotMatch(html,/[Ss]cholar|name="study-type"/);assert.match(html,/id="exam-open"[^>]*><span class="lbl">Take exam<svg/);
- // Questions setup: help level, units, pool and Dynamic Flash Cards on one screen (the old Mode step folded in).
+ assert.match(html,/<h1>Practice<\/h1>/);
+ assert.deepEqual([...html.matchAll(/data-study="(\w+)"/g)].map(m=>m[1]),['questions','cards','drill','sets']);
+ assert.doesNotMatch(html,/[Ss]cholar|name="study-type"/);
+ const examHub=screens.examHubHtml({block:blocks[0],examSetup:'<section class="exam-setup"></section>',hasExamResults:true});
+ assert.match(examHub,/<h1>Exam<\/h1>[^]*id="exam-last-results"[^]*id="mode-next"/);
+ // Questions setup: help level, units, pool and Dynamic Flash Cards on one screen.
  const counts={all:'3 questions',units:{1:3}};
  // The questions setup screen HTML for a mode.
  const setup=(mode,extra={})=>screens.questionsSetupHtml({block:blocks[0],mode,units:[1],counts,dynamic:true,pool:{kind:'random',size:30,n:30,empty:''},...extra});
@@ -59,14 +60,14 @@ test('welcome, blocks, setup and mode keep their forms, units, mode restrictions
  assert.ok(html.indexOf('value="Unassisted"')<html.indexOf('value="Hard"'));assert.match(html,/<label class="card" data-tone="gold"><input type="radio" name="mode" value="Hard"/,'the Hard card wears the gold tone (2.0.0)');
  assert.match(html,/id="dynamic-cards" type="checkbox"[^>]*checked/);assert.match(html,/Automatically save missed questions as flash cards\./);
  assert.ok(html.indexOf('id="pool-kind"')<html.indexOf('id="dynamic-cards"'));
- assert.match(html,/id="back"><span class="lbl"><svg[^]*?<\/svg>Mode<\/span><\/button><button class="primary" id="mode-next"><span class="lbl">Study<svg/,'Back names the destination');
+ assert.match(html,/id="back"><span class="lbl"><svg[^]*?<\/svg>Practice<\/span><\/button><button class="primary" id="mode-next"><span class="lbl">Study<svg/,'Back names the destination');
  assert.match(setup('Hard'),/name="mode" value="Hard" checked[^]*<button class="primary" data-tone="gold" id="mode-next">/,'Hard wears the gold Start');
  assert.doesNotMatch(setup('Hard',{dynamic:false}),/id="dynamic-cards" type="checkbox"[^>]*checked/);
  // No unit selected: the note sits at the pool chips.
  assert.match(setup('Assisted',{units:[],pool:{kind:'smart',size:30,n:0,empty:screens.NO_UNITS}}),/name="pool-kind" value="smart" checked[^]*<p class="pool-note">You must select at least 1 unit\.<\/p>/);
- // Exam setup: Back to Mode, then Start exam.
+ // Exam setup: Back to Practice, then Start exam.
  html=screens.examSetupScreenHtml({blockId:4,examSetup:'<section class="exam-setup"></section>'});
- assert.match(html,/<section class="exam-setup"><\/section><p id="mode-availability"[^]*id="back"><span class="lbl"><svg[^]*?<\/svg>Mode<\/span><\/button><button class="primary" data-tone="violet" id="mode-next"><span class="lbl">Start exam<svg/,'Start exam wears the violet Exam tone (2.0.0)');
+ assert.match(html,/<section class="exam-setup"><\/section><p id="mode-availability"[^]*id="back"><span class="lbl"><svg[^]*?<\/svg>Practice<\/span><\/button><button class="primary" data-tone="violet" id="mode-next"><span class="lbl">Start exam<svg/,'Start exam wears the violet Exam tone (2.0.0)');
  assert.equal(screens.modeAvailability({mode:'Assisted',count:0,poolSize:30}),'');
  assert.equal(screens.modeAvailability({mode:'Hard',count:0,poolSize:30,hardPending:true}),'Hard questions are awaiting review.');
  assert.equal(screens.modeAvailability({mode:'Hard',count:0,poolSize:30}),'No Hard questions match these units.');
@@ -96,7 +97,7 @@ test('Flash cards setup: saved sets sit above the units, a chosen set dims the u
  assert.match(html,/<h1>Flash cards<\/h1>/);assert.match(html,/card-set-pick/);assert.doesNotMatch(html,/name="pool-size"|name="mode"/);
  // 2.9.0: no saved card in any block: one line, no set rows (2.0.0 listed both sets, disabled).
  assert.match(html,/card-set-none[^]*No saved cards yet\./);assert.doesNotMatch(html,/name="card-set"/,'2.9.0: with no saved card the sets panel is one line');assert.match(html,/name="unit" value="1" checked/);assert.doesNotMatch(html,/is-dimmed/);
- assert.match(html,/id="back"><span class="lbl"><svg[^]*?<\/svg>Mode<\/span><\/button><button class="primary" id="units-next"><span class="lbl">Study<svg/,'Back names the destination');
+ assert.match(html,/id="back"><span class="lbl"><svg[^]*?<\/svg>Practice<\/span><\/button><button class="primary" id="units-next"><span class="lbl">Study<svg/,'Back names the destination');
  assert.ok(html.indexOf('card-set-pick')<html.indexOf('data-all-units'),'saved sets sit above the units (proposal B)');
  assert.equal(screens.cardCountText({n:catalog.length}),'1 card in this selection.');
  assert.equal(screens.cardCountText({n:0}),'No cards match these units.');
