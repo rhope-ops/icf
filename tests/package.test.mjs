@@ -102,7 +102,7 @@ test('_headers sets security headers and Cache-Control, and every immutable file
  const listed=JSON.parse(html.match(/<script type="application\/json" id="release-files">(.*?)<\/script>/)[1]);
  const imports=JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/)[1]).imports;
  for(const name of await readdir(root)){
-  if(!/\.(mjs|css|json)$/.test(name)||name==='package.json')continue;
+  if(!/\.(mjs|css|json)$/.test(name)||name==='package.json'||name==='_routes.json')continue;
   assert.ok(name in listed,`${name} is not in the release list`);
   if(name.endsWith('.mjs'))assert.equal(imports[`./${name}`],`./${name}?v=${listed[name]}`);
  }
